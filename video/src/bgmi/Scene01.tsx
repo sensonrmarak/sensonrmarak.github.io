@@ -14,7 +14,7 @@ const tBGMI = (W.find((x) => x.w === "B") || { s: 11.4 }).s;
 const KEYS = [
   { t: w("nationwide"), text: "A Nationwide Ban", g: GRAD.coral, col: C.err, wash: "rgba(254,226,226,0.9)", icon: "ban" },
   { t: w("rebuild"), text: "Rebuilt as BGMI", g: GRAD.gold, col: C.gold, wash: "rgba(254,243,199,0.95)", icon: "rebuild" },
-  { t: w("psychological"), text: "Psychological · Social · Economic", g: GRAD.emerald, col: C.ok, wash: "rgba(209,250,229,0.9)", icon: "ripple" },
+  { t: w("reshaping"), text: "Reshaping Gaming & Youth Culture", g: GRAD.emerald, col: C.ok, wash: "rgba(209,250,229,0.9)", icon: "ripple" },
 ] as const;
 
 /* hand-drawn vector glyphs, drawn on with stroke-dashoffset */

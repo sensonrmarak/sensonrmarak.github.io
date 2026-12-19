@@ -2,64 +2,82 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import {
   C, CITY, CORAL, COBALT, Callout, Count, EMERALD, Headline, Headset, IndiaMap, Kicker, Line, Person, Phone, Ripple, S, SAFFRON, SANS, SLATE, Shell, Svg,
-  arcD, clamp01, dash, ease, geo, lin, pseudo, qPoint, useSpring, useWords,
+  MONO, SERIF, TONE, arcD, clamp01, dash, ease, geo, jitter, lin, pseudo, qPoint, torn, useSpring, useWords,
 } from "./ui";
 
 /* ACT I - the phenomenon, the virtual adda and the 2020 ban (scenes 2-7) */
 
-/* Scene 2 - a daily ritual: cobalt peak curve 0 -> 175M+, orbiting friend / phone / headset silhouettes */
+/* Scene 2 - the 2018-2020 craze (Vox): a hand-drawn ink line chart climbs across a torn sheet of graph paper to 175M+,
+   circled ink annotations mark College Hostels / Livestreams / Mobile Esports, and paper-cutout phones fan out with squad lobbies */
+const inkCircle = (cx: number, cy: number, rx: number, ry: number, seed: number) => {
+  const a = (k: number) => pseudo(seed + k) * 0.12;
+  return `M${cx - rx * 0.6} ${cy - ry * (0.95 + a(1))} C ${cx + rx * (0.4 + a(2))} ${cy - ry * 1.25}, ${cx + rx * (1.15 + a(3))} ${cy - ry * 0.2}, ${cx + rx * 0.9} ${cy + ry * 0.55}
+    S ${cx - rx * 0.3} ${cy + ry * (1.2 + a(4))}, ${cx - rx * 0.95} ${cy + ry * 0.3} S ${cx - rx * 0.75} ${cy - ry * 1.05}, ${cx + rx * 0.15} ${cy - ry * 1.12}`;
+};
 export const Scene02: React.FC = () => {
   const f = useCurrentFrame();
   const { w } = useWords(2);
-  const draw = ease(f, S(0.6), S(w("seventy") + 0.6));
-  const tPeak = w("hundred");
-  const curve = "M 820 860 C 1080 850, 1220 760, 1360 600 S 1540 360 1660 330";
-  // tip position follows the drawn curve (approximate via sampled cubic)
-  const pts = [[820, 860], [1080, 850], [1220, 760], [1360, 600], [1500, 440], [1540, 360], [1660, 330]];
-  const cub = (a: number[], b: number[], c: number[], d: number[], u: number) => [0, 1].map((k) => (1 - u) ** 3 * a[k] + 3 * (1 - u) ** 2 * u * b[k] + 3 * (1 - u) * u * u * c[k] + u ** 3 * d[k]);
-  const tip = draw < 0.5 ? cub(pts[0], pts[1], pts[2], pts[3], draw * 2) : cub(pts[3], pts[4], pts[5], pts[6], draw * 2 - 1);
-  const orbitOn = ease(f, S(w("hostels") - 0.3), S(w("hostels") + 0.8));
-  const ang = f / 70;
+  const spr = useSpring();
+  const sheet = spr(f, S(0.2));
+  const [jx, jy, jr] = jitter(f, 21, 1.0, 5);
+  const draw = ease(f, S(1.0), S(w("million") + 0.4));
+  const O = { x: 880, y: 800 }, W = 800, H = 480;
+  const pt = (t: number): [number, number] => [O.x + W * t + (pseudo(Math.round(t * 40)) - 0.5) * 4, O.y - H * Math.pow(t, 2.2) + (pseudo(Math.round(t * 40) + 9) - 0.5) * 5];
+  let d = "";
+  for (let i = 0; i <= 40; i++) { const [x, y] = pt(i / 40); d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; }
+  const tip = pt(draw);
+  const notes: { t: number; at: number; text: string; lx: number; ly: number; tone: "gold" | "blue" | "coral" }[] = [
+    { t: 0.45, at: w("hostels"), text: "College Hostels", lx: -330, ly: -120, tone: "gold" },
+    { t: 0.72, at: w("launching"), text: "Livestreams", lx: -300, ly: -130, tone: "blue" },
+    { t: 0.93, at: w("superstars") - 0.3, text: "Mobile Esports", lx: -110, ly: 170, tone: "coral" },
+  ];
+  const phones = spr(f, S(w("daily") - 0.2));
   return (
-    <Shell n={2} warm={[500, 360]} cool={[1400, 640]}>
-      <Kicker at={0.3} x={140} y={150} text="Act I · 2018 – 2020" />
-      <Headline at={0.6} x={140} y={200} size={86} lines={[[["A Daily"]], [["Ritual", "blue"]]]} />
-      <Line at={w("entertainment") - 0.2} x={144} y={430} width={560} size={30} text={<>PUBG Mobile wasn't just entertainment. It became <b style={{ color: C.ink }}>part of everyday life</b>.</>} />
-      <Svg style={{ transform: "translate(-110px, -40px)" }}>
-        <defs>
-          <linearGradient id="s2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={COBALT} stopOpacity={0.22} /><stop offset="1" stopColor={COBALT} stopOpacity={0} /></linearGradient>
-          <clipPath id="s2c"><rect x={0} y={0} width={tip[0]} height={1080} /></clipPath>
-        </defs>
-        {/* year hairlines */}
-        {[["2018", 840], ["2019", 1250], ["2020", 1660]].map(([y, x], i) => (
-          <g key={y} opacity={lin(f, S(0.8 + i * 0.25), S(1.3 + i * 0.25))}>
-            <line x1={x as number} y1={880} x2={x as number} y2={300} stroke={C.grid} strokeWidth={1.5} strokeDasharray="4 8" />
-            <text x={x as number} y={918} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize={22} fontWeight={700} fill={SLATE} letterSpacing={2}>{y}</text>
+    <Shell n={2}>
+      <Kicker at={0.3} x={150} y={170} text="2018 – 2020" tone="gold" />
+      <Headline at={0.5} x={150} y={220} size={92} lines={[[["A Daily"]], [["Ritual", "gold"]]]} />
+      <Line at={w("ritual") + 0.3} x={154} y={470} width={540} size={32} text={<>Not a pastime. A habit shared by <i>a whole generation</i>.</>} />
+      {/* torn graph-paper sheet */}
+      <div style={{ position: "absolute", left: 790 + jx, top: 190 + jy + (1 - sheet) * 60, width: 960, height: 700, opacity: Math.min(1, sheet * 1.5), transform: `rotate(${-1.4 + jr * 0.4}deg)`,
+        filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.12))" }}>
+        <div style={{ width: "100%", height: "100%", background: "#FFFFFF", clipPath: torn(23, 30, 1.4),
+          backgroundImage: "linear-gradient(rgba(37,99,235,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.16) 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
+      </div>
+      <Svg>
+        {/* hand-drawn axes */}
+        <path d={`M${O.x - 10} ${O.y + 4} C ${O.x + 300} ${O.y + 1}, ${O.x + 600} ${O.y + 6}, ${O.x + W + 30} ${O.y + 2}`} fill="none" stroke={C.ink} strokeWidth={3} strokeLinecap="round" style={dash(900, ease(f, S(0.6), S(1.4)))} />
+        <path d={`M${O.x} ${O.y + 10} C ${O.x - 3} ${O.y - 200}, ${O.x + 2} ${O.y - 400}, ${O.x - 2} ${O.y - H - 40}`} fill="none" stroke={C.ink} strokeWidth={3} strokeLinecap="round" style={dash(600, ease(f, S(0.6), S(1.4)))} />
+        {[["2018", 0], ["2019", 0.5], ["2020", 1]].map(([y, t], i) => (
+          <text key={y as string} x={O.x + W * (t as number)} y={O.y + 46} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontWeight={700} fontSize={28} fill={C.ink} opacity={lin(f, S(1 + i * 0.3), S(1.5 + i * 0.3))}>{y}</text>
+        ))}
+        <path d={d} fill="none" stroke={C.ink} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
+        <circle cx={tip[0]} cy={tip[1]} r={9} fill={COBALT} opacity={draw > 0.02 ? 1 : 0} />
+        {/* circled ink annotations */}
+        {notes.map((n, i) => {
+          const [x, y] = pt(n.t);
+          const c = ease(f, S(n.at - 0.2), S(n.at + 0.5));
+          const ar = ease(f, S(n.at + 0.2), S(n.at + 0.8));
+          const ex = x + n.lx + (n.lx < -150 ? 250 : 60), ey = y + n.ly + (n.ly < 0 ? 34 : -40);
+          return (
+            <g key={i}>
+              <path d={inkCircle(x, y, 34, 26, i * 7)} fill="none" stroke={TONE[n.tone].col} strokeWidth={4} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - c} />
+              <path d={`M${ex} ${ey} Q ${(ex + x) / 2 + 30} ${(ey + y) / 2 - 20} ${x + (n.ly < 0 ? -26 : 6)} ${y + (n.ly < 0 ? -22 : 28)}`} fill="none" stroke={C.ink} strokeWidth={3} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ar} />
+            </g>
+          );
+        })}
+        {/* paper-cutout phones with squad lobbies */}
+        {[-1, 0, 1].map((k) => (
+          <g key={k} transform={`translate(${430 + k * 150} ${800 + Math.abs(k) * 22 + (1 - phones) * 200}) rotate(${k * 12 + jr * 2})`} opacity={clamp01(phones * 1.5)}>
+            <rect x={-70} y={-140} width={140} height={280} rx={24} fill="#FFFFFF" stroke="#FFFFFF" strokeWidth={14} />
+            <Phone x={0} y={0} s={1} stroke={C.ink}>
+              {[0, 1, 2, 3].map((q) => <Person key={q} x={-36 + (q % 2) * 72} y={-30 + Math.floor(q / 2) * 90} s={0.62} col={[SAFFRON, COBALT, C.ink, EMERALD][(q + k + 1) % 4]} />)}
+              <text y={110} textAnchor="middle" fontFamily={MONO} fontSize={14} fontWeight={700} fill={C.ink}>SQUAD</text>
+            </Phone>
           </g>
         ))}
-        <path d={`${curve} L 1660 880 L 820 880 Z`} fill="url(#s2a)" clipPath="url(#s2c)" />
-        <path d={curve} fill="none" stroke={COBALT} strokeWidth={7} strokeLinecap="round" style={dash(1400, draw)} />
-        <circle cx={tip[0]} cy={tip[1]} r={11} fill={COBALT} />
-        <Ripple x={1660} y={330} col={COBALT} at={tPeak + 0.6} r={70} />
-        {/* orbiting silhouettes around the peak */}
-        <g opacity={orbitOn}>
-          <ellipse cx={1660} cy={330} rx={190 * orbitOn} ry={70 * orbitOn} fill="none" stroke={COBALT} strokeOpacity={0.25} strokeWidth={1.5} strokeDasharray="3 7" />
-          {[0, 1, 2].map((i) => {
-            const a = ang + (i * Math.PI * 2) / 3;
-            const x = 1660 + Math.cos(a) * 190 * orbitOn, y = 330 + Math.sin(a) * 70 * orbitOn, s = 0.75 + 0.25 * Math.sin(a);
-            return (
-              <g key={i} transform={`translate(${x} ${y}) scale(${s})`} opacity={0.55 + 0.45 * Math.sin(a)}>
-                {i === 0 && <Person x={0} y={26} s={0.8} col={C.ink} />}
-                {i === 1 && <Phone x={0} y={0} s={0.22} stroke={COBALT} />}
-                {i === 2 && <Headset x={0} y={-8} s={0.5} col={C.gold} />}
-              </g>
-            );
-          })}
-        </g>
       </Svg>
-      <Count at={tPeak - 0.3} dur={2} to={175} suffix="M+" x={880} y={290} tone="blue" size={130} label="Indian players" />
-      <Callout at={w("hostels")} x={144} y={600} text="College hostels → squad lobbies" tone="gold" size={36} />
-      <Callout at={w("generation")} x={144} y={700} text="India's first gaming superstars" tone="blue" size={36} />
+      {notes.map((n, i) => { const [x, y] = pt(n.t); return <Callout key={i} at={n.at} x={x + n.lx} y={y + n.ly} text={n.text} tone={n.tone} size={38} />; })}
+      <Count at={w("one") - 0.2} dur={1.6} to={175} suffix="M+" x={1010} y={236} tone="blue" size={112} label="Indian players" />
     </Shell>
   );
 };
