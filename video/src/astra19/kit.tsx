@@ -62,10 +62,10 @@ export const Paper: React.FC<{ style?: React.CSSProperties; children: React.Reac
 );
 
 /* channel logo (dark-ink version for the white canvas), bottom-right inside the safe area */
-export const Logo: React.FC = () => {
+export const Logo: React.FC<{ instant?: boolean }> = ({ instant }) => {
   const f = useCurrentFrame();
   return <Img src={staticFile("astra19/senson_logo_ink.png")} style={{ position: "absolute", right: SAFE - 24, bottom: SAFE - 48, width: 124, height: 124,
-    opacity: ease(f, S(1.0), S(2.0)) * 0.9 }} />;
+    opacity: (instant ? 1 : ease(f, S(1.0), S(2.0))) * 0.9 }} />;
 };
 
 /* the 1 s breath: content settles out over 18.2-19 s so the next scene opens on a clean canvas */

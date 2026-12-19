@@ -36,139 +36,162 @@
    "n": 2,
    "title": "The Benchmark Contamination Problem",
    "start": 0.35,
-   "text": "If you look at standard AI leaderboards today, almost every frontier model scores close to ninety-nine percent. On the surface, it looks like AI has mastered human knowledge. But researchers noticed a major catch: many of these benchmark questions had leaked into public training data, meaning models were often memorizing patterns rather than truly reasoning."
+   "text": "On standard AI leaderboards today, almost every frontier model scores close to ninety-nine percent. It looks like AI has mastered human knowledge. But many benchmark questions had leaked into public training data, so models were often memorizing patterns rather than truly reasoning.",
+   "speed": 0.85
   },
   {
    "n": 3,
    "title": "Assembling the Research Team",
    "start": 0.35,
-   "text": "To test whether AI could actually do original scientific thinking, a team of physicists and AI researchers from Harvard, ICTS Bengaluru, and Google DeepMind joined forces. Their goal was simple: build a physics exam that no model could possibly have seen before, and call it TheoPhysEval."
+   "text": "To test whether AI could do original scientific thinking, physicists and AI researchers from Harvard, ICTS Bengaluru, and Google DeepMind joined forces. Their goal: build a physics exam no model could possibly have seen before, and call it TheoPhysEval.",
+   "speed": 0.85
   },
   {
    "n": 4,
    "title": "Inside TheoPhysEval",
    "start": 0.35,
-   "text": "TheoPhysEval wasn't built from textbook exercises. It consisted of fifty brand-new, unpublished, research-level problems spanning the hardest corners of modern physics, from quantum field theory and cosmology to condensed matter and general relativity."
+   "text": "TheoPhysEval wasn't built from textbook exercises. It consisted of fifty brand-new, unpublished, research-level problems spanning the hardest corners of modern physics, from quantum field theory and cosmology to condensed matter and general relativity.",
+   "speed": 0.85
   },
   {
    "n": 5,
    "title": "Why This Exam Was Different",
    "start": 0.35,
-   "text": "There were no multiple-choice guesses here. Every single problem demanded multi-page analytical derivations, the exact kind of painstaking pen-and-paper math that theoretical physicists spend weeks working through before publishing a peer-reviewed paper."
+   "text": "There were no multiple-choice guesses here. Every single problem demanded multi-page analytical derivations, the exact kind of painstaking pen-and-paper math that theoretical physicists spend weeks working through before publishing a peer-reviewed paper.",
+   "speed": 0.85
   },
   {
    "n": 6,
    "title": "The Human Answer Key",
    "start": 0.35,
-   "text": "To grade the test fairly, the domain experts who invented each problem carefully wrote out the official step-by-step solutions and final expressions. Everything was locked in, or so everyone thought, before GPT-6 Astra was put to the test."
+   "text": "To grade the test fairly, the domain experts who invented each problem carefully wrote out the official step-by-step solutions and final expressions. Everything was locked in, or so everyone thought, before GPT-6 Astra was put to the test.",
+   "speed": 0.85
   },
   {
    "n": 7,
    "title": "Initial Automated Grading",
    "start": 0.35,
-   "text": "When GPT-6 Astra finished the exam and its answers were run through the automated grading script, the initial score came back at eighty-eight percent. Forty-four problems matched the official key, while six answers came back flagged as incorrect."
+   "text": "When GPT-6 Astra finished the exam and its answers were run through the automated grading script, the initial score came back at eighty-eight percent. Forty-four problems matched the official key, while six answers came back flagged as incorrect.",
+   "speed": 0.85
   },
   {
    "n": 8,
    "title": "The Surface Conclusion",
    "start": 0.35,
-   "text": "At first glance, eighty-eight percent on unpublished theoretical physics was already an extraordinary result. Most people would have assumed those six missed questions simply represented the upper limit of AI reasoning, the boundary where human intuition still beat silicon."
+   "text": "At first glance, eighty-eight percent on unpublished theoretical physics was already an extraordinary result. Most people would have assumed those six missed questions simply represented the upper limit of AI reasoning, the boundary where human intuition still beat silicon.",
+   "speed": 0.85
   },
   {
    "n": 9,
    "title": "Old LLMs vs. GPT-6 Astra",
    "start": 0.35,
-   "text": "Except GPT-6 Astra wasn't operating like an older chatbot that predicts one word after another in a single, fragile pass. Instead, Astra was running inside an autonomous research environment, a continuous loop designed to plan, test, and verify its own work."
+   "text": "Except GPT-6 Astra wasn't operating like an older chatbot that predicts one word after another in a single, fragile pass. Instead, Astra was running inside an autonomous research environment, a continuous loop designed to plan, test, and verify its own work.",
+   "speed": 0.85
   },
   {
    "n": 10,
    "title": "Zooming Into Problem #27",
    "start": 0.35,
-   "text": "Take a look at what happened behind the scenes on one of those six flagged questions. Rather than jumping straight to an answer, Astra broke the challenge into three distinct phases: searching physics literature, deriving symbolic equations, and validating every step with code."
+   "text": "Take a look at what happened behind the scenes on one of those six flagged questions. Rather than jumping straight to an answer, Astra broke the challenge into three distinct phases: searching physics literature, deriving symbolic equations, and validating every step with code.",
+   "speed": 0.85
   },
   {
    "n": 11,
    "title": "Literature & Lemma Decomposition",
    "start": 0.35,
-   "text": "First, Astra scanned relevant literature to confirm standard conventions and physical limits. Next, it decomposed the massive, intimidating problem into four smaller, manageable lemmas, tackling one logical bridge at a time so errors couldn't snowball unnoticed."
+   "text": "First, Astra scanned relevant literature to confirm standard conventions and physical limits. Next, it decomposed the massive, intimidating problem into four smaller, manageable lemmas, tackling one logical bridge at a time so errors couldn't snowball unnoticed.",
+   "speed": 0.85
   },
   {
    "n": 12,
    "title": "Writing the Symbolic Proof",
    "start": 0.35,
-   "text": "Line by line, Astra constructed the full analytical derivation, tracking tensor indices, covariant derivatives, and asymptotic expansions with relentless precision. On paper, Astra's derivation looked completely coherent from start to finish."
+   "text": "Line by line, Astra constructed the full analytical derivation, tracking tensor indices, covariant derivatives, and asymptotic expansions with relentless precision. On paper, Astra's derivation looked completely coherent from start to finish.",
+   "speed": 0.85
   },
   {
    "n": 13,
    "title": "The Autonomous Python Sandbox",
    "start": 0.35,
-   "text": "Here is where things got interesting. Astra didn't trust its own symbolic math blindly. Inside its coding sandbox, it wrote custom Python verification scripts using symbolic algebra libraries to check dimensional consistency, test special boundary limits, and verify every transition."
+   "text": "Here is where things got interesting. Astra didn't trust its own symbolic math blindly. Inside its coding sandbox, it wrote custom Python verification scripts using symbolic algebra libraries to check dimensional consistency, test special boundary limits, and verify every transition.",
+   "speed": 0.85
   },
   {
    "n": 14,
    "title": "Zero-Residual Verification",
    "start": 0.35,
-   "text": "When Astra ran its own verification code, the algebraic residual came back at exactly zero. Every internal check passed. Yet when compared against the official benchmark rubric, the grader still flashed a mismatch. Something didn't add up."
+   "text": "When Astra ran its own verification code, the algebraic residual came back at exactly zero. Every internal check passed. Yet when compared against the official benchmark rubric, the grader still flashed a mismatch. Something didn't add up.",
+   "speed": 0.85
   },
   {
    "n": 15,
    "title": "Auditing the Discrepancy",
    "start": 0.35,
-   "text": "Intrigued by why an internally consistent proof was failing the rubric, the human physicists who authored the benchmark pulled up the raw logs and audited the derivation line by line against their own handwritten notes."
+   "text": "Intrigued by why an internally consistent proof was failing the rubric, the human physicists who authored the benchmark pulled up the raw logs and audited the derivation line by line against their own handwritten notes.",
+   "speed": 0.85
   },
   {
    "n": 16,
    "title": "The Sign Flip Revealed",
    "start": 0.35,
-   "text": "Buried deep inside a multi-page calculation, they found the culprit. In the official human answer key, a specific term carried a minus sign. In Astra's derivation, that exact same term carried a plus sign. The human expert who wrote the key had made a subtle sign error."
+   "text": "Buried deep inside a multi-page calculation, they found the culprit. In the official answer key, one term carried a minus sign. In Astra's derivation, that same term carried a plus sign. The expert who wrote the key had made a subtle sign error.",
+   "speed": 0.85
   },
   {
    "n": 17,
    "title": "Why One Sign Changes Physics",
    "start": 0.35,
-   "text": "In theoretical physics, a single flipped sign isn't a minor typo. It completely changes the physical reality of an equation. Depending on the context, turning a minus into a plus can transform a stable, oscillating wave into an unphysical, runaway explosion."
+   "text": "In theoretical physics, a single flipped sign isn't a minor typo. It completely changes the physical reality of an equation. Depending on the context, turning a minus into a plus can transform a stable, oscillating wave into an unphysical, runaway explosion.",
+   "speed": 0.85
   },
   {
    "n": 18,
    "title": "Auditing All Six Flagged Problems",
    "start": 0.35,
-   "text": "Realizing what had just happened, the researchers went back and manually re-checked all six problems that Astra had supposedly failed. Out of the six discrepancies, only one was an actual mistake by Astra. The other five were errors in the experts' own answer keys."
+   "text": "Realizing what had happened, the researchers re-checked all six problems Astra had supposedly failed. Out of the six discrepancies, only one was an actual mistake by Astra. The other five were errors in the experts' own answer keys.",
+   "speed": 0.85
   },
   {
    "n": 19,
    "title": "Updating the Benchmark",
    "start": 0.35,
-   "text": "One by one, the benchmark authors corrected the sign slips and algebraic oversights in their official solutions. Five red flags flipped to green, not because the AI changed its answer, but because human science caught up to the machine's calculation."
+   "text": "One by one, the benchmark authors corrected the sign slips and algebraic oversights in their official solutions. Five red flags flipped to green, not because the AI changed its answer, but because human science caught up to the machine's calculation.",
+   "speed": 0.85
   },
   {
    "n": 20,
    "title": "The True Score (98%)",
    "start": 0.35,
-   "text": "Once the benchmark key was fixed, GPT-6 Astra's true score surged from eighty-eight percent to a staggering forty-nine out of fifty: ninety-eight percent on unpublished, frontier-level theoretical physics."
+   "text": "Once the benchmark key was fixed, GPT-6 Astra's true score surged from eighty-eight percent to a staggering forty-nine out of fifty: ninety-eight percent on unpublished, frontier-level theoretical physics.",
+   "speed": 0.85
   },
   {
    "n": 21,
    "title": "Beyond Benchmarks (Navier-Stokes)",
    "start": 0.35,
-   "text": "And this wasn't an isolated party trick. Around the same time, researchers deployed a swarm of GPT-6 Astra agents against one of the hardest open challenges in all of mathematics: the Navier-Stokes Millennium Prize Problem governing fluid dynamics."
+   "text": "And this wasn't an isolated party trick. Around the same time, OpenAI reported deploying a swarm of its most advanced AI agents against one of the hardest open challenges in mathematics: the Navier-Stokes Millennium Prize Problem of fluid dynamics.",
+   "speed": 0.85
   },
   {
    "n": 22,
    "title": "Formal Verification with Lean",
    "start": 0.35,
-   "text": "To ensure there wasn't even a single hidden sign flip or logical gap, Astra translated its breakthrough into Lean, a formal proof assistant that forces every mathematical step to be mechanically verified by logic rules before a human ever reads it."
+   "text": "To ensure there wasn't a single hidden sign flip or logical gap, GPT-6 Astra translated the proof into Lean, a formal proof assistant that mechanically verifies every mathematical step before a human ever reads it.",
+   "speed": 0.85
   },
   {
    "n": 23,
    "title": "The Paradigm Shift",
    "start": 0.35,
-   "text": "Think about what this means for the future of research. For the past decade, humans built benchmarks to measure whether AI was smart enough to join the scientific conversation. Now, AI is stepping into the role of an automated peer reviewer, auditing human calculations for subtle blind spots."
+   "text": "Think about what this means for research. For the past decade, humans built benchmarks to measure whether AI was smart enough to join the scientific conversation. Now, AI is becoming an automated peer reviewer, auditing human calculations for subtle blind spots.",
+   "speed": 0.85
   },
   {
    "n": 24,
    "title": "Closing Takeaway & End Screen",
    "start": 0.35,
-   "text": "The next great breakthroughs in physics and mathematics won't come from humans working alone, or from AI guessing in the dark. They will come from pairing human physical intuition with relentless machine verification. Thanks for watching, and if you enjoyed this deep dive, check out the video on screen next."
+   "text": "The next great breakthroughs in physics won't come from humans working alone, or from AI guessing in the dark. They will come from pairing human intuition with relentless machine verification. Thanks for watching, and check out the next video on screen.",
+   "speed": 0.85
   }
  ],
  "narrationEnd": 18.0
