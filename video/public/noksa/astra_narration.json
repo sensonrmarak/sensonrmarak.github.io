@@ -1,50 +1,50 @@
 [
  {
   "start": 0.2,
-  "end": 6.520333333333333,
-  "speed": 0.95,
+  "end": 6.71825,
+  "speed": 1.01,
   "text": "What happens when an AI model takes a graduate-level physics exam, and ends up correcting the professors who wrote it?"
  },
  {
-  "start": 7.2,
-  "end": 14.363333333333333,
-  "speed": 1.35,
+  "start": 7.05,
+  "end": 16.574291666666667,
+  "speed": 1.3,
   "text": "Researchers recently tested GPT-6 Astra on TheoPhysEval: fifty unpublished, research-level theoretical physics problems, written and graded by domain experts."
  },
  {
-  "start": 15.2,
-  "end": 21.201166666666666,
-  "speed": 0.95,
+  "start": 16.68,
+  "end": 22.826916666666666,
+  "speed": 0.97,
   "text": "When the initial results came back, Astra scored eighty-eight percent, appearing to miss six difficult questions."
  },
  {
   "start": 23.2,
-  "end": 32.813,
-  "speed": 0.95,
+  "end": 32.84804166666667,
+  "speed": 1.09,
   "text": "But Astra hadn't just guessed. Inside a coding sandbox, it searched the literature, and wrote its own Python verification scripts to check every multi-page derivation."
  },
  {
   "start": 33.2,
-  "end": 42.82929166666667,
-  "speed": 1.15,
+  "end": 42.81154166666667,
+  "speed": 1.22,
   "text": "When the benchmark authors audited those six discrepancies, they spotted something unexpected. A subtle minus-versus-plus sign flip, hidden deep inside their own official answer key."
  },
  {
   "start": 43.2,
-  "end": 49.42925,
-  "speed": 0.95,
+  "end": 49.688250000000004,
+  "speed": 0.97,
   "text": "The physicists re-checked the proofs, confirmed five separate errors in their grading key, and updated the benchmark."
  },
  {
   "start": 51.2,
-  "end": 57.78604166666667,
-  "speed": 0.95,
+  "end": 58.21866666666667,
+  "speed": 0.97,
   "text": "Once fixed, Astra's true score jumped from eighty-eight percent to a near-perfect ninety-eight. Forty-nine out of fifty."
  },
  {
   "start": 59.2,
-  "end": 63.579,
-  "speed": 1.11,
+  "end": 63.514875,
+  "speed": 1.22,
   "text": "AI isn't just solving tough equations anymore. It's beginning to audit human science."
  }
 ]

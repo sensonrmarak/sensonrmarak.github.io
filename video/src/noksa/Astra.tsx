@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Easing,
+  Img,
   interpolate,
   spring,
   staticFile,
@@ -746,14 +747,12 @@ const Scene8: React.FC = () => {
 
 const Wordmark: React.FC = () => {
   const g = useCurrentFrame();
-  const op = ease(g, S(1.0), S(2.0)) * 0.85;
+  const op = ease(g, S(1.0), S(2.0)) * 0.95;
   return (
-    <div style={{ position: "absolute", right: 100, bottom: 60, display: "flex", alignItems: "center", gap: 12, opacity: op }}>
-      <div style={{ width: 30, height: 30, borderRadius: 8, border: `2px solid ${CY}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 800, fontSize: 18, color: CY }}>N</div>
-      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 20, letterSpacing: 3, color: TXT }}>
-        NOKSA <span style={{ color: GR, fontWeight: 500 }}>EXPLAINS</span>
-      </div>
-    </div>
+    <Img
+      src={staticFile("noksa/noksa_logo.png")}
+      style={{ position: "absolute", right: 56, bottom: 44, width: 120, height: 120, opacity: op, filter: "drop-shadow(0 6px 18px rgba(0,0,0,0.5))" }}
+    />
   );
 };
 

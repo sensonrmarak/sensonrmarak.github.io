@@ -1,4 +1,4 @@
-# Builds narration (Kokoro bf_emma) + synthesized music/SFX mix for the Noksa Astra explainer.
+# Builds narration (Kokoro am_fenrir, same voice as the Noksa Webcasts films) + synthesized music/SFX mix for the Noksa Astra explainer.
 import json, sys, numpy as np, soundfile as sf
 from kokoro import KPipeline
 SR = 24000
@@ -14,10 +14,10 @@ LINES = [
  (59.0, 65.0, "AI isn't just solving tough equations anymore. It's beginning to audit human science."),
 ]
 SPOKEN = {"GPT-6": "G P T six", "TheoPhysEval": "Theo Phys Eval"}
-p = KPipeline(lang_code='b')
+p = KPipeline(lang_code='a')
 def tts(text, speed):
     for k, v in SPOKEN.items(): text = text.replace(k, v)
-    a = np.concatenate([x.audio.numpy() for x in p(text, voice='bf_emma', speed=speed)])
+    a = np.concatenate([x.audio.numpy() for x in p(text, voice='am_fenrir', speed=speed)])
     # trim silence
     idx = np.where(np.abs(a) > 0.01)[0]
     return a[idx[0]:idx[-1] + 1]
@@ -25,10 +25,11 @@ N = int(65 * SR)
 voice = np.zeros(N)
 meta = []
 for a, b, text in LINES:
-    lead = 0.2
-    room = (b - a) - lead - 0.15
+    lead = {7.0: 0.05, 15.0: 1.68}.get(a, 0.2)
+    nxt = {7.0: 16.62}.get(a, b - 0.15)
+    room = nxt - (a + lead)
     if b == 65.0: room = 4.4  # leave the end-card hold quiet
-    speed = 0.95
+    speed = 0.975
     clip = tts(text, speed)
     while len(clip) / SR > room and speed < 1.35:
         speed += 0.04
