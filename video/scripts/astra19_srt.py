@@ -4,13 +4,14 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 d = json.loads((root / "src/astra19/script.json").read_text())
 SUBS = [("GPT-6", "G P T six"), ("TheoPhysEval", "Theo Phys Eval")]
+OFFSET = 4.0  # the 4 s logo intro plays before scene 1
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 def ts(t):
     ms = int(round(t * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 cues = []
 for sc in d["scenes"]:
-    n = sc["n"]; T0 = (n - 1) * d["sceneSeconds"]
+    n = sc["n"]; T0 = OFFSET + (n - 1) * d["sceneSeconds"]
     toks = json.loads((root / f"public/astra19/s{n:02d}_words.json").read_text())["words"]
     words = sc["text"].split()
     A, owner = [], []
@@ -46,6 +47,7 @@ with open(out / "astra19_documentary.srt", "w") as f:
     for i, (a, b, t) in enumerate(cues, 1):
         nb = cues[i][0] if i < len(cues) else b + 1
         f.write(f"{i}\n{ts(a)} --> {ts(min(b + 0.25, nb - 0.02))}\n{t}\n\n")
-ch = [f"{((s['n']-1)*19)//60}:{((s['n']-1)*19)%60:02d} {s['title']}" for s in d["scenes"]]
+def mmss(t): return f"{int(t)//60}:{int(t)%60:02d}"
+ch = [f"{mmss(0 if s['n'] == 1 else OFFSET + (s['n']-1)*19)} {s['title']}" for s in d["scenes"]]
 (out / "youtube_chapters.txt").write_text("\n".join(ch) + "\n")
 print(len(cues), "cues")

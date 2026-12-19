@@ -1,6 +1,7 @@
 import React from "react";
 import { C, Card, Header, Label, MONO, Ring, S, SANS, ease, lin, mix, useSpring } from "./lkit";
 import { Shell, useScene } from "./Shell";
+import { LikeSubscribe } from "./Brand";
 import { FLAGGED, ProblemGrid } from "./ActII";
 
 const K4 = "Act IV · A New Kind of Peer Review";
@@ -211,6 +212,7 @@ export const Scene24: React.FC = () => {
       <div style={{ position: "absolute", left: 1140, top: 600, width: 280, height: 280, borderRadius: 140, border: `2px dashed ${C.human}66`, opacity: end, display: "flex", alignItems: "center", justifyContent: "center",
         fontFamily: SANS, fontSize: 28, color: C.human }}>Subscribe</div>
       <Label x={360} y={950} w={1060} a={end} col={C.human} size={26} weight={500}>Thanks for watching</Label>
+      <LikeSubscribe at={2.4} x={560} y={760} />
     </Shell>
   );
 };

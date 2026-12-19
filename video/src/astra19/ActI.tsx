@@ -1,6 +1,7 @@
 import React from "react";
 import { C, Card, Glass, Header, Label, MONO, S, SANS, ease, lin, mix, useSpring } from "./lkit";
 import { Shell, useScene } from "./Shell";
+import { LikeSubscribe } from "./Brand";
 
 const K1 = "Act I · The Benchmark Crisis";
 
@@ -96,6 +97,7 @@ export const Scene03: React.FC = () => {
       </div>
       <Label x={560} y={800} w={800} a={name} col={C.astra} size={52} weight={800}>TheoPhysEval</Label>
       <Label x={560} y={872} w={800} a={name} col={C.human} size={26} weight={500}>an exam no model could have seen</Label>
+      <LikeSubscribe at={1.4} x={1000} y={96} />
     </Shell>
   );
 };
