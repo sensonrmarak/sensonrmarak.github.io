@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import words from "../../public/bgmi/s01_words.json";
-import { Background, C, GRAD, Logo, MONO, S, SANS, Wash, breath, ease, gradText, lin, useSpring, wordFinder } from "./kit";
+import { Background, C, DISPLAY, GRAD, Logo, MONO, S, SANS, Wash, breath, ease, gradText, lin, useSpring, wordFinder } from "./kit";
 
 /* Scene 1 (0:00-0:19) - Cold open hook, editorial / no-box art direction.
    A saffron-gold brushstroke sweeps the canvas behind a crosshair, the headline rises word by word on a 3D-tilted plane,
@@ -125,17 +125,17 @@ export const Scene01: React.FC = () => {
           {/* headline on a 3D-tilted plane */}
           <div style={{ position: "absolute", left: 0, right: 0, top: 380, perspective: 1400 }}>
             <div style={{ transform: `rotateX(${tilt}deg) rotateY(${sway}deg)`, transformOrigin: "50% 100%", textAlign: "center" }}>
-              <div style={{ height: 116, overflow: "hidden", display: "flex", justifyContent: "center", gap: 26 }}>
+              <div style={{ height: 142, overflow: "hidden", display: "flex", justifyContent: "center", gap: 26 }}>
                 {head.map((wd, i) => {
                   const p = ease(f, S(2.25 + i * 0.14), S(3.05 + i * 0.14));
-                  return <span key={wd} style={{ display: "inline-block", transform: `translateY(${(1 - p) * 118}px)`, fontFamily: SANS, fontWeight: 800, fontSize: 96, color: C.ink, letterSpacing: -2.5 }}>{wd}</span>;
+                  return <span key={wd} style={{ display: "inline-block", transform: `translateY(${(1 - p) * 144}px)`, fontFamily: DISPLAY, fontWeight: 700, fontSize: 112, color: C.ink, letterSpacing: 0 }}>{wd}</span>;
                 })}
               </div>
-              <div style={{ height: 130, overflow: "hidden", marginTop: 52, display: "flex", justifyContent: "center", gap: 26 }}>
+              <div style={{ height: 150, overflow: "hidden", marginTop: 26, display: "flex", justifyContent: "center", gap: 26 }}>
                 {(["Became", "BGMI"] as const).map((wd, i) => {
                   const p = ease(f, S(2.7 + i * 0.18), S(3.55 + i * 0.18));
                   const isB = i === 1;
-                  return <span key={wd} style={{ display: "inline-block", transform: `translateY(${(1 - p) * 130}px) scale(${isB ? 1 + 0.04 * glowBGMI : 1})`, fontFamily: SANS, fontWeight: 900, fontSize: 104,
+                  return <span key={wd} style={{ display: "inline-block", transform: `translateY(${(1 - p) * 152}px) scale(${isB ? 1 + 0.04 * glowBGMI : 1})`, fontFamily: DISPLAY, fontWeight: 700, fontSize: 120,
                     letterSpacing: isB ? -1 : -2.5, ...(isB ? gradText(GRAD.gold) : { color: C.blue }), filter: isB ? `drop-shadow(0 ${10 * glowBGMI}px ${24 * glowBGMI}px rgba(217,119,6,0.25))` : undefined }}>{wd}</span>;
                 })}
               </div>

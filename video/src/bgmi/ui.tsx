@@ -1,0 +1,224 @@
+import React from "react";
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
+import { Background, C, DISPLAY, GRAD, HAND, Logo, MONO, S, SANS, SERIF, Wash, breath, ease, gradText, jitter, lin, torn, useSpring, wordFinder } from "./kit";
+import { WORDS } from "./words";
+
+/* Shared editorial building blocks for BGMI scenes 2-26: open-canvas typography, hairlines and soft washes only (no boxes). */
+export { C, DISPLAY, GRAD, HAND, MONO, S, SANS, SERIF, Wash, ease, gradText, jitter, lin, torn, useSpring };
+export const EMERALD = "#059669", CORAL = "#DC2626", SAFFRON = "#F59E0B", COBALT = "#2563EB", SLATE = "#64748B";
+export const WASH = { gold: "rgba(254,243,199,0.95)", blue: "rgba(219,234,254,0.95)", coral: "rgba(254,226,226,0.95)", emerald: "rgba(209,250,229,0.95)", slate: "rgba(226,232,240,0.9)" };
+export type Tone = "gold" | "blue" | "coral" | "emerald" | "ink";
+export const TONE: Record<Tone, { col: string; g?: string; wash: string; hi: string }> = {
+  gold: { col: "#C2410C", wash: WASH.gold, hi: "rgba(255,213,74,0.9)" },
+  blue: { col: "#1D4ED8", wash: WASH.blue, hi: "rgba(147,197,253,0.85)" },
+  coral: { col: "#B91C1C", wash: WASH.coral, hi: "rgba(252,165,165,0.9)" },
+  emerald: { col: "#047857", wash: WASH.emerald, hi: "rgba(134,239,172,0.85)" },
+  ink: { col: C.ink, wash: WASH.slate, hi: "rgba(214,211,209,0.9)" },
+};
+const hash = (t: string) => { let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 9973; return h; };
+/* highlighter swipe (rough-edged marker stroke) behind inline content */
+const HL = "polygon(0% 18%, 4% 10%, 20% 14%, 40% 8%, 62% 13%, 80% 7%, 97% 12%, 100% 30%, 98% 70%, 100% 88%, 82% 93%, 60% 88%, 38% 94%, 18% 89%, 3% 93%, 1% 70%)";
+export const Highlight: React.FC<{ p: number; color: string; children: React.ReactNode }> = ({ p, color, children }) => (
+  <span style={{ position: "relative", display: "inline-block" }}>
+    <span style={{ position: "absolute", left: "-4%", right: "-4%", top: "16%", bottom: "4%", background: color, clipPath: HL, transformOrigin: "0 50%", transform: `scaleX(${p}) rotate(-1deg)`, mixBlendMode: "multiply" }} />
+    <span style={{ position: "relative" }}>{children}</span>
+  </span>
+);
+export const toneText = (t: Tone): React.CSSProperties => ({ color: TONE[t].col });
+
+/* word timing for scene n: w("ban") -> seconds; exact(token) for spelled-out acronyms */
+export const useWords = (n: number) => {
+  const ws = WORDS[n];
+  const w = wordFinder(ws);
+  const exact = (tok: string, k = 0, fb = 5) => { const m = ws.filter((x) => x.w === tok); return m[k] ? m[k].s : fb; };
+  return { w, exact, end: ws.length ? ws[ws.length - 1].e : 17 };
+};
+
+export const dash = (len: number, q: number) => ({ strokeDasharray: len, strokeDashoffset: len * (1 - Math.max(0, Math.min(1, q))) });
+export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+export const pseudo = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+/* scene frame: background, breath fade, slow camera push, 3D tilt drift, logo, narration */
+export const Shell: React.FC<{ n: number; warm?: [number, number]; cool?: [number, number]; children: React.ReactNode }> = ({ n, warm, cool, children }) => {
+  const f = useCurrentFrame();
+  const push = 1 + ease(f, 0, S(19), 0, 0.045);
+  return (
+    <AbsoluteFill>
+      <Background scene={n} warm={warm} cool={cool} />
+      <AbsoluteFill style={{ opacity: breath(f), transform: `scale(${push})` }}>{children}</AbsoluteFill>
+      <Logo instant />
+      <Audio src={staticFile(`bgmi/s${String(n).padStart(2, "0")}.wav`)} />
+    </AbsoluteFill>
+  );
+};
+
+/* typewriter kicker: characters type on, with a stamped rule */
+export const Kicker: React.FC<{ at: number; text: string; x: number; y: number; tone?: Tone; align?: "left" | "center" }> = ({ at, text, x, y, tone = "gold", align = "left" }) => {
+  const f = useCurrentFrame();
+  const n = Math.floor(lin(f, S(at), S(at + 0.04 * text.length + 0.1)) * text.length);
+  const p = ease(f, S(at), S(at + 0.6));
+  const col = TONE[tone].col;
+  return (
+    <div style={{ position: "absolute", left: align === "center" ? 0 : x, right: align === "center" ? 0 : undefined, top: y, display: "flex", justifyContent: align === "center" ? "center" : "flex-start", alignItems: "center", gap: 14, opacity: p }}>
+      <div style={{ width: 14, height: 14, borderRadius: 7, background: col }} />
+      <div style={{ fontFamily: MONO, fontSize: 26, fontWeight: 700, letterSpacing: 2, color: col, textTransform: "uppercase", whiteSpace: "pre" }}>
+        {text.slice(0, n)}<span style={{ opacity: n < text.length && Math.floor(f / 8) % 2 ? 1 : 0 }}>▌</span>
+      </div>
+    </div>
+  );
+};
+
+/* headline: words rise from behind a mask, one by one. A segment is [text, tone]. */
+export type Seg = [string, Tone?];
+export const Headline: React.FC<{ at: number; lines: Seg[][]; x: number; y: number; size?: number; align?: "left" | "center"; stagger?: number; weight?: number; width?: number }> = ({
+  at, lines, x, y, size = 78, align = "left", stagger = 0.09, weight = 700, width }) => {
+  const f = useCurrentFrame();
+  const sz = size * 1.02;
+  let k = 0;
+  return (
+    <div style={{ position: "absolute", left: align === "center" ? 0 : x, right: align === "center" ? 0 : undefined, top: y, width }}>
+      {lines.map((ln, li) => (
+        <div key={li} style={{ display: "flex", flexWrap: "nowrap", justifyContent: align === "center" ? "center" : "flex-start", gap: sz * 0.22, height: sz * 1.2, overflow: "hidden" }}>
+          {ln.flatMap(([txt, tone]) => txt.split(" ").map((wd) => {
+            const t0 = at + stagger * k; k++;
+            const p = ease(f, S(t0), S(t0 + 0.7));
+            const hp = ease(f, S(t0 + 0.45), S(t0 + 0.95));
+            const word = <span style={{ fontFamily: DISPLAY, fontWeight: weight, fontSize: sz, lineHeight: 1.12, letterSpacing: 0, color: C.ink, textTransform: "none" }}>{wd}</span>;
+            return <span key={k} style={{ display: "inline-block", transform: `translateY(${(1 - p) * sz * 1.25}px)` }}>{tone ? <Highlight p={hp} color={TONE[tone].hi}>{word}</Highlight> : word}</span>;
+          }))}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+/* body line that fades/slides in */
+export const Line: React.FC<{ at: number; x: number; y: number; text: React.ReactNode; size?: number; color?: string; width?: number; align?: "left" | "center" }> = ({ at, x, y, text, size = 30, color = C.slate, width, align = "left" }) => {
+  const f = useCurrentFrame();
+  const p = ease(f, S(at), S(at + 0.9));
+  return <div style={{ position: "absolute", left: align === "center" ? 0 : x, right: align === "center" ? 0 : undefined, top: y + (1 - p) * 24, width, opacity: p, textAlign: align, fontFamily: SANS, fontSize: size, fontWeight: 500, color: color === C.slate ? "#44403C" : color, lineHeight: 1.38 }}>{text}</div>;
+};
+
+/* torn-paper label, slightly askew, with a coloured edge and a piece of tape */
+export const Callout: React.FC<{ at: number; x: number; y: number; text: React.ReactNode; tone?: Tone; size?: number; sub?: string; align?: "left" | "center" | "right"; leader?: number }> = ({
+  at, x, y, text, tone = "gold", size = 40, sub, align = "left" }) => {
+  const f = useCurrentFrame();
+  const spr = useSpring();
+  const s = spr(f, S(at));
+  const seed = hash(typeof text === "string" ? text : String(x + y));
+  const rot = ((seed % 7) - 3) * 0.55;
+  const [jx, jy] = jitter(f, seed, 0.8, 6);
+  const tx = align === "center" ? "-50%" : align === "right" ? "-100%" : "0";
+  const fs = size * 0.82;
+  return (
+    <div style={{ position: "absolute", left: x + jx, top: y + jy, transform: `translate(${tx}, ${(1 - s) * 40}px) rotate(${rot + (1 - s) * 6}deg) scale(${0.85 + 0.15 * s})`, opacity: Math.min(1, s * 1.5), filter: "drop-shadow(3px 5px 0 rgba(60,40,20,0.16))" }}>
+      <div style={{ position: "relative", background: C.paper, clipPath: torn(seed, 14, 3.5), padding: `${fs * 0.32}px ${fs * 0.6}px ${fs * 0.36}px ${fs * 0.6 + 10}px`, textAlign: align === "center" ? "center" : "left" }}>
+        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 10, background: TONE[tone].col }} />
+        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: fs, letterSpacing: -fs * 0.01, whiteSpace: "nowrap", color: tone === "ink" ? C.ink : TONE[tone].col, lineHeight: 1.1 }}>{text}</div>
+        {sub && <div style={{ marginTop: 6, fontFamily: MONO, fontSize: 18, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color: "#57534E", whiteSpace: "nowrap" }}>{sub}</div>}
+      </div>
+    </div>
+  );
+};
+
+/* counting number */
+export const Count: React.FC<{ at: number; dur?: number; to: number; x: number; y: number; prefix?: string; suffix?: string; tone?: Tone; size?: number; label?: string; align?: "left" | "center" }> = ({
+  at, dur = 1.8, to, x, y, prefix = "", suffix = "", tone = "gold", size = 120, label, align = "left" }) => {
+  const f = useCurrentFrame();
+  const p = ease(f, S(at), S(at + dur));
+  const v = Math.round(to * p);
+  const txt = `${prefix}${to.toLocaleString("en-US")}${suffix}`;
+  const sz = size * 1.1;
+  const wEst = txt.length * sz * 0.5 + 40, hEst = sz * 0.95;
+  const ring = ease(f, S(at + dur * 0.7), S(at + dur * 0.7 + 0.7));
+  const col = TONE[tone].col;
+  return (
+    <div style={{ position: "absolute", left: x, top: y, transform: align === "center" ? "translateX(-50%)" : undefined, textAlign: align, opacity: lin(f, S(at), S(at + 0.3)) }}>
+      <svg width={wEst + 60} height={hEst + 40} style={{ position: "absolute", left: align === "center" ? "50%" : -30, top: -14, transform: align === "center" ? "translateX(-50%)" : undefined, overflow: "visible" }}>
+        <path d={`M ${wEst * 0.1 + 30} ${hEst * 0.12 + 14} C ${wEst * 0.5} ${-4}, ${wEst + 60} ${hEst * 0.05}, ${wEst + 50} ${hEst * 0.55 + 20} S ${wEst * 0.6} ${hEst + 44}, ${wEst * 0.2} ${hEst + 26} S ${4} ${hEst * 0.25 + 10}, ${wEst * 0.42} ${10}`}
+          fill="none" stroke={col} strokeWidth={5} strokeLinecap="round" opacity={0.75} strokeDasharray={2 * (wEst + hEst) * 1.4} strokeDashoffset={2 * (wEst + hEst) * 1.4 * (1 - ring)} />
+      </svg>
+      <div style={{ position: "relative", fontFamily: DISPLAY, fontWeight: 700, fontSize: sz, letterSpacing: 0, lineHeight: 1.05, fontVariantNumeric: "tabular-nums", color: col }}>{prefix}{v.toLocaleString("en-US")}{suffix}</div>
+      {label && <div style={{ position: "relative", marginTop: 8, fontFamily: MONO, fontSize: 22, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "#44403C", opacity: lin(f, S(at + 0.5), S(at + 1.1)) }}>{label}</div>}
+    </div>
+  );
+};
+
+/* a full-canvas svg layer */
+export const Svg: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
+  <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, overflow: "visible", filter: "drop-shadow(3px 5px 0 rgba(60,40,20,0.14))", ...style }}>{children}</svg>
+);
+
+/* expanding ripple rings (beacons, pulses) */
+export const Ripple: React.FC<{ x: number; y: number; col: string; at: number; r?: number; period?: number; n?: number }> = ({ x, y, col, at, r = 60, period = 90, n = 3 }) => {
+  const f = useCurrentFrame();
+  const on = ease(f, S(at), S(at + 0.6));
+  if (on <= 0) return null;
+  return (
+    <g>
+      {Array.from({ length: n }, (_, i) => { const q = (((f - S(at)) / period + i / n) % 1 + 1) % 1; return <circle key={i} cx={x} cy={y} r={6 + q * r} fill="none" stroke={col} strokeWidth={3 * (1 - q) + 0.6} opacity={on * (1 - q) * 0.8} />; })}
+      <circle cx={x} cy={y} r={7 * on} fill={col} />
+    </g>
+  );
+};
+
+/* simple person silhouette (head + shoulders), used for crowds, players and families */
+export const Person: React.FC<{ x: number; y: number; s?: number; col?: string; op?: number }> = ({ x, y, s = 1, col = C.ink, op = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={op}>
+    <circle cx={0} cy={-46} r={16} fill={col} />
+    <path d="M-30 0 C-30 -24,-16 -28,0 -28 C16 -28,30 -24,30 0 Z" fill={col} />
+  </g>
+);
+
+/* smartphone line silhouette (rounded, 2.5D tilt applied by caller) */
+export const Phone: React.FC<{ x: number; y: number; s?: number; children?: React.ReactNode; stroke?: string; fill?: string }> = ({ x, y, s = 1, children, stroke = C.ink, fill = "#FFFFFF" }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-70} y={-140} width={140} height={280} rx={24} fill={fill} stroke={stroke} strokeWidth={5} style={{ filter: "drop-shadow(0 20px 30px rgba(15,23,42,0.10))" }} />
+    <rect x={-22} y={-128} width={44} height={8} rx={4} fill={stroke} opacity={0.8} />
+    {children}
+  </g>
+);
+
+/* headset line icon */
+export const Headset: React.FC<{ x: number; y: number; s?: number; col?: string; p?: number }> = ({ x, y, s = 1, col = C.ink, p = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke={col} strokeWidth={6} strokeLinecap="round">
+    <path d="M-40 10 C-40 -40,40 -40,40 10" style={dash(140, p)} />
+    <path d="M-46 6 v26 M46 6 v26" strokeWidth={14} style={dash(30, p * 1.5 - 0.3)} />
+    <path d="M40 34 C40 54,20 60,6 60" style={dash(50, p * 1.6 - 0.6)} />
+    <circle cx={2} cy={60} r={4} fill={col} opacity={clamp01(p * 2 - 1)} />
+  </g>
+);
+
+/* ---------- simplified India outline (lon, lat), stylised for motion graphics ---------- */
+const INDIA: [number, number][] = [
+  [68.2, 23.7], [70.0, 22.9], [70.2, 20.9], [72.6, 21.2], [72.8, 19.0], [73.4, 16.4], [74.6, 13.4], [75.4, 11.6], [76.3, 9.5], [77.5, 8.1], [78.2, 8.9],
+  [79.3, 10.3], [79.9, 11.6], [80.3, 13.2], [80.1, 15.4], [81.3, 16.3], [82.4, 17.0], [84.8, 19.2], [86.4, 20.0], [87.0, 21.5], [88.9, 21.7],
+  [88.7, 24.2], [88.2, 26.3], [89.9, 26.2], [90.1, 25.3], [92.0, 25.1], [92.2, 24.0], [92.6, 22.4], [93.4, 22.9], [94.3, 24.1], [95.1, 25.9],
+  [96.2, 27.2], [97.3, 28.1], [96.0, 29.3], [94.5, 29.2], [92.0, 27.8], [89.9, 26.9], [88.8, 28.0], [88.1, 27.4], [88.0, 26.5], [85.0, 26.6],
+  [84.1, 27.5], [83.3, 27.4], [81.1, 28.4], [80.1, 28.8], [80.3, 30.2], [79.0, 31.2], [78.7, 32.5], [79.4, 32.9], [78.9, 34.3], [77.8, 35.5],
+  [76.0, 35.9], [75.0, 36.6], [74.2, 35.1], [73.8, 34.3], [74.2, 33.0], [74.6, 32.5], [75.3, 32.2], [74.5, 31.0], [73.9, 30.0], [73.2, 29.4],
+  [72.3, 28.0], [70.8, 27.7], [70.0, 26.6], [70.2, 25.0], [69.0, 24.3],
+];
+export type Geo = (lon: number, lat: number) => [number, number];
+export const geo = (ox: number, oy: number, k: number): Geo => (lon, lat) => [ox + (lon - 68) * k, oy + (37 - lat) * k * 1.06];
+export const indiaPath = (g: Geo) => INDIA.map(([lo, la], i) => { const [x, y] = g(lo, la); return `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; }).join(" ") + "Z";
+export const CITY = { delhi: [77.2, 28.6], mumbai: [72.9, 19.1], bengaluru: [77.6, 13.0], shillong: [91.9, 25.6], kolkata: [88.4, 22.6], chennai: [80.3, 13.1], hyderabad: [78.5, 17.4], pune: [73.9, 18.5], jaipur: [75.8, 26.9], lucknow: [80.9, 26.8], patna: [85.1, 25.6], guwahati: [91.7, 26.1] } as const;
+export const IndiaMap: React.FC<{ g: Geo; p: number; fill?: string; stroke?: string; fillA?: number; id?: string }> = ({ g, p, fill = "#FEF3C7", stroke = C.gold, fillA = 0.55, id = "in" }) => (
+  <g>
+    <defs><linearGradient id={`${id}F`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={fill} /><stop offset="1" stopColor="#DBEAFE" /></linearGradient></defs>
+    <path d={indiaPath(g)} fill={`url(#${id}F)`} opacity={fillA * clamp01(p * 1.6 - 0.6)} />
+    <path d={indiaPath(g)} fill="none" stroke={stroke} strokeWidth={3} strokeLinejoin="round" style={dash(3200, p)} />
+  </g>
+);
+
+/* curved arc between two points (quadratic, bowed upward) */
+export const arcD = (a: [number, number], b: [number, number], bow = 0.3) => {
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
+  return `M${a[0]} ${a[1]} Q${mx + dy * bow} ${my - Math.abs(dx) * bow} ${b[0]} ${b[1]}`;
+};
+export const qPoint = (a: [number, number], b: [number, number], bow: number, t: number): [number, number] => {
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
+  const c: [number, number] = [mx + dy * bow, my - Math.abs(dx) * bow];
+  const u = 1 - t;
+  return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]];
+};

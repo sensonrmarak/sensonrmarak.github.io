@@ -1,3 +1,4 @@
+import React from "react";
 import { Composition } from "remotion";
 import { Main } from "./Main";
 import { StyleScene } from "./Styles";
@@ -17,6 +18,11 @@ import * as A1 from "./astra10/ActI";
 import { Scene01 as Astra19S01 } from "./astra19/Scene01";
 import { Intro as Astra19Intro } from "./astra19/Brand";
 import { Scene01 as BgmiS01 } from "./bgmi/Scene01";
+import * as B1 from "./bgmi/ActI";
+import * as B2 from "./bgmi/ActII";
+import * as B3 from "./bgmi/ActIII";
+import * as B4 from "./bgmi/ActIV";
+const BG: Record<string, React.FC> = { ...B1, ...B2, ...B3, ...B4 } as unknown as Record<string, React.FC>;
 import * as L1 from "./astra19/ActI";
 import * as L2 from "./astra19/ActII";
 import * as L3 from "./astra19/ActIII";
@@ -55,6 +61,7 @@ export const RemotionRoot = () => (
   <Composition id="MonsoonStatics" component={MonsoonStatics} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ layer: "paper" }} />
   <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
   <Composition id="Bgmi-S01" component={BgmiS01} durationInFrames={19 * 60} fps={60} width={1920} height={1080} />
+    {Array.from({ length: 25 }, (_, i) => { const id = String(i + 2).padStart(2, "0"); return <Composition key={`b${id}`} id={`Bgmi-S${id}`} component={BG[`Scene${id}`]} durationInFrames={19 * 60} fps={60} width={1920} height={1080} />; })}
     <Composition id="Astra19-Intro" component={Astra19Intro} durationInFrames={4 * 60} fps={60} width={1920} height={1080} />
     <Composition id="Astra19-S01" component={Astra19S01} durationInFrames={19 * 60} fps={60} width={1920} height={1080} />
     {Array.from({ length: 23 }, (_, i) => { const id = String(i + 2).padStart(2, "0"); return <Composition key={`l${id}`} id={`Astra19-S${id}`} component={A19[`Scene${id}`]} durationInFrames={19 * 60} fps={60} width={1920} height={1080} />; })}
