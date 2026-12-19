@@ -20,6 +20,11 @@ import { Intro as Astra19Intro } from "./astra19/Brand";
 import { Scene01 as BgmiS01 } from "./bgmi/Scene01";
 import * as B1 from "./bgmi/ActI";
 import { NsScene01 } from "./ns/Scene01";
+import * as N1 from "./ns/ActI";
+import * as N2 from "./ns/ActII";
+import * as N3 from "./ns/ActIII";
+import * as N4 from "./ns/ActIV";
+const NS: Record<string, React.FC> = { ...N1, ...N2, ...N3, ...N4 } as unknown as Record<string, React.FC>;
 import * as B2 from "./bgmi/ActII";
 import * as B3 from "./bgmi/ActIII";
 import * as B4 from "./bgmi/ActIV";
@@ -62,6 +67,7 @@ export const RemotionRoot = () => (
   <Composition id="MonsoonStatics" component={MonsoonStatics} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ layer: "paper" }} />
   <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
   <Composition id="Ns-S01" component={NsScene01} durationInFrames={19 * 60} fps={60} width={1920} height={1080} />
+    {Array.from({ length: 23 }, (_, i) => { const id = String(i + 2).padStart(2, "0"); return <Composition key={`n${id}`} id={`Ns-S${id}`} component={NS[`NsScene${id}`]} durationInFrames={19 * 60} fps={60} width={1920} height={1080} />; })}
   <Composition id="Bgmi-S01" component={BgmiS01} durationInFrames={19 * 60} fps={60} width={1920} height={1080} />
     {Array.from({ length: 25 }, (_, i) => { const id = String(i + 2).padStart(2, "0"); return <Composition key={`b${id}`} id={`Bgmi-S${id}`} component={BG[`Scene${id}`]} durationInFrames={19 * 60} fps={60} width={1920} height={1080} />; })}
     <Composition id="Astra19-Intro" component={Astra19Intro} durationInFrames={4 * 60} fps={60} width={1920} height={1080} />
