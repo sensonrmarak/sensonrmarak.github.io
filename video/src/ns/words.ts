@@ -1,0 +1,23 @@
+/* generated: per-scene narration word timings (Navier-Stokes documentary) */
+import w01 from "../../public/ns/s01_words.json";
+import w02 from "../../public/ns/s02_words.json";
+import w03 from "../../public/ns/s03_words.json";
+import w04 from "../../public/ns/s04_words.json";
+import w05 from "../../public/ns/s05_words.json";
+import w06 from "../../public/ns/s06_words.json";
+import w07 from "../../public/ns/s07_words.json";
+import w08 from "../../public/ns/s08_words.json";
+import w09 from "../../public/ns/s09_words.json";
+import w10 from "../../public/ns/s10_words.json";
+import w11 from "../../public/ns/s11_words.json";
+import w12 from "../../public/ns/s12_words.json";
+import w13 from "../../public/ns/s13_words.json";
+import w14 from "../../public/ns/s14_words.json";
+import w15 from "../../public/ns/s15_words.json";
+import w16 from "../../public/ns/s16_words.json";
+import w17 from "../../public/ns/s17_words.json";
+import w18 from "../../public/ns/s18_words.json";
+import w19 from "../../public/ns/s19_words.json";
+import w20 from "../../public/ns/s20_words.json";
+type W = { w: string; s: number; e: number }[];
+export const WORDS: Record<number, W> = { 1: w01.words, 2: w02.words, 3: w03.words, 4: w04.words, 5: w05.words, 6: w06.words, 7: w07.words, 8: w08.words, 9: w09.words, 10: w10.words, 11: w11.words, 12: w12.words, 13: w13.words, 14: w14.words, 15: w15.words, 16: w16.words, 17: w17.words, 18: w18.words, 19: w19.words, 20: w20.words, };

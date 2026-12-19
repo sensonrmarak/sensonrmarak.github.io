@@ -76,7 +76,7 @@ const Crosshair: React.FC<{ x: number; y: number; f: number; seed: number }> = (
     </g>
   );
 };
-export const Background: React.FC<{ scene: number; warm?: [number, number]; cool?: [number, number] }> = ({ scene }) => {
+export const Background: React.FC<{ scene: number; warm?: [number, number]; cool?: [number, number]; flow?: boolean }> = ({ scene, flow }) => {
   const f = useCurrentFrame();
   const t = (scene - 1) * SCENE_SEC + f / FPS;
   const dx = Math.sin(t * 0.03) * 26, dy = Math.cos(t * 0.025) * 18;
@@ -88,12 +88,26 @@ export const Background: React.FC<{ scene: number; warm?: [number, number]; cool
         <filter id={`pm${scene}`}><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves={3} seed={scene} /><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.33  0 0 0 0 0.30  0 0 0 0.09 -0.03" /></filter>
         <rect width={1920} height={1080} filter={`url(#pm${scene})`} />
       </svg>
+      {/* faint fluid streamlines (Navier-Stokes film) */}
+      {flow && (
+        <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+          {Array.from({ length: 16 }, (_, i) => {
+            const y0 = 40 + i * 66, ph = i * 0.9, A = 18 + (i % 4) * 9;
+            let d = "";
+            for (let x = -40; x <= 1960; x += 20) {
+              const y = y0 + A * Math.sin(x / (210 + (i % 3) * 60) + ph + t * 0.22) + 10 * Math.sin(x / 90 - t * 0.4 + i);
+              d += `${x < -30 ? "M" : "L"}${x} ${y.toFixed(1)}`;
+            }
+            return <path key={i} d={d} fill="none" stroke={i % 5 === 2 ? "#DBEAFE" : "#E5E7EB"} strokeWidth={i % 4 === 1 ? 2 : 1.2} opacity={0.8} />;
+          })}
+        </svg>
+      )}
       {/* faint topographic lines */}
-      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, transform: `translate(${dx}px, ${dy}px)` }}>
+      {!flow && <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, transform: `translate(${dx}px, ${dy}px)` }}>
         {HILLS.map((h, j) => Array.from({ length: h.n }, (_, i) => (
           <path key={`${j}-${i}`} d={contour(h.cx, h.cy, h.R * (i + 1), h.p + i * 0.35, t)} fill="none" stroke="#E5E7EB" strokeWidth={i % 4 === 3 ? 2 : 1.2} opacity={0.75} />
         )))}
-      </svg>
+      </svg>}
       {/* registration crosshairs */}
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         <Crosshair x={52} y={52} f={f} seed={1} /><Crosshair x={1868} y={52} f={f} seed={2} /><Crosshair x={52} y={1028} f={f} seed={3} /><Crosshair x={1868} y={1028} f={f} seed={4} />
