@@ -14,6 +14,7 @@ import { ThumbSeasons, ThumbMonsoon } from "./thumbs/Thumbs";
 import { WbLesson, WbAePreview, WB_FRAMES, WB_FPS } from "./wb/WbLesson";
 import { Scene01 as Astra10S01 } from "./astra10/Scene01";
 import * as A1 from "./astra10/ActI";
+import { Scene01 as Astra19S01 } from "./astra19/Scene01";
 import * as A2 from "./astra10/ActII";
 import * as A3 from "./astra10/ActIII";
 import * as A4 from "./astra10/ActIV";
@@ -46,7 +47,8 @@ export const RemotionRoot = () => (
   <Composition id="UpscWbMonsoon" component={WbBranded} durationInFrames={brandedFrames(WB_FRAMES, WB_FPS)} fps={WB_FPS} width={3840} height={2160} />
   <Composition id="MonsoonStatics" component={MonsoonStatics} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ layer: "paper" }} />
   <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
-  <Composition id="Astra10-S01" component={Astra10S01} durationInFrames={25 * 60} fps={60} width={1920} height={1080} />
+  <Composition id="Astra19-S01" component={Astra19S01} durationInFrames={19 * 60} fps={60} width={1920} height={1080} />
+    <Composition id="Astra10-S01" component={Astra10S01} durationInFrames={25 * 60} fps={60} width={1920} height={1080} />
     {Array.from({ length: 23 }, (_, i) => { const id = String(i + 2).padStart(2, "0"); return <Composition key={id} id={`Astra10-S${id}`} component={A10[`Scene${id}`]} durationInFrames={25 * 60} fps={60} width={1920} height={1080} />; })}
   <Composition id="NoksaAstra" component={AstraExplainer} durationInFrames={ASTRA_FRAMES} fps={ASTRA_FPS} width={1920} height={1080} />
   </>
