@@ -5,15 +5,15 @@ import { WORDS } from "./words";
 
 /* Shared editorial building blocks for BGMI scenes 2-26: open-canvas typography, hairlines and soft washes only (no boxes). */
 export { C, DISPLAY, GRAD, HAND, MONO, S, SANS, SERIF, Wash, ease, gradText, jitter, lin, torn, useSpring };
-export const EMERALD = "#059669", CORAL = "#DC2626", SAFFRON = "#F59E0B", COBALT = "#2563EB", SLATE = "#64748B";
+export const EMERALD = "#059669", CORAL = "#DC2626", SAFFRON = "#EA580C", COBALT = "#2563EB", SLATE = "#4B5563", YELLOW = "#FACC15";
 export const WASH = { gold: "rgba(254,243,199,0.95)", blue: "rgba(219,234,254,0.95)", coral: "rgba(254,226,226,0.95)", emerald: "rgba(209,250,229,0.95)", slate: "rgba(226,232,240,0.9)" };
 export type Tone = "gold" | "blue" | "coral" | "emerald" | "ink";
 export const TONE: Record<Tone, { col: string; g?: string; wash: string; hi: string }> = {
-  gold: { col: "#C2410C", wash: WASH.gold, hi: "rgba(255,213,74,0.9)" },
-  blue: { col: "#1D4ED8", wash: WASH.blue, hi: "rgba(147,197,253,0.85)" },
-  coral: { col: "#B91C1C", wash: WASH.coral, hi: "rgba(252,165,165,0.9)" },
-  emerald: { col: "#047857", wash: WASH.emerald, hi: "rgba(134,239,172,0.85)" },
-  ink: { col: C.ink, wash: WASH.slate, hi: "rgba(214,211,209,0.9)" },
+  gold: { col: "#EA580C", wash: WASH.gold, hi: "rgba(250,204,21,0.92)" },
+  blue: { col: "#2563EB", wash: WASH.blue, hi: "rgba(250,204,21,0.92)" },
+  coral: { col: "#DC2626", wash: WASH.coral, hi: "rgba(250,204,21,0.92)" },
+  emerald: { col: "#059669", wash: WASH.emerald, hi: "rgba(250,204,21,0.92)" },
+  ink: { col: C.ink, wash: WASH.slate, hi: "rgba(250,204,21,0.92)" },
 };
 const hash = (t: string) => { let h = 7; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 9973; return h; };
 /* highlighter swipe (rough-edged marker stroke) behind inline content */
@@ -60,9 +60,9 @@ export const Kicker: React.FC<{ at: number; text: string; x: number; y: number; 
   const col = TONE[tone].col;
   return (
     <div style={{ position: "absolute", left: align === "center" ? 0 : x, right: align === "center" ? 0 : undefined, top: y, display: "flex", justifyContent: align === "center" ? "center" : "flex-start", alignItems: "center", gap: 14, opacity: p }}>
-      <div style={{ width: 14, height: 14, borderRadius: 7, background: col }} />
-      <div style={{ fontFamily: MONO, fontSize: 26, fontWeight: 700, letterSpacing: 2, color: col, textTransform: "uppercase", whiteSpace: "pre" }}>
-        {text.slice(0, n)}<span style={{ opacity: n < text.length && Math.floor(f / 8) % 2 ? 1 : 0 }}>▌</span>
+      <div style={{ width: 46 * p, height: 3, background: col }} />
+      <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 30, fontWeight: 700, letterSpacing: 0.5, color: col, whiteSpace: "pre" }}>
+        {text.slice(0, n)}
       </div>
     </div>
   );
@@ -96,32 +96,37 @@ export const Headline: React.FC<{ at: number; lines: Seg[][]; x: number; y: numb
 export const Line: React.FC<{ at: number; x: number; y: number; text: React.ReactNode; size?: number; color?: string; width?: number; align?: "left" | "center" }> = ({ at, x, y, text, size = 30, color = C.slate, width, align = "left" }) => {
   const f = useCurrentFrame();
   const p = ease(f, S(at), S(at + 0.9));
-  return <div style={{ position: "absolute", left: align === "center" ? 0 : x, right: align === "center" ? 0 : undefined, top: y + (1 - p) * 24, width, opacity: p, textAlign: align, fontFamily: SANS, fontSize: size, fontWeight: 500, color: color === C.slate ? "#44403C" : color, lineHeight: 1.38 }}>{text}</div>;
+  return <div style={{ position: "absolute", left: align === "center" ? 0 : x, right: align === "center" ? 0 : undefined, top: y + (1 - p) * 24, width, opacity: p, textAlign: align, fontFamily: SERIF, fontSize: size * 1.02, fontWeight: 500, color: color === C.slate ? "#374151" : color, lineHeight: 1.36 }}>{text}</div>;
 };
 
-/* torn-paper label, slightly askew, with a coloured edge and a piece of tape */
+/* editorial callout: serif text, never boxed; an ink underline draws itself beneath it and a small hand-drawn arrow points in */
 export const Callout: React.FC<{ at: number; x: number; y: number; text: React.ReactNode; tone?: Tone; size?: number; sub?: string; align?: "left" | "center" | "right"; leader?: number }> = ({
   at, x, y, text, tone = "gold", size = 40, sub, align = "left" }) => {
   const f = useCurrentFrame();
   const spr = useSpring();
   const s = spr(f, S(at));
+  const u = ease(f, S(at + 0.25), S(at + 1));
   const seed = hash(typeof text === "string" ? text : String(x + y));
-  const rot = ((seed % 7) - 3) * 0.55;
-  const [jx, jy] = jitter(f, seed, 0.8, 6);
+  const [jx, jy, jr] = jitter(f, seed, 0.7, 5);
   const tx = align === "center" ? "-50%" : align === "right" ? "-100%" : "0";
-  const fs = size * 0.82;
+  const fs = size * 0.86;
+  const col = TONE[tone].col;
+  const wob = (seed % 5) - 2;
   return (
-    <div style={{ position: "absolute", left: x + jx, top: y + jy, transform: `translate(${tx}, ${(1 - s) * 40}px) rotate(${rot + (1 - s) * 6}deg) scale(${0.85 + 0.15 * s})`, opacity: Math.min(1, s * 1.5), filter: "drop-shadow(3px 5px 0 rgba(60,40,20,0.16))" }}>
-      <div style={{ position: "relative", background: C.paper, clipPath: torn(seed, 14, 3.5), padding: `${fs * 0.32}px ${fs * 0.6}px ${fs * 0.36}px ${fs * 0.6 + 10}px`, textAlign: align === "center" ? "center" : "left" }}>
-        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 10, background: TONE[tone].col }} />
-        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: fs, letterSpacing: -fs * 0.01, whiteSpace: "nowrap", color: tone === "ink" ? C.ink : TONE[tone].col, lineHeight: 1.1 }}>{text}</div>
-        {sub && <div style={{ marginTop: 6, fontFamily: MONO, fontSize: 18, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color: "#57534E", whiteSpace: "nowrap" }}>{sub}</div>}
+    <div style={{ position: "absolute", left: x + jx, top: y + jy, transform: `translate(${tx}, ${(1 - s) * 34}px) rotate(${jr * 0.6}deg)`, opacity: Math.min(1, s * 1.5), textAlign: align === "center" ? "center" : align }}>
+      <div style={{ position: "relative", display: "inline-block" }}>
+        <div style={{ fontFamily: SERIF, fontWeight: 800, fontSize: fs, letterSpacing: -0.2, whiteSpace: "nowrap", color: tone === "ink" ? C.ink : col, lineHeight: 1.12 }}>{text}</div>
+        <div style={{ position: "absolute", left: 0, bottom: -12, width: `${u * 100}%`, height: 18, overflow: "hidden" }}>
+          <svg width={2000} height={18} viewBox="0 0 2000 18" style={{ display: "block" }}>
+            <path d={`M2 ${9 + wob} C 400 ${4 - wob}, 900 ${14 + wob}, 1400 ${8} S 1800 ${6 + wob}, 2000 9`} fill="none" stroke={col} strokeWidth={3.4} strokeLinecap="round" />
+          </svg>
+        </div>
       </div>
+      {sub && <div style={{ marginTop: 14, fontFamily: MONO, fontSize: 19, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color: "#4B5563", whiteSpace: "nowrap", opacity: u }}>{sub}</div>}
     </div>
   );
 };
 
-/* counting number */
 export const Count: React.FC<{ at: number; dur?: number; to: number; x: number; y: number; prefix?: string; suffix?: string; tone?: Tone; size?: number; label?: string; align?: "left" | "center" }> = ({
   at, dur = 1.8, to, x, y, prefix = "", suffix = "", tone = "gold", size = 120, label, align = "left" }) => {
   const f = useCurrentFrame();
@@ -136,18 +141,22 @@ export const Count: React.FC<{ at: number; dur?: number; to: number; x: number; 
     <div style={{ position: "absolute", left: x, top: y, transform: align === "center" ? "translateX(-50%)" : undefined, textAlign: align, opacity: lin(f, S(at), S(at + 0.3)) }}>
       <svg width={wEst + 60} height={hEst + 40} style={{ position: "absolute", left: align === "center" ? "50%" : -30, top: -14, transform: align === "center" ? "translateX(-50%)" : undefined, overflow: "visible" }}>
         <path d={`M ${wEst * 0.1 + 30} ${hEst * 0.12 + 14} C ${wEst * 0.5} ${-4}, ${wEst + 60} ${hEst * 0.05}, ${wEst + 50} ${hEst * 0.55 + 20} S ${wEst * 0.6} ${hEst + 44}, ${wEst * 0.2} ${hEst + 26} S ${4} ${hEst * 0.25 + 10}, ${wEst * 0.42} ${10}`}
-          fill="none" stroke={col} strokeWidth={5} strokeLinecap="round" opacity={0.75} strokeDasharray={2 * (wEst + hEst) * 1.4} strokeDashoffset={2 * (wEst + hEst) * 1.4 * (1 - ring)} />
+          fill="none" stroke={C.ink} strokeWidth={4} strokeLinecap="round" opacity={0.8} strokeDasharray={2 * (wEst + hEst) * 1.4} strokeDashoffset={2 * (wEst + hEst) * 1.4 * (1 - ring)} />
       </svg>
       <div style={{ position: "relative", fontFamily: DISPLAY, fontWeight: 700, fontSize: sz, letterSpacing: 0, lineHeight: 1.05, fontVariantNumeric: "tabular-nums", color: col }}>{prefix}{v.toLocaleString("en-US")}{suffix}</div>
-      {label && <div style={{ position: "relative", marginTop: 8, fontFamily: MONO, fontSize: 22, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "#44403C", opacity: lin(f, S(at + 0.5), S(at + 1.1)) }}>{label}</div>}
+      {label && <div style={{ position: "relative", marginTop: 8, fontFamily: MONO, fontSize: 22, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "#374151", opacity: lin(f, S(at + 0.5), S(at + 1.1)) }}>{label}</div>}
     </div>
   );
 };
 
 /* a full-canvas svg layer */
-export const Svg: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
-  <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, overflow: "visible", filter: "drop-shadow(3px 5px 0 rgba(60,40,20,0.14))", ...style }}>{children}</svg>
-);
+export const Svg: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => {
+  const f = useCurrentFrame();
+  const [jx, jy, jr] = jitter(f, 17, 1.1, 5); // 12 fps stop-motion micro-wiggle on the cut-out layer
+  return (
+    <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, overflow: "visible", filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.12))", translate: `${jx}px ${jy}px`, rotate: `${jr * 0.15}deg`, ...style }}>{children}</svg>
+  );
+};
 
 /* expanding ripple rings (beacons, pulses) */
 export const Ripple: React.FC<{ x: number; y: number; col: string; at: number; r?: number; period?: number; n?: number }> = ({ x, y, col, at, r = 60, period = 90, n = 3 }) => {

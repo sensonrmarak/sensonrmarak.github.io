@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import words from "../../public/bgmi/s01_words.json";
-import { Background, C, DISPLAY, GRAD, Logo, MONO, S, SANS, Wash, breath, ease, gradText, lin, useSpring, wordFinder } from "./kit";
+import { Background, C, DISPLAY, GRAD, Logo, S, SERIF, breath, ease, jitter, useSpring, wordFinder } from "./kit";
 
 /* Scene 1 (0:00-0:19) - Cold open hook, editorial / no-box art direction.
    A saffron-gold brushstroke sweeps the canvas behind a crosshair, the headline rises word by word on a 3D-tilted plane,
@@ -55,30 +55,33 @@ const onPath = (P: Pt[], u: number): Pt => (u < 0.5 ? bez(P[0], P[1], P[2], P[3]
 const lerpPts = (A: Pt[], B: Pt[], m: number, dy = 0): Pt[] => A.map((a, i) => [a[0] + (B[i][0] - a[0]) * m, a[1] + (B[i][1] - a[1]) * m + dy] as Pt);
 const dOf = (P: Pt[]) => `M${P[0][0]} ${P[0][1]} C${P[1][0]} ${P[1][1]},${P[2][0]} ${P[2][1]},${P[3][0]} ${P[3][1]} C${P[4][0]} ${P[4][1]},${P[5][0]} ${P[5][1]},${P[6][0]} ${P[6][1]}`;
 
-/* bespoke illustration: striped saffron/white canopy with cobalt seams, rigging lines and a classic military helmet */
-const Parachute: React.FC<{ x: number; y: number; rot: number; scale: number; op: number; breathe: number }> = ({ x, y, rot, scale, op, breathe }) => {
-  const gores = [-90, -45, 0, 45, 90];
+/* paper-cutout parachute + helmet: torn-edged paper panels with a white cut margin, soft drop shadow, 12 fps micro-wiggle */
+const Parachute: React.FC<{ x: number; y: number; rot: number; scale: number; breathe: number }> = ({ x, y, rot, scale, breathe }) => {
+  const gores = [-100, -50, 0, 50, 100];
+  const R = 112 * (1 + breathe * 0.025);
+  const dome = (x: number) => -150 - 128 * Math.sqrt(Math.max(0, 1 - (x / R) ** 2));
+  const panel = (i: number) => {
+    const x0 = (gores[i] / 100) * R, x1 = (gores[i + 1] / 100) * R, m = (x0 + x1) / 2;
+    const cy = 2 * dome(m) - (dome(x0) + dome(x1)) / 2;
+    return `M${x0} -150 L${x0} ${dome(x0)} Q${m} ${cy} ${x1} ${dome(x1)} L${x1} -150 Q${m} ${-136 + breathe * 3} ${x0} -150 Z`;
+  };
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`} opacity={op} style={{ filter: "drop-shadow(0 18px 22px rgba(15,23,42,0.12))" }}>
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`} style={{ filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.12))" }}>
       <defs>
-        <linearGradient id="canopyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FBBF24" /><stop offset="1" stopColor="#D97706" /></linearGradient>
-        <linearGradient id="helmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#334155" /><stop offset="1" stopColor="#0F172A" /></linearGradient>
+        <filter id="tornEdge"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves={2} seed={4} /><feDisplacementMap in="SourceGraphic" scale={5} /></filter>
       </defs>
-      {/* rigging */}
-      {gores.map((gx) => <line key={gx} x1={gx * (1 + breathe * 0.03)} y1={-150} x2={gx * 0.12} y2={-14} stroke="#475569" strokeWidth={1.4} opacity={0.7} />)}
-      {/* canopy panels */}
-      {[0, 1, 2, 3].map((i) => {
-        const x0 = gores[i] * (1 + breathe * 0.03), x1 = gores[i + 1] * (1 + breathe * 0.03);
-        const mid = (x0 + x1) / 2;
-        return <path key={i} d={`M${x0} -150 Q${mid} -${236 + breathe * 6 - Math.abs(mid) * 0.5} ${x1} -150 Q${mid} -${138 - breathe * 3} ${x0} -150 Z`}
-          fill={i % 2 ? "#FFFFFF" : "url(#canopyG)"} stroke="#2563EB" strokeWidth={2} strokeLinejoin="round" />;
-      })}
-      <path d={`M-90 -150 Q0 -${262 + breathe * 6} 90 -150`} fill="none" stroke="#2563EB" strokeWidth={2.5} />
-      {/* helmet */}
-      <path d="M-30 6 C-30 -30,30 -30,30 6 L36 12 C20 16,-20 16,-36 12 Z" fill="url(#helmG)" />
-      <path d="M-22 -14 C-12 -24,10 -24,20 -14" fill="none" stroke="#94A3B8" strokeWidth={2.4} strokeLinecap="round" opacity={0.8} />
-      <path d="M-30 4 L30 4" stroke="#64748B" strokeWidth={2} />
-      <path d="M-24 12 C-20 30,20 30,24 12" fill="none" stroke="#475569" strokeWidth={2} />
+      {gores.map((gx) => <line key={gx} x1={(gx / 100) * R} y1={-150} x2={gx * 0.12} y2={-18} stroke="#111827" strokeWidth={1.6} opacity={0.75} />)}
+      <g filter="url(#tornEdge)">
+        {/* white cut margin */}
+        {[0, 1, 2, 3].map((i) => <path key={`m${i}`} d={panel(i)} fill="#FFFFFF" stroke="#FFFFFF" strokeWidth={14} strokeLinejoin="round" />)}
+        {[0, 1, 2, 3].map((i) => <path key={i} d={panel(i)} fill={["#EA580C", "#FFFFFF", "#2563EB", "#FFFFFF"][i]} stroke="#111827" strokeWidth={2} strokeLinejoin="round" />)}
+        {/* helmet */}
+        <path d="M-36 8 C-36 -36,36 -36,36 8 L44 15 C24 21,-24 21,-44 15 Z" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth={12} strokeLinejoin="round" />
+        <path d="M-36 8 C-36 -36,36 -36,36 8 L44 15 C24 21,-24 21,-44 15 Z" fill="#111827" />
+        <path d="M-26 -16 C-14 -28,12 -28,24 -16" fill="none" stroke="#9CA3AF" strokeWidth={3} strokeLinecap="round" />
+        <path d="M-36 5 L36 5" stroke="#4B5563" strokeWidth={2.5} />
+        <path d="M-28 15 C-24 36,24 36,28 15" fill="none" stroke="#374151" strokeWidth={2.5} />
+      </g>
     </g>
   );
 };
@@ -87,91 +90,82 @@ export const Scene01: React.FC = () => {
   const f = useCurrentFrame();
   const spr = useSpring();
   const out = breath(f);
-  const glide = ease(f, S(0.1), S(2.5));            // parachute rides the ribbon trail
-  const morph = ease(f, S(2.35), S(3.4));           // trail reshapes into the headline underline
-  const rise = ease(f, S(2.6), S(4.2));             // parachute lifts away and floats top-right
+  const [jx, jy, jr] = jitter(f, 11, 1.2, 5);
+  // the drop: falls in from above along a swaying path, then lands on the page with a spring
+  const fall = ease(f, S(0.1), S(2.3));
+  const land = spr(f, S(2.1));
+  const px = 330 + Math.sin(fall * Math.PI * 2.2) * 110 * (1 - fall) - 30 * fall;
+  const py = -260 + fall * 760 + Math.sin(f / 60) * 6 * land;
+  const rot = Math.cos(fall * Math.PI * 2.2) * 14 * (1 - fall) + jr * 2 + Math.sin(f / 70) * 2 * land;
+  const path = "M330 -120 C 460 20, 180 140, 330 280 S 320 420, 300 500";
   const lift = ease(f, S(KEYS[0].t - 0.7), S(KEYS[0].t + 0.4)) * 140;
-  const tilt = 16 * (1 - ease(f, S(2.1), S(3.8)));
-  const sway = Math.sin(f / 150) * 2.2;
-  const push = 1 + ease(f, 0, S(19), 0, 0.05);
-  const lock = spr(f, S(tBGMI - 0.15));
-  const lockOut = ease(f, S(tBGMI + 2.3), S(tBGMI + 2.9));
-  const glowBGMI = lock * (1 - lockOut);
-  const sub = ease(f, S(3.3), S(4.4));
-  const head = ["How", "PUBG", "Mobile"];
-  // brushstroke: a slightly arched path drawn with a tapered gold gradient stroke
-  const gold = lerpPts(TRAIL, LINE, morph), blue = lerpPts(TRAIL, LINE, morph, 16 + 2 * (1 - morph));
-  const [px, py] = onPath(TRAIL, glide);
-  const [qx, qy] = onPath(TRAIL, Math.min(1, glide + 0.01));
-  const bank = Math.atan2(qy - py, qx - px) * 12 * (1 - rise) + Math.sin(f / 40) * 3;
-  const chuteX = px + (1660 - px) * rise + Math.sin(f / 70) * 10 * rise, chuteY = py + (330 - py) * rise + Math.sin(f / 55) * 8;
-  const trailLen = 2200;
+  const push = 1 + ease(f, 0, S(19), 0, 0.04);
+  const tB = tBGMI;
+  const circ = ease(f, S(tB - 0.1), S(tB + 0.7));
+  const note = ease(f, S(tB + 0.5), S(tB + 1.3));
+  const hl = ease(f, S(3.6), S(4.5));
+  const sub = ease(f, S(4.3), S(5.3));
+  const stamp = (t: number) => { const k = spr(f, S(t)); return { k, sc: 1 + (1 - Math.min(1, k)) * 0.9, op: Math.min(1, k * 2.2) }; };
+  const head: [string, number][] = [["How", 2.2], ["PUBG", 2.4], ["Mobile", 2.6]];
   return (
     <AbsoluteFill>
-      <Background scene={1} warm={[960, 470 - lift]} cool={[1460, 820]} />
+      <Background scene={1} />
       <AbsoluteFill style={{ opacity: out, transform: `scale(${push})` }}>
         <AbsoluteFill style={{ transform: `translateY(${-lift}px)` }}>
-          <Wash x={1130} y={600} w={760} h={360} color="rgba(254,243,199,0.95)" a={glowBGMI} />
-          {/* saffron-gold + royal-blue light ribbon trailing the parachute, morphing into the headline underline */}
+          {/* dashed ink flight path + paper-cutout parachute */}
           <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-            <defs>
-              <linearGradient id="ribG" x1="0" x2="1"><stop offset="0" stopColor="#F59E0B" stopOpacity={0} /><stop offset="0.14" stopColor="#F59E0B" /><stop offset="0.86" stopColor="#D97706" /><stop offset="1" stopColor="#D97706" stopOpacity={0.25} /></linearGradient>
-              <linearGradient id="ribB" x1="0" x2="1"><stop offset="0" stopColor="#2563EB" stopOpacity={0} /><stop offset="0.2" stopColor="#3B82F6" /><stop offset="0.85" stopColor="#2563EB" /><stop offset="1" stopColor="#2563EB" stopOpacity={0.2} /></linearGradient>
-            </defs>
-            <path d={dOf(gold)} fill="none" stroke="url(#ribG)" strokeWidth={9 - 1 * morph} strokeLinecap="round" strokeDasharray={trailLen} strokeDashoffset={trailLen * (1 - glide)} />
-            <path d={dOf(blue)} fill="none" stroke="url(#ribB)" strokeWidth={4 - 1.6 * morph} strokeLinecap="round" strokeDasharray={trailLen} strokeDashoffset={trailLen * (1 - lin(f, S(0.25), S(2.6)))} opacity={0.9} />
-            <Parachute x={chuteX} y={chuteY} rot={bank} scale={0.95 - 0.45 * rise} op={1 - 0.35 * rise} breathe={Math.sin(f / 22)} />
+            <path d={path} fill="none" stroke="#111827" strokeWidth={2.5} strokeDasharray="10 12" strokeLinecap="round" opacity={0.5 * (1 - ease(f, S(4), S(6)))} pathLength={1} style={{ strokeDasharray: "0.012 0.014", strokeDashoffset: 0 }} />
+            <Parachute x={px + jx} y={py + jy + lift * 0.85} rot={rot} scale={1.45} breathe={Math.sin(f / 22)} />
           </svg>
-          {/* headline on a 3D-tilted plane */}
-          <div style={{ position: "absolute", left: 0, right: 0, top: 380, perspective: 1400 }}>
-            <div style={{ transform: `rotateX(${tilt}deg) rotateY(${sway}deg)`, transformOrigin: "50% 100%", textAlign: "center" }}>
-              <div style={{ height: 142, overflow: "hidden", display: "flex", justifyContent: "center", gap: 26 }}>
-                {head.map((wd, i) => {
-                  const p = ease(f, S(2.25 + i * 0.14), S(3.05 + i * 0.14));
-                  return <span key={wd} style={{ display: "inline-block", transform: `translateY(${(1 - p) * 144}px)`, fontFamily: DISPLAY, fontWeight: 700, fontSize: 112, color: C.ink, letterSpacing: 0 }}>{wd}</span>;
-                })}
-              </div>
-              <div style={{ height: 150, overflow: "hidden", marginTop: 26, display: "flex", justifyContent: "center", gap: 26 }}>
-                {(["Became", "BGMI"] as const).map((wd, i) => {
-                  const p = ease(f, S(2.7 + i * 0.18), S(3.55 + i * 0.18));
-                  const isB = i === 1;
-                  return <span key={wd} style={{ display: "inline-block", transform: `translateY(${(1 - p) * 152}px) scale(${isB ? 1 + 0.04 * glowBGMI : 1})`, fontFamily: DISPLAY, fontWeight: 700, fontSize: 120,
-                    letterSpacing: isB ? -1 : -2.5, ...(isB ? gradText(GRAD.gold) : { color: C.blue }), filter: isB ? `drop-shadow(0 ${10 * glowBGMI}px ${24 * glowBGMI}px rgba(217,119,6,0.25))` : undefined }}>{wd}</span>;
-                })}
-              </div>
+          {/* title: condensed sans stamps in, paired with a journalistic serif */}
+          <div style={{ position: "absolute", left: 0, right: 0, top: 330, textAlign: "center" }}>
+            <div style={{ display: "flex", justifyContent: "center", gap: 30, height: 150 }}>
+              {head.map(([wd, t]) => { const st = stamp(t); return <span key={wd} style={{ display: "inline-block", transform: `scale(${st.sc}) rotate(${(1 - Math.min(1, st.k)) * -4}deg)`, opacity: st.op, fontFamily: DISPLAY, fontWeight: 700, fontSize: 132, lineHeight: 1.1, color: C.ink }}>{wd}</span>; })}
+            </div>
+            <div style={{ display: "flex", justifyContent: "center", alignItems: "baseline", gap: 30, marginTop: 4, position: "relative" }}>
+              {/* Vox yellow highlighter sweep under the second line */}
+              <div style={{ position: "absolute", left: "50%", top: 70, width: 720, height: 62, marginLeft: -360, background: "#FACC15", opacity: 0.92, mixBlendMode: "multiply", transformOrigin: "0 50%", transform: `scaleX(${hl}) rotate(-1.2deg)`,
+                clipPath: "polygon(0% 22%, 3% 8%, 22% 14%, 45% 6%, 68% 12%, 88% 5%, 99% 14%, 100% 80%, 96% 95%, 74% 88%, 50% 96%, 26% 90%, 4% 96%, 1% 75%)" }} />
+              {(() => { const st = stamp(2.95); return <span style={{ position: "relative", display: "inline-block", transform: `scale(${st.sc})`, opacity: st.op, fontFamily: SERIF, fontStyle: "italic", fontWeight: 700, fontSize: 112, color: C.blue }}>Became</span>; })()}
+              {(() => { const st = stamp(3.2); return (
+                <span style={{ position: "relative", display: "inline-block", transform: `scale(${st.sc}) rotate(${(1 - Math.min(1, st.k)) * 5}deg)`, opacity: st.op, fontFamily: DISPLAY, fontWeight: 700, fontSize: 140, lineHeight: 1.05, color: C.gold }}>
+                  BGMI
+                  {/* hand-drawn ink circle + annotation when the narrator says it */}
+                  <svg width={420} height={230} viewBox="0 0 420 230" style={{ position: "absolute", left: -70, top: -36, overflow: "visible" }}>
+                    <path d="M60 60 C 140 0, 330 6, 380 80 C 420 150, 300 214, 180 206 C 70 200, 10 150, 40 96 C 56 70, 90 52, 130 44" fill="none" stroke="#111827" strokeWidth={5} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - circ} />
+                    <path d="M470 110 C 450 100, 430 96, 400 100" fill="none" stroke="#111827" strokeWidth={3.5} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - note} />
+                    <path d="M400 100 l14 -10 M400 100 l14 9" stroke="#111827" strokeWidth={3.5} strokeLinecap="round" opacity={note > 0.95 ? 1 : 0} />
+                  </svg>
+                  <span style={{ position: "absolute", left: 412, top: 48, whiteSpace: "nowrap", fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontSize: 30, color: C.ink, opacity: note }}>Battlegrounds Mobile India</span>
+                </span>
+              ); })()}
             </div>
           </div>
-          {/* scope reticle on "BGMI" */}
-          <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible", opacity: Math.min(1, lock * 1.3) * (1 - lockOut) }}>
-            <g transform={`translate(1185 612) scale(${1.6 - 0.6 * lock}) rotate(${(1 - lock) * 60 + Math.sin(f / 40) * 3})`}>
-              <ellipse rx={176} ry={86} fill="none" stroke={C.gold} strokeWidth={2.5} strokeDasharray="14 10" />
-              <path d="M-196 0h-26M196 0h26M0 -100v-24M0 100v24" stroke={C.gold} strokeWidth={3} strokeLinecap="round" />
-            </g>
-            <text x={1372} y={628} fontFamily={MONO} fontSize={18} fontWeight={700} fill={C.gold} letterSpacing={3} opacity={lin(f, S(tBGMI + 0.2), S(tBGMI + 0.5))}>TARGET LOCKED</text>
-          </svg>
-          {/* subtitle between hairline rules */}
-          <div style={{ position: "absolute", left: 0, right: 0, top: 712, display: "flex", alignItems: "center", justifyContent: "center", gap: 28 }}>
-            <div style={{ height: 1.5, width: 150 * sub, background: `linear-gradient(90deg, transparent, ${C.gold})` }} />
-            <div style={{ fontFamily: SANS, fontSize: 30, fontWeight: 500, letterSpacing: 6, textTransform: "uppercase", color: C.slate, clipPath: `inset(0 ${(1 - sub) * 50}% 0 ${(1 - sub) * 50}%)` }}>
-              The Social, Psychological <span style={{ ...gradText(GRAD.gold), fontWeight: 800 }}>&amp;</span> Gaming Revolution
+          {/* serif subtitle between ink rules */}
+          <div style={{ position: "absolute", left: 0, right: 0, top: 676, display: "flex", alignItems: "center", justifyContent: "center", gap: 26 }}>
+            <div style={{ height: 2, width: 130 * sub, background: C.ink }} />
+            <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 36, fontWeight: 500, color: "#374151", clipPath: `inset(0 ${(1 - sub) * 50}% 0 ${(1 - sub) * 50}%)` }}>
+              The social, psychological <span style={{ color: C.gold, fontWeight: 800 }}>&amp;</span> gaming revolution
             </div>
-            <div style={{ height: 1.5, width: 150 * sub, background: `linear-gradient(90deg, ${C.gold}, transparent)` }} />
+            <div style={{ height: 2, width: 130 * sub, background: C.ink }} />
           </div>
         </AbsoluteFill>
-        {/* open-type keyword triptych */}
-        <div style={{ position: "absolute", left: 0, right: 0, top: 808, display: "flex", justifyContent: "center", alignItems: "center", gap: 70 }}>
+        {/* keyword triptych: serif, ink glyphs, self-drawing underlines */}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 800, display: "flex", justifyContent: "center", alignItems: "center", gap: 64 }}>
           {KEYS.map((k, i) => {
-            const s = spr(f, S(k.t - 0.05));
+            const s2 = spr(f, S(k.t - 0.05));
             const p = ease(f, S(k.t - 0.05), S(k.t + 1.0));
+            const [kx, ky] = jitter(f, 30 + i, 0.8, 5);
             return (
-              <React.Fragment key={k.text}>
-                {i > 0 && <div style={{ width: 8, height: 8, borderRadius: 4, background: C.glyph, opacity: s }} />}
-                <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 18, opacity: Math.min(1, s * 1.4), transform: `translateY(${(1 - s) * 36}px)` }}>
-                  <Wash x={150} y={35} w={420} h={170} color={k.wash} a={p * 0.9} />
-                  <div style={{ position: "relative" }}><Glyph kind={k.icon} p={p} col={k.col} f={f} /></div>
-                  <div style={{ position: "relative", fontFamily: SANS, fontSize: 34, fontWeight: 750, letterSpacing: -0.4, whiteSpace: "nowrap", ...gradText(k.g) }}>{k.text}</div>
+              <div key={k.text} style={{ position: "relative", display: "flex", alignItems: "center", gap: 16, opacity: Math.min(1, s2 * 1.4), transform: `translate(${kx}px, ${(1 - s2) * 36 + ky}px)` }}>
+                <Glyph kind={k.icon} p={p} col={k.col} f={f} />
+                <div style={{ position: "relative" }}>
+                  <div style={{ fontFamily: SERIF, fontSize: 36, fontWeight: 800, whiteSpace: "nowrap", color: k.col }}>{k.text}</div>
+                  <div style={{ position: "absolute", left: 0, bottom: -10, width: `${p * 100}%`, height: 14, overflow: "hidden" }}>
+                    <svg width={1200} height={14} viewBox="0 0 1200 14" style={{ display: "block" }}><path d="M2 8 C 300 3, 700 12, 1200 6" fill="none" stroke={k.col} strokeWidth={3} strokeLinecap="round" /></svg>
+                  </div>
                 </div>
-              </React.Fragment>
+              </div>
             );
           })}
         </div>

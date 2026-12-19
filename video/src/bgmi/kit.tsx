@@ -15,8 +15,8 @@ export const FPS = 60;
 export const SCENE_SEC = 19;
 export const ANIM_END = 18;
 export const C = {
-  bg: "#EEE6D6", grid: "#D9CDB6", glyph: "#B9AB92", ink: "#1C1917", slate: "#57534E", card: "#FBF7EE", line: "#D9CDB6",
-  gold: "#C2410C", blue: "#1D4ED8", astra: "#1D4ED8", err: "#DC2626", warn: "#D97706", ok: "#047857", paper: "#FBF7EE",
+  bg: "#FFFFFF", grid: "#E5E7EB", glyph: "#D1D5DB", ink: "#111827", slate: "#4B5563", card: "#FFFFFF", line: "#E5E7EB",
+  gold: "#EA580C", blue: "#2563EB", astra: "#2563EB", err: "#DC2626", warn: "#EAB308", ok: "#059669", paper: "#FFFFFF", hi: "#FACC15",
 };
 export const SANS = "'BG Franklin', sans-serif";
 export const DISPLAY = "'BG Oswald', sans-serif";
@@ -56,99 +56,51 @@ export const torn = (seed: number, n = 18, depth = 1.6) => {
   return `polygon(${pts.join(",")})`;
 };
 
-/* ---------- collage scraps that live on the desk around the frame edges ---------- */
-const HEADS = ["MOBILE GAMING CRAZE", "118 APPS BLOCKED", "SQUADS GO SILENT", "KRAFTON TAKES CHARGE", "A NEW IDENTITY", "BACK ON THE STORE", "ESPORTS GOES BIG", "SCREEN-TIME DEBATE", "INDIA'S GAMING BOOM"];
-const Clipping: React.FC<{ seed: number; w: number; h: number; head: string }> = ({ seed, w, h, head }) => (
-  <div style={{ width: w, height: h, background: "#F4EEE1", clipPath: torn(seed, 22, 2.2), padding: "26px 28px", boxSizing: "border-box", overflow: "hidden" }}>
-    <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 15, letterSpacing: 3, color: "#57534E", borderBottom: "2px solid #A8A29E", paddingBottom: 6 }}>THE DAILY DISPATCH</div>
-    <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 40, lineHeight: 1.05, color: "#292524", margin: "14px 0 12px" }}>{head}</div>
-    <div style={{ display: "flex", gap: 14 }}>
-      {[0, 1, 2].map((c) => (
-        <div key={c} style={{ flex: 1 }}>
-          {Array.from({ length: 22 }, (_, i) => <div key={i} style={{ height: 5, margin: "6px 0", background: "#A8A29E", opacity: 0.55, width: `${70 + rnd(seed + c * 30 + i) * 30}%` }} />)}
-        </div>
-      ))}
-    </div>
-  </div>
-);
-const contour = (cx: number, cy: number, r: number, ph: number) => {
+/* ---------- canvas: crisp white newsprint ----------
+   archival paper grain, faint drifting topographic lines and editorial registration crosshairs in the corners. */
+const contour = (cx: number, cy: number, r: number, ph: number, t: number) => {
   let d = "";
-  for (let i = 0; i <= 64; i++) {
-    const th = (i / 64) * Math.PI * 2;
-    const k = 1 + 0.14 * Math.sin(3 * th + ph) + 0.07 * Math.sin(5 * th - ph * 1.7);
-    d += `${i ? "L" : "M"}${(cx + Math.cos(th) * r * k).toFixed(1)} ${(cy + Math.sin(th) * r * k * 0.8).toFixed(1)}`;
+  for (let i = 0; i <= 80; i++) {
+    const th = (i / 80) * Math.PI * 2;
+    const k = 1 + 0.13 * Math.sin(3 * th + ph + t * 0.05) + 0.07 * Math.sin(5 * th - ph * 1.7 + t * 0.035) + 0.035 * Math.sin(8 * th + ph * 2.3);
+    d += `${i ? "L" : "M"}${(cx + Math.cos(th) * r * k).toFixed(1)} ${(cy + Math.sin(th) * r * k * 0.82).toFixed(1)}`;
   }
   return d + "Z";
 };
-const MapScrap: React.FC<{ seed: number; w: number; h: number }> = ({ seed, w, h }) => (
-  <div style={{ width: w, height: h, background: "#DCE5E2", clipPath: torn(seed + 7, 20, 2.6), position: "relative" }}>
-    <svg width={w} height={h} style={{ position: "absolute", inset: 0 }}>
-      {[0, 1, 2].map((j) => Array.from({ length: 7 }, (_, i) => (
-        <path key={`${j}${i}`} d={contour(w * (0.25 + j * 0.3), h * (0.35 + (j % 2) * 0.3), 18 + i * 22, seed + j + i * 0.3)} fill="none" stroke="#7C9A92" strokeWidth={i % 3 === 2 ? 2 : 1} opacity={0.7} />
-      )))}
-      <path d={`M0 ${h * 0.7} C ${w * 0.3} ${h * 0.6}, ${w * 0.6} ${h * 0.85}, ${w} ${h * 0.55}`} fill="none" stroke="#6B8FB5" strokeWidth={6} opacity={0.6} />
-    </svg>
-  </div>
-);
-const GraphScrap: React.FC<{ seed: number; w: number; h: number }> = ({ seed, w, h }) => (
-  <div style={{ width: w, height: h, clipPath: torn(seed + 3, 16, 3), background: "#F7F4EC",
-    backgroundImage: "linear-gradient(rgba(59,130,246,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.22) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
-);
-const Halftone: React.FC<{ w: number; h: number; color: string }> = ({ w, h, color }) => (
-  <div style={{ width: w, height: h, borderRadius: "50%", backgroundImage: `radial-gradient(${color} 32%, transparent 36%)`, backgroundSize: "16px 16px",
-    WebkitMaskImage: "radial-gradient(closest-side, black 30%, transparent 100%)", maskImage: "radial-gradient(closest-side, black 30%, transparent 100%)" }} />
-);
-export const Tape: React.FC<{ w?: number; rot?: number; style?: React.CSSProperties }> = ({ w = 150, rot = 0, style }) => (
-  <div style={{ position: "absolute", width: w, height: 38, background: "rgba(232,220,190,0.78)", clipPath: "polygon(2% 8%,10% 0,22% 9%,35% 1%,50% 7%,64% 0,78% 8%,90% 1%,98% 9%,100% 92%,88% 100%,74% 93%,60% 100%,45% 94%,30% 100%,16% 92%,4% 100%,0 90%)",
-    transform: `rotate(${rot}deg)`, boxShadow: "0 1px 2px rgba(0,0,0,0.08)", ...style }} />
-);
-
-type Slot = { x: number; y: number; rot: number };
-const SLOTS: Slot[] = [{ x: -120, y: -70, rot: -7 }, { x: 1560, y: -90, rot: 6 }, { x: -150, y: 760, rot: 5 }, { x: 1590, y: 700, rot: -6 }, { x: 640, y: 960, rot: 2 }, { x: 760, y: -150, rot: -3 }];
-
-export const Background: React.FC<{ scene: number; warm?: [number, number]; cool?: [number, number] }> = ({ scene, warm = [560, 420], cool = [1380, 700] }) => {
+const HILLS = [{ cx: 300, cy: 230, R: 46, n: 8, p: 0.3 }, { cx: 1650, cy: 280, R: 50, n: 8, p: 2.1 }, { cx: 1520, cy: 930, R: 44, n: 8, p: 4.0 }, { cx: 380, cy: 950, R: 40, n: 7, p: 5.2 }, { cx: 960, cy: 560, R: 72, n: 6, p: 1.3 }];
+const Crosshair: React.FC<{ x: number; y: number; f: number; seed: number }> = ({ x, y, f, seed }) => {
+  const [jx, jy] = jitter(f, seed, 0.6, 5);
+  return (
+    <g transform={`translate(${x + jx} ${y + jy})`} stroke="#111827" strokeWidth={1.4} fill="none" opacity={0.42}>
+      <circle r={11} /><path d="M-20 0 H20 M0 -20 V20" />
+    </g>
+  );
+};
+export const Background: React.FC<{ scene: number; warm?: [number, number]; cool?: [number, number] }> = ({ scene }) => {
   const f = useCurrentFrame();
   const t = (scene - 1) * SCENE_SEC + f / FPS;
-  const order = [0, 1, 2, 3, 4, 5].map((i) => (i + scene) % 6);
-  const scraps = order.map((kind, i) => {
-    const sl = SLOTS[i], seed = scene * 13 + i * 5;
-    const [jx, jy, jr] = jitter(f, seed, 1.4, 6);
-    const dx = Math.sin(t * 0.05 + i) * 14, dy = Math.cos(t * 0.04 + i) * 10;
-    const el = kind === 0 ? <Clipping seed={seed} w={430} h={360} head={HEADS[(scene + i) % HEADS.length]} />
-      : kind === 1 ? <MapScrap seed={seed} w={460} h={330} />
-      : kind === 2 ? <GraphScrap seed={seed} w={380} h={300} />
-      : kind === 3 ? <Clipping seed={seed + 2} w={400} h={340} head={HEADS[(scene * 2 + i) % HEADS.length]} />
-      : kind === 4 ? <MapScrap seed={seed + 1} w={520} h={260} />
-      : <GraphScrap seed={seed + 1} w={420} h={260} />;
-    return (
-      <div key={i} style={{ position: "absolute", left: sl.x + dx + jx, top: sl.y + dy + jy, transform: `rotate(${sl.rot + jr}deg)`, opacity: 0.78, filter: "drop-shadow(3px 6px 4px rgba(60,40,20,0.18))" }}>
-        {el}
-        {i % 2 === 0 && <Tape w={130} rot={-sl.rot * 2 + 8} style={{ left: 120, top: -12 }} />}
-      </div>
-    );
-  });
-  const [gx, gy] = jitter(f, 99, 60, 2);
+  const dx = Math.sin(t * 0.03) * 26, dy = Math.cos(t * 0.025) * 18;
+  const [gx, gy] = jitter(f, 99, 60, 5);
   return (
     <AbsoluteFill style={{ background: C.bg, overflow: "hidden" }}>
-      {/* paper mottling */}
+      {/* newsprint fibre mottling */}
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        <filter id={`pm${scene}`}><feTurbulence type="fractalNoise" baseFrequency="0.0035 0.005" numOctaves={4} seed={scene} /><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.18  0 0 0 0.55 -0.12" /></filter>
+        <filter id={`pm${scene}`}><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves={3} seed={scene} /><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.33  0 0 0 0 0.30  0 0 0 0.09 -0.03" /></filter>
         <rect width={1920} height={1080} filter={`url(#pm${scene})`} />
       </svg>
-      {/* warm/cool light pools */}
-      <div style={{ position: "absolute", left: warm[0] - 600, top: warm[1] - 450, width: 1200, height: 900, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(255,236,190,0.75), rgba(255,236,190,0))" }} />
-      <div style={{ position: "absolute", left: cool[0] - 520, top: cool[1] - 420, width: 1040, height: 840, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(205,222,240,0.55), rgba(205,222,240,0))" }} />
-      {/* halftone fields */}
-      <div style={{ position: "absolute", left: 1180 + Math.sin(t * 0.07) * 20, top: 120, opacity: 0.35 }}><Halftone w={520} h={520} color="#E8B04B" /></div>
-      <div style={{ position: "absolute", left: 160, top: 560 + Math.cos(t * 0.06) * 20, opacity: 0.25 }}><Halftone w={460} h={460} color="#7AA2D6" /></div>
-      {scraps}
-      {/* central sheet of paper the story is told on */}
-      <div style={{ position: "absolute", left: 150, top: 70, width: 1620, height: 940, background: "rgba(251,247,238,0.82)", clipPath: torn(scene * 3 + 1, 40, 0.9),
-        filter: "drop-shadow(0 10px 16px rgba(60,40,20,0.20))", transform: `rotate(${-0.4 + jitter(f, scene, 0.12, 8)[2] * 0.3}deg)` }} />
-      {/* vignette */}
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(70,48,20,0.28) 100%)" }} />
-      {/* jittery film grain */}
-      <AbsoluteFill style={{ backgroundImage: `url(${staticFile("bgmi/grain.png")})`, backgroundSize: "512px 512px", backgroundPosition: `${gx}px ${gy}px`, opacity: 0.55, mixBlendMode: "multiply" }} />
+      {/* faint topographic lines */}
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, transform: `translate(${dx}px, ${dy}px)` }}>
+        {HILLS.map((h, j) => Array.from({ length: h.n }, (_, i) => (
+          <path key={`${j}-${i}`} d={contour(h.cx, h.cy, h.R * (i + 1), h.p + i * 0.35, t)} fill="none" stroke="#E5E7EB" strokeWidth={i % 4 === 3 ? 2 : 1.2} opacity={0.75} />
+        )))}
+      </svg>
+      {/* registration crosshairs */}
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+        <Crosshair x={52} y={52} f={f} seed={1} /><Crosshair x={1868} y={52} f={f} seed={2} /><Crosshair x={52} y={1028} f={f} seed={3} /><Crosshair x={1868} y={1028} f={f} seed={4} />
+        {[[960, 30], [960, 1050]].map(([x, y], i) => <path key={i} d={`M${x - 14} ${y} H${x + 14}`} stroke="#111827" strokeWidth={1.2} opacity={0.3} />)}
+      </svg>
+      {/* archival grain (stop-motion offset at 12 fps) */}
+      <AbsoluteFill style={{ backgroundImage: `url(${staticFile("bgmi/grain.png")})`, backgroundSize: "512px 512px", backgroundPosition: `${gx}px ${gy}px`, opacity: 0.3, mixBlendMode: "multiply" }} />
     </AbsoluteFill>
   );
 };
@@ -158,8 +110,8 @@ export const Wash: React.FC<{ x: number; y: number; w: number; h: number; color:
   <div style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: "50%", opacity: a * 0.7, transform: `scale(${0.7 + 0.3 * a})`,
     background: `radial-gradient(closest-side, ${color}, ${color.replace(/[\d.]+\)$/, "0)")})` }} />
 );
-export const SHADOW = "3px 6px 0 rgba(60,40,20,0.15)";
-export const GRAD = { gold: "linear-gradient(100deg,#EA580C,#C2410C)", coral: "linear-gradient(100deg,#EF4444,#B91C1C)", emerald: "linear-gradient(100deg,#059669,#047857)" };
+export const SHADOW = "0 12px 24px rgba(0,0,0,0.12)";
+export const GRAD = { gold: "linear-gradient(100deg,#F97316,#EA580C)", coral: "linear-gradient(100deg,#EF4444,#DC2626)", emerald: "linear-gradient(100deg,#10B981,#059669)" };
 export const gradText = (g: string): React.CSSProperties => ({ backgroundImage: g, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" });
 
 export const Paper: React.FC<{ style?: React.CSSProperties; children: React.ReactNode }> = ({ style, children }) => (
