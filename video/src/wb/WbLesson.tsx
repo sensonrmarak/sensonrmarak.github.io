@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame, useVideo
 import { FONT } from "../monsoon/kit";
 import { BH, BW, BoardView, K, NAR } from "./engine";
 import { BOARDS } from "./boards";
+import { AeHighlights, AeSpotlight } from "./AeLook";
 
 /* UPSC Animated · Indian Monsoon, whiteboard edition. Designed at 1920x1080, rendered at 3840x2160 (vectors x2).
    Layout: whiteboard x 60-1860, y 30-890 (drawing only); caption strip y 915-1065 (captions only); logo bottom-right. */
@@ -31,7 +32,7 @@ const Captions = ({ T }: { T: number }) => {
   );
 };
 
-const Inner = () => {
+const Inner = ({ ae = false }: { ae?: boolean }) => {
   const { fps, durationInFrames } = useVideoConfig();
   const f = useCurrentFrame(), T = f / fps;
   const idx = Math.max(0, NAR.segments.findIndex((s, i) => T < (NAR.segments[i + 1]?.start ?? 1e9) - 0.45));
@@ -43,7 +44,8 @@ const Inner = () => {
       {/* whiteboard */}
       <div style={{ position: "absolute", left: 60, top: 30, width: BW, height: BH, background: "linear-gradient(160deg, #ffffff 0%, #f6f6f3 100%)", borderRadius: 10,
         border: "5px solid #b9b9b4", boxShadow: "0 10px 26px rgba(40,35,25,0.28)", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, opacity: wipe }}><BoardView board={board} T={T} /></div>
+        <div style={{ position: "absolute", inset: 0, opacity: wipe }}><BoardView board={board} T={T} />{ae && <AeHighlights id={seg.id} T={T} />}</div>
+        {ae && <AeSpotlight T={T} />}
       </div>
       {/* marker tray */}
       <div style={{ position: "absolute", left: 660, top: 893, width: 600, height: 12, background: "#a9a9a3", borderRadius: 4, boxShadow: "0 3px 6px rgba(0,0,0,0.25)" }} />
@@ -61,4 +63,9 @@ export const WbLesson = () => (
       <Inner />
     </div>
   </AbsoluteFill>
+);
+
+/* 1080p preview of the After Effects build (highlights + attention spotlight) */
+export const WbAePreview = () => (
+  <AbsoluteFill style={{ background: "#d8d3c6" }}><Inner ae /></AbsoluteFill>
 );

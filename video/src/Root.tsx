@@ -11,7 +11,7 @@ import { MonsoonStatics } from "./monsoon/Statics";
 import { SeasonsLesson, SEASONS_FRAMES, SEASONS_FPS } from "./seasons2/SeasonsLesson";
 import { SeasonsStatics } from "./seasons2/Statics";
 import { ThumbSeasons, ThumbMonsoon } from "./thumbs/Thumbs";
-import { WbLesson, WB_FRAMES, WB_FPS } from "./wb/WbLesson";
+import { WbLesson, WbAePreview, WB_FRAMES, WB_FPS } from "./wb/WbLesson";
 import { AstraExplainer, ASTRA_FRAMES, ASTRA_FPS } from "./noksa/Astra";
 const WbBranded = () => <UpscBranded contentFrames={WB_FRAMES} variant="seal" corner="bottom-right" opacity={0.95} size={0.085}><WbLesson /></UpscBranded>;
 const SeasonsBranded = () => <UpscBranded contentFrames={SEASONS_FRAMES} variant="ink" corner="bottom-right"><SeasonsLesson /></UpscBranded>;
@@ -39,6 +39,7 @@ export const RemotionRoot = () => (
   <Composition id="WbLesson" component={WbLesson} durationInFrames={WB_FRAMES} fps={WB_FPS} width={3840} height={2160} />
   <Composition id="UpscWbMonsoon" component={WbBranded} durationInFrames={brandedFrames(WB_FRAMES, WB_FPS)} fps={WB_FPS} width={3840} height={2160} />
   <Composition id="MonsoonStatics" component={MonsoonStatics} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ layer: "paper" }} />
+  <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
   <Composition id="NoksaAstra" component={AstraExplainer} durationInFrames={ASTRA_FRAMES} fps={ASTRA_FPS} width={1920} height={1080} />
   </>
 );
