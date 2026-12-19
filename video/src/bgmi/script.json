@@ -16,7 +16,10 @@
   "KR": "K R",
   "VPNs": "V P Ns",
   "IP blocks": "I P blocks",
-  "GodLike": "God Like"
+  "GodLike": "God Like",
+  "adda": "uh-ddah",
+  "Erangel": "Eh-ran-ghel",
+  "Livik": "Lee-vik"
  },
  "scenes": [
   {
@@ -24,7 +27,7 @@
    "title": "Cold Open Hook",
    "start": 0.35,
    "speed": 0.85,
-   "text": "No mobile game ever took over India like PUBG Mobile—and no game fought harder to come back. This is how a nationwide ban forced a global giant to rebuild itself as BGMI, and the psychological, social, and economic impact it left on India.",
+   "text": "No mobile game ever took over India quite like PUBG Mobile—and no game fought harder to come back. Here is the story of how a nationwide ban forced a global giant to rebuild itself into BGMI, and the massive psychological, social, and economic impact it left on India.",
    "sfx": [
     [
      "whoosh",
@@ -53,21 +56,21 @@
    "title": "The 2018–2020 Craze",
    "start": 0.35,
    "speed": 0.85,
-   "text": "Between 2018 and 2020, PUBG Mobile wasn't just entertainment—it was a daily habit for over one hundred seventy-five million Indians, turning college hostels into squad lobbies and launching the country’s first generation of gaming superstars."
+   "text": "Between 2018 and 2020, PUBG Mobile wasn't just entertainment—it was a daily ritual for over one hundred seventy-five million Indians, turning college hostels into squad lobbies and launching the country's first generation of gaming superstars."
   },
   {
    "n": 3,
    "title": "The Virtual Adda",
    "start": 0.35,
    "speed": 0.85,
-   "text": "Beyond downloads and prize pools, it became something deeply personal for young Indians: a virtual adda. Whether you were in a Delhi hostel, a Mumbai train, or a cafe in Shillong, jumping into a four-player squad with voice chat turned a small phone screen into an instant neighborhood hangout."
+   "text": "Beyond downloads and prize pools, it became something deeply personal for young Indians: a virtual adda. Whether you were in a Delhi hostel, a Mumbai train, or a cafe in Shillong, jumping into a four-player squad with voice chat turned a phone screen into an instant neighborhood hangout."
   },
   {
    "n": 4,
    "title": "Lockdown Lifeline (2020)",
    "start": 0.35,
    "speed": 0.85,
-   "text": "During the 2020 lockdowns, that social connection became a genuine psychological lifeline. While colleges and offices shut down, teaming up in Erangel gave millions of isolated young people a daily ritual to laugh, vent, and stay connected with friends."
+   "text": "During the 2020 lockdowns, that connection became a genuine psychological lifeline. While colleges and offices shut down, teaming up in Erangel gave millions of isolated young people a daily space to laugh, vent, and stay close to their friends."
   },
   {
    "n": 5,
@@ -88,35 +91,35 @@
    "title": "The VPN & KR Version Era",
    "start": 0.35,
    "speed": 0.85,
-   "text": "Desperate to keep those connections alive, players scrambled for workarounds—downloading the Korean version, firing up VPNs, or testing homegrown alternatives like FAU-G—until strict Indian IP blocks finally closed the doors on global servers."
+   "text": "Desperate to keep those squads alive, players scrambled for workarounds—downloading the Korean version, firing up VPNs, or testing homegrown alternatives like FAU-G—until strict Indian IP blocks finally closed the doors on global servers."
   },
   {
    "n": 8,
    "title": "Breaking Up With Tencent",
    "start": 0.35,
    "speed": 0.85,
-   "text": "To rescue its most important market, South Korean creator Krafton made a bold move: it revoked publishing rights from China’s Tencent Games in India and established its own dedicated Indian subsidiary."
+   "text": "To rescue its most important market, South Korean creator Krafton made a decisive move: it severed publishing ties with China's Tencent Games in India and set up its own dedicated Indian subsidiary."
   },
   {
    "n": 9,
    "title": "A New Identity (May 2021)",
    "start": 0.35,
    "speed": 0.85,
-   "text": "In May 2021, Krafton unveiled a brand-new identity tailored specifically for Indian compliance—rebranding the game as Battlegrounds Mobile India, or BGMI."
+   "text": "In May 2021, Krafton unveiled a brand-new identity tailored specifically for Indian compliance—rebranding the title as Battlegrounds Mobile India, or BGMI."
   },
   {
    "n": 10,
    "title": "Side-by-Side In-Game Changes",
    "start": 0.35,
    "speed": 0.85,
-   "text": "The changes went far beyond the logo. Inside a match, red blood became green leaf effects, the word 'killed' was softened to 'finished,' characters spawned fully clothed, and every match opened with a virtual-world audio reminder."
+   "text": "The changes went far beyond the emblem. Inside a match, red blood became fluttering green leaves, the word 'killed' was softened to 'finished,' characters spawned fully clothed, and every game opened with a virtual-world audio reminder."
   },
   {
    "n": 11,
    "title": "Data Migration & the July 2021 Launch",
    "start": 0.35,
    "speed": 0.85,
-   "text": "Krafton also moved user data onto local Indian servers and launched a transfer portal to save old player skins—fueling fifty million downloads within weeks of its July 2021 debut."
+   "text": "Krafton also moved user data onto local Indian servers and launched a transfer portal to rescue old player outfits—fueling fifty million downloads within weeks of its July 2021 debut."
   },
   {
    "n": 12,
@@ -144,14 +147,14 @@
    "title": "Dopamine Loops & Screen Addiction",
    "start": 0.35,
    "speed": 0.85,
-   "text": "At the same time, psychologists and parents pointed to a very real downside. Built around intense twenty-five-minute survival loops and near-miss rewards, the game fueled late-night sleep deprivation, exam stress, and compulsive screen habits among vulnerable teens."
+   "text": "At the same time, psychologists and parents pointed to a very real downside. Built around intense twenty-five-minute survival loops and near-miss rewards, the game fueled late-night sleep disruption, exam stress, and compulsive screen habits among vulnerable teens."
   },
   {
    "n": 16,
    "title": "Family Friction & Digital Boundaries",
    "start": 0.35,
    "speed": 0.85,
-   "text": "Those tensions sparked heated debates at Indian dinner tables—pitting parental fears over academic drop-off against young players who saw gaming as their only stress relief. That social pressure is why BGMI’s relaunch enforced strict three-hour daily caps for minors and parental OTP locks."
+   "text": "Those tensions sparked heated debates at Indian dinner tables—pitting parental fears over academic drop-off against young players who saw gaming as their only stress relief. That social pressure is why BGMI's relaunch enforced strict three-hour daily caps for minors and parental OTP locks."
   },
   {
    "n": 17,
@@ -186,7 +189,7 @@
    "title": "Krafton's India Investment",
    "start": 0.35,
    "speed": 0.85,
-   "text": "Financially, BGMI’s success convinced Krafton to bet over five hundred million dollars on India’s tech ecosystem—acquiring homegrown studios like Real Cricket’s Nautilus Mobile and backing Indian gaming and AI startups."
+   "text": "Financially, BGMI's success convinced Krafton to bet over five hundred million dollars on India's tech ecosystem—acquiring homegrown studios like Real Cricket's Nautilus Mobile and backing Indian gaming and AI startups."
   },
   {
    "n": 22,
@@ -223,5 +226,6 @@
    "speed": 0.85,
    "text": "BGMI didn't just survive two bans—it reshaped an entire generation of Indian gamers. Thanks for watching, and let me know in the comments your favorite memory from the early PUBG or BGMI days."
   }
- ]
+ ],
+ "voiceDirection": "Warm, engaging adult male documentary narrator; crisp baritone; ~135 WPM target; 1.0 s pause after each scene. Curious/gripping for bans, empathetic for lockdown/psychology, inspiring for esports/social mobility."
 }

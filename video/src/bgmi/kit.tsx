@@ -29,37 +29,62 @@ export const mix = (a: string, b: string, t: number) => {
 };
 export const rgba = (hex: string, a: number) => `rgba(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(",")},${a})`;
 
-/* white canvas, 50 px grid, faint drifting map-coordinate ticks and crosshairs (documentary-global clock keeps the drift continuous) */
-const TICKS = ["E-4", "N-12", "C-7", "G-3", "K-9", "P-5", "B-11", "M-2", "R-8", "F-6"];
-const Crosshair: React.FC<{ size: number }> = ({ size }) => (
-  <svg width={size} height={size} viewBox="0 0 40 40"><circle cx={20} cy={20} r={11} fill="none" stroke={C.glyph} strokeWidth={2} />
-    <path d="M20 2v10M20 28v10M2 20h10M28 20h10" stroke={C.glyph} strokeWidth={2} /><circle cx={20} cy={20} r={1.8} fill={C.glyph} /></svg>
-);
-export const Background: React.FC<{ scene: number }> = ({ scene }) => {
+/* ---------- editorial canvas ----------
+   luminous white, slow-breathing topographic contours (battle-royale map feel), floating dust motes,
+   soft saffron / sky mist washes and a paper-grain overlay. Everything runs on the documentary-global clock. */
+const HILLS = [
+  { cx: 330, cy: 250, R: 46, n: 9, p: 0.3 }, { cx: 1620, cy: 300, R: 52, n: 8, p: 2.1 },
+  { cx: 1500, cy: 900, R: 44, n: 9, p: 4.0 }, { cx: 420, cy: 930, R: 40, n: 7, p: 5.2 }, { cx: 960, cy: 560, R: 70, n: 6, p: 1.3 },
+];
+const contour = (cx: number, cy: number, r: number, ph: number, t: number) => {
+  let d = "";
+  for (let i = 0; i <= 96; i++) {
+    const th = (i / 96) * Math.PI * 2;
+    const k = 1 + 0.13 * Math.sin(3 * th + ph + t * 0.05) + 0.07 * Math.sin(5 * th - ph * 1.7 + t * 0.035) + 0.035 * Math.sin(8 * th + ph * 2.3);
+    d += `${i ? "L" : "M"}${(cx + Math.cos(th) * r * k).toFixed(1)} ${(cy + Math.sin(th) * r * k * 0.82).toFixed(1)}`;
+  }
+  return d + "Z";
+};
+export const Background: React.FC<{ scene: number; warm?: [number, number]; cool?: [number, number] }> = ({ scene, warm = [560, 420], cool = [1380, 700] }) => {
   const f = useCurrentFrame();
   const t = (scene - 1) * SCENE_SEC + f / FPS;
+  const dx = Math.sin(t * 0.03) * 30, dy = Math.cos(t * 0.025) * 20;
   return (
-    <AbsoluteFill style={{ background: C.bg }}>
-      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        <defs>
-          <pattern id="g50" width={50} height={50} patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke={C.grid} strokeWidth={1} /></pattern>
-          <pattern id="g250" width={250} height={250} patternUnits="userSpaceOnUse"><path d="M250 0H0V250" fill="none" stroke={C.grid} strokeWidth={1.6} /></pattern>
-        </defs>
-        <rect width={1920} height={1080} fill="url(#g50)" opacity={0.45} />
-        <rect width={1920} height={1080} fill="url(#g250)" opacity={0.35} />
+    <AbsoluteFill style={{ background: C.bg, overflow: "hidden" }}>
+      {/* mist washes */}
+      <div style={{ position: "absolute", left: warm[0] - 520 + Math.sin(t * 0.21) * 40, top: warm[1] - 420 + Math.cos(t * 0.17) * 30, width: 1040, height: 840, borderRadius: "50%",
+        background: "radial-gradient(closest-side, rgba(254,243,199,0.95), rgba(254,243,199,0.35) 55%, rgba(254,243,199,0) 100%)" }} />
+      <div style={{ position: "absolute", left: cool[0] - 520 + Math.cos(t * 0.19) * 40, top: cool[1] - 420 + Math.sin(t * 0.15) * 30, width: 1040, height: 840, borderRadius: "50%",
+        background: "radial-gradient(closest-side, rgba(219,234,254,0.95), rgba(219,234,254,0.35) 55%, rgba(219,234,254,0) 100%)" }} />
+      {/* topographic contours */}
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, transform: `translate(${dx}px, ${dy}px)` }}>
+        {HILLS.map((h, j) => Array.from({ length: h.n }, (_, i) => (
+          <path key={`${j}-${i}`} d={contour(h.cx, h.cy, h.R * (i + 1), h.p + i * 0.35, t)} fill="none" stroke={C.grid} strokeWidth={i % 4 === 3 ? 2 : 1.2} opacity={0.5} />
+        )))}
       </svg>
-      {Array.from({ length: 18 }, (_, i) => {
-        const depth = 0.35 + ((i * 37) % 10) / 15;
-        const x = ((((i * 211 + 90) % 1920) + t * 6 * depth) % 2000 + 2000) % 2000 - 40;
-        const y = ((((i * 137 + 60) % 1080) + Math.sin(t * 0.25 * depth + i) * 30 * depth - t * 3 * depth) % 1160 + 1160) % 1160 - 40;
-        const op = 0.3 * (0.6 + depth * 0.4);
-        return i % 3 === 2
-          ? <div key={i} style={{ position: "absolute", left: x, top: y, opacity: op, transform: `rotate(${t * 4 * depth}deg)` }}><Crosshair size={30 + depth * 30} /></div>
-          : <div key={i} style={{ position: "absolute", left: x, top: y, fontFamily: MONO, fontWeight: 600, fontSize: 18 + depth * 16, color: C.glyph, opacity: op, letterSpacing: 2 }}>{TICKS[i % TICKS.length]}</div>;
+      {/* dust motes */}
+      {Array.from({ length: 34 }, (_, i) => {
+        const depth = 0.3 + ((i * 53) % 10) / 13;
+        const x = (((i * 263 + 40) % 1920) + Math.sin(t * 0.3 * depth + i) * 40 + t * 4 * depth) % 1960 - 20;
+        const y = ((((i * 149 + 80) % 1080) - t * 9 * depth) % 1120 + 1120) % 1120 - 20;
+        const r = 1.2 + depth * 2.4;
+        return <div key={i} style={{ position: "absolute", left: x, top: y, width: r * 2, height: r * 2, borderRadius: r,
+          background: i % 4 === 0 ? "#F59E0B" : "#94A3B8", opacity: (0.12 + 0.18 * depth) * (0.6 + 0.4 * Math.sin(t * 0.8 + i)), filter: depth < 0.6 ? "blur(1px)" : undefined }} />;
       })}
+      {/* paper grain */}
+      <AbsoluteFill style={{ backgroundImage: `url(${staticFile("bgmi/grain.png")})`, backgroundSize: "512px 512px", opacity: 0.35, mixBlendMode: "multiply" }} />
     </AbsoluteFill>
   );
 };
+
+/* soft colour wash that blooms behind a subject */
+export const Wash: React.FC<{ x: number; y: number; w: number; h: number; color: string; a: number }> = ({ x, y, w, h, color, a }) => (
+  <div style={{ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: "50%", opacity: a, transform: `scale(${0.7 + 0.3 * a})`,
+    background: `radial-gradient(closest-side, ${color}, ${color.replace(/[\d.]+\)$/, "0)")})` }} />
+);
+export const SHADOW = "0 20px 50px rgba(15,23,42,0.08)";
+export const GRAD = { gold: "linear-gradient(100deg,#F59E0B,#D97706)", coral: "linear-gradient(100deg,#EF4444,#DC2626)", emerald: "linear-gradient(100deg,#10B981,#059669)" };
+export const gradText = (g: string): React.CSSProperties => ({ backgroundImage: g, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" });
 
 /* frosted white card */
 export const Paper: React.FC<{ style?: React.CSSProperties; children: React.ReactNode }> = ({ style, children }) => (
