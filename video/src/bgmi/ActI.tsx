@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import {
   C, CITY, CORAL, COBALT, Callout, Count, EMERALD, Headline, Headset, IndiaMap, Kicker, Line, Person, Phone, Ripple, S, SAFFRON, SANS, SLATE, Shell, Svg,
-  MONO, SERIF, TONE, arcD, clamp01, dash, ease, geo, jitter, lin, pseudo, qPoint, torn, useSpring, useWords,
+  DISPLAY, MONO, SERIF, TONE, arcD, clamp01, dash, ease, geo, jitter, lin, pseudo, qPoint, torn, useSpring, useWords,
 } from "./ui";
 
 /* ACT I - the phenomenon, the virtual adda and the 2020 ban (scenes 2-7) */
@@ -86,10 +86,10 @@ export const Scene02: React.FC = () => {
 export const Scene03: React.FC = () => {
   const f = useCurrentFrame();
   const { w } = useWords(3);
-  const g = geo(150, 150, 22);
+  const g = geo(130, 130, 24);
   const mapP = ease(f, S(0.3), S(2.6));
   const cities: [keyof typeof CITY, number, string][] = [["delhi", w("delhi"), "Delhi hostel"], ["mumbai", w("mumbai"), "Mumbai train"], ["shillong", w("shillong"), "Shillong cafe"], ["bengaluru", w("shillong") + 0.5, "Bengaluru"]];
-  const fire: [number, number] = [1330, 690];
+  const fire: [number, number] = [1420, 790];
   const weave = ease(f, S(w("four") - 0.2), S(w("four") + 1.4));
   const flame = 1 + 0.08 * Math.sin(f / 5) + 0.05 * Math.sin(f / 3.1);
   const em = ease(f, S(w("four")), S(w("four") + 1));
@@ -102,12 +102,18 @@ export const Scene03: React.FC = () => {
         {cities.map(([c, t, label]) => {
           const [x, y] = g(CITY[c][0], CITY[c][1]);
           const q = ease(f, S(t), S(t + 0.6));
-          const tr = qPoint([x, y], fire, 0.25, weave);
+          const tr = qPoint([x, y], fire, 0.12, weave);
           return (
             <g key={c}>
               <Ripple x={x} y={y} col={C.gold} at={t} r={46} />
-              <text x={x + 20} y={y - 16} fontFamily={SANS} fontSize={22} fontWeight={700} fill={C.ink} opacity={q}>{label}</text>
-              <path d={arcD([x, y], fire, 0.25)} fill="none" stroke={SAFFRON} strokeWidth={3} strokeDasharray="2 10" strokeLinecap="round" opacity={0.85 * clamp01(weave * 3)} style={{ strokeDashoffset: -f * 0.8 }} />
+              {/* paper push-pin + serif tag */}
+              <g opacity={q} transform={`translate(${x} ${y - (1 - q) * 30})`}>
+                <path d="M0 0 L-3 -22" stroke={C.ink} strokeWidth={3} strokeLinecap="round" />
+                <circle cx={-3} cy={-28} r={11} fill={c === "shillong" ? COBALT : SAFFRON} stroke="#FFFFFF" strokeWidth={3} />
+                <circle cx={-6} cy={-31} r={3.5} fill="#FFFFFF" opacity={0.8} />
+                <text x={14} y={-34} fontFamily={SERIF} fontStyle="italic" fontSize={26} fontWeight={800} fill={C.ink} stroke="#FFFFFF" strokeWidth={7} paintOrder="stroke">{label}</text>
+              </g>
+              <path d={arcD([x, y], fire, 0.12)} fill="none" stroke={SAFFRON} strokeWidth={3} strokeDasharray="2 10" strokeLinecap="round" opacity={0.85 * clamp01(weave * 3)} style={{ strokeDashoffset: -f * 0.8 }} />
               {weave > 0 && weave < 1 && <circle cx={tr[0]} cy={tr[1]} r={7} fill={SAFFRON} />}
             </g>
           );
@@ -209,7 +215,7 @@ export const Scene05: React.FC = () => {
         <path d="M-170 -190 H170 V150 Q170 190 130 190 H-170 Z" fill="#FFFFFF" stroke={C.ink} strokeWidth={4} style={{ filter: "drop-shadow(0 20px 30px rgba(15,23,42,0.10))" }} />
         <path d="M170 150 Q150 160 130 190 Q140 168 170 150 Z" fill="#E2E8F0" stroke={C.ink} strokeWidth={2} />
         <path d="M-170 -120 H170" stroke={CORAL} strokeWidth={6} />
-        <text x={0} y={-140} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize={28} fontWeight={700} fill={CORAL} letterSpacing={6}>2020</text>
+        <text x={0} y={-140} textAnchor="middle" fontFamily={MONO} fontSize={28} fontWeight={700} fill={CORAL} letterSpacing={6}>2020</text>
         <text x={0} y={60} textAnchor="middle" fontFamily={SANS} fontSize={104} fontWeight={900} fill={C.ink} letterSpacing={-3}>{date}</text>
       </g>
     </g>
@@ -221,6 +227,15 @@ export const Scene05: React.FC = () => {
         {[-50, -10, 30].map((x, i) => <circle key={i} cx={520 + x * 2.4} cy={322} r={11} fill="none" stroke={C.ink} strokeWidth={4} />)}
         {page(days[Math.min(days.length - 1, idx + 1)], 0, 1, "under")}
         {page(days[idx], -frac * 110, 1 - frac * 0.8, "top")}
+        {/* red ink stamp slams onto the page */}
+        {(() => { const st = useSpring()(f, S(tBan - 0.15)); return (
+          <g opacity={clamp01(st * 2)} transform={`translate(540 560) rotate(-12) scale(${1.8 - 0.8 * st})`} filter="url(#s5ink)">
+            <defs><filter id="s5ink"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={1} seed={3} /><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" /><feComposite in="SourceGraphic" operator="in" /></filter></defs>
+            <rect x={-230} y={-78} width={460} height={156} rx={14} fill="none" stroke={CORAL} strokeWidth={9} />
+            <rect x={-214} y={-62} width={428} height={124} rx={8} fill="none" stroke={CORAL} strokeWidth={3} />
+            <text y={12} textAnchor="middle" fontFamily={DISPLAY} fontSize={86} fontWeight={700} fill={CORAL} letterSpacing={6}>BANNED</text>
+            <text y={50} textAnchor="middle" fontFamily={MONO} fontSize={22} fontWeight={700} fill={CORAL} letterSpacing={4}>SECTION 69A · IT ACT</text>
+          </g>); })()}
         {/* network sphere */}
         <circle cx={1360} cy={470} r={240 + wash * 40} fill={`rgba(254,226,226,${0.8 * wash})`} />
         {nodes.map((a, i) => nodes.slice(i + 1, i + 4).map((b, j) => (
@@ -278,15 +293,26 @@ export const Scene06: React.FC = () => {
         <g opacity={snap * (1 - drain * 0.6)} transform="translate(960 480)">
           <path d="M-10 -60 L8 -14 L-8 10 L10 60" fill="none" stroke={CORAL} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
         </g>
+        {/* the old routine, crossed out in marker */}
+        {[["Daily Routine", 1120, w("pastime")], ["Squad Chat", 1440, w("friend")]].map(([t, x, at]) => {
+          const q = ease(f, S((at as number) - 0.6), S(at as number));
+          const k = ease(f, S((at as number) + 0.1), S((at as number) + 0.6));
+          return (
+            <g key={t as string} opacity={q}>
+              <text x={x as number} y={680} fontFamily={SERIF} fontStyle="italic" fontWeight={800} fontSize={40} fill={k > 0.5 ? "#9CA3AF" : C.ink}>{t}</text>
+              <path d={`M${(x as number) - 8} 668 C ${(x as number) + 80} 660, ${(x as number) + 160} 674, ${(x as number) + 250} 662`} stroke={CORAL} strokeWidth={7} strokeLinecap="round" fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k} />
+            </g>
+          );
+        })}
         {/* silent headset + broken clock */}
-        <g opacity={ease(f, S(w("evening") - 0.8), S(w("evening")))}>
+        <g opacity={ease(f, S(w("nightly") - 0.8), S(w("nightly")))}>
           <Headset x={1480} y={790} s={0.9} col="#94A3B8" />
           <path d="M1420 740 L1540 840" stroke={CORAL} strokeWidth={5} strokeLinecap="round" />
           <circle cx={1640} cy={790} r={54} fill="none" stroke="#94A3B8" strokeWidth={5} strokeDasharray="250 30" />
-          <path d="M1640 790 V754 M1640 790 L1668 806" stroke="#64748B" strokeWidth={5} strokeLinecap="round" />
+          <path d={`M1640 790 L${1640 + 36 * Math.sin(-f / 8)} ${790 - 36 * Math.cos(-f / 8)} M1640 790 L${1640 + 26 * Math.sin(-f / 40)} ${790 - 26 * Math.cos(-f / 40)}`} stroke="#64748B" strokeWidth={5} strokeLinecap="round" />
         </g>
       </Svg>
-      <Line at={w("losing") - 0.2} x={160} y={640} width={700} size={30} text={<>Losing PUBG overnight wasn't just losing <b style={{ color: C.ink }}>a pastime</b>.</>} />
+      <Line at={w("losing") - 0.2} x={160} y={640} width={1000} size={30} text={<>Losing PUBG overnight wasn't just losing <b style={{ color: C.ink }}>a pastime</b>.</>} />
       <Callout at={w("severed")} x={160} y={730} text="Social circle severed" tone="coral" size={42} />
       <Callout at={w("withdrawal")} x={160} y={810} text="Sudden withdrawal" tone="ink" size={42} />
       <Callout at={w("adrenaline")} x={600} y={810} text="from adrenaline & teamwork" tone="gold" size={34} />
@@ -313,16 +339,21 @@ export const Scene07: React.FC = () => {
       <Headline at={0.3} x={150} y={170} size={78} lines={[[["Scrambling for"]], [["Workarounds", "gold"]]]} />
       <Svg>
         <g opacity={on}>
-          <circle cx={cx} cy={cy} r={R} fill="rgba(219,234,254,0.45)" stroke={COBALT} strokeWidth={3} />
-          {Array.from({ length: 6 }, (_, i) => { const ph = ((spin + i * 30) % 180) / 180; const rx = Math.abs(Math.cos(ph * Math.PI)) * R; return <ellipse key={i} cx={cx} cy={cy} rx={rx} ry={R} fill="none" stroke={COBALT} strokeOpacity={0.18} strokeWidth={1.5} />; })}
-          {[-0.6, -0.3, 0, 0.3, 0.6].map((k) => <ellipse key={k} cx={cx} cy={cy + k * R} rx={R * Math.sqrt(1 - k * k)} ry={R * 0.12 * Math.sqrt(1 - k * k)} fill="none" stroke={COBALT} strokeOpacity={0.18} strokeWidth={1.5} />)}
+          <defs><pattern id="s7h" width={12} height={12} patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx={6} cy={6} r={2} fill={COBALT} opacity={0.22} /></pattern>
+            <radialGradient id="s7g" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stopColor="#FFFBEB" /><stop offset="1" stopColor="#FDE7C3" /></radialGradient></defs>
+          <circle cx={cx} cy={cy} r={R + 9} fill="#FFFFFF" />
+          <circle cx={cx} cy={cy} r={R} fill="url(#s7g)" />
+          <circle cx={cx} cy={cy} r={R} fill="url(#s7h)" />
+          <circle cx={cx} cy={cy} r={R} fill="none" stroke={C.ink} strokeWidth={3.5} />
+          {Array.from({ length: 6 }, (_, i) => { const ph = ((spin + i * 30) % 180) / 180; const rx = Math.abs(Math.cos(ph * Math.PI)) * R; return <ellipse key={i} cx={cx} cy={cy} rx={rx} ry={R} fill="none" stroke={C.ink} strokeOpacity={0.22} strokeWidth={1.5} />; })}
+          {[-0.6, -0.3, 0, 0.3, 0.6].map((k) => <ellipse key={k} cx={cx} cy={cy + k * R} rx={R * Math.sqrt(1 - k * k)} ry={R * 0.12 * Math.sqrt(1 - k * k)} fill="none" stroke={C.ink} strokeOpacity={0.22} strokeWidth={1.5} />)}
         </g>
         {arc(IN, KR, tKR - 0.2, SAFFRON, 0.4)}
         {arc(IN, SRV, tVPN - 0.2, COBALT, 0.35)}
         <Ripple x={IN[0]} y={IN[1]} col={C.gold} at={0.8} r={40} />
-        <g opacity={lin(f, S(tKR), S(tKR + 0.5))}><circle cx={KR[0]} cy={KR[1]} r={9} fill={SAFFRON} /><text x={KR[0] + 18} y={KR[1] - 12} fontFamily={SANS} fontSize={28} fontWeight={800} fill={C.gold}>PUBG KR</text></g>
-        <g opacity={lin(f, S(tVPN), S(tVPN + 0.5))}><circle cx={SRV[0]} cy={SRV[1]} r={9} fill={COBALT} /><text x={SRV[0] - 18} y={SRV[1] - 18} textAnchor="end" fontFamily={SANS} fontSize={28} fontWeight={800} fill={COBALT}>VPN tunnels</text></g>
-        <text x={IN[0] + 18} y={IN[1] + 40} fontFamily={SANS} fontSize={24} fontWeight={700} fill={C.ink} opacity={on}>India</text>
+        <g opacity={lin(f, S(tKR), S(tKR + 0.5))}><circle cx={KR[0]} cy={KR[1]} r={9} fill={SAFFRON} /><text x={KR[0] + 18} y={KR[1] - 12} fontFamily={SERIF} fontStyle="italic" fontSize={30} fontWeight={800} fill={C.gold}>PUBG KR</text></g>
+        <g opacity={lin(f, S(tVPN), S(tVPN + 0.5))}><circle cx={SRV[0]} cy={SRV[1]} r={9} fill={COBALT} /><text x={SRV[0] - 18} y={SRV[1] - 18} textAnchor="end" fontFamily={SERIF} fontStyle="italic" fontSize={30} fontWeight={800} fill={COBALT}>VPN workarounds</text></g>
+        <text x={IN[0] + 18} y={IN[1] + 40} fontFamily={SERIF} fontStyle="italic" fontSize={26} fontWeight={800} fill={C.ink} opacity={on}>India</text>
         {/* crimson shield gates */}
         {[-1, 1].map((sd) => (
           <g key={sd} transform={`translate(${IN[0] + sd * 70 + 40} ${IN[1] - 40 + (1 - shield) * 260})`} opacity={clamp01(shield * 1.4)}>

@@ -212,13 +212,28 @@ export type Geo = (lon: number, lat: number) => [number, number];
 export const geo = (ox: number, oy: number, k: number): Geo => (lon, lat) => [ox + (lon - 68) * k, oy + (37 - lat) * k * 1.06];
 export const indiaPath = (g: Geo) => INDIA.map(([lo, la], i) => { const [x, y] = g(lo, la); return `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; }).join(" ") + "Z";
 export const CITY = { delhi: [77.2, 28.6], mumbai: [72.9, 19.1], bengaluru: [77.6, 13.0], shillong: [91.9, 25.6], kolkata: [88.4, 22.6], chennai: [80.3, 13.1], hyderabad: [78.5, 17.4], pune: [73.9, 18.5], jaipur: [75.8, 26.9], lucknow: [80.9, 26.8], patna: [85.1, 25.6], guwahati: [91.7, 26.1] } as const;
-export const IndiaMap: React.FC<{ g: Geo; p: number; fill?: string; stroke?: string; fillA?: number; id?: string }> = ({ g, p, fill = "#FEF3C7", stroke = C.gold, fillA = 0.55, id = "in" }) => (
-  <g>
-    <defs><linearGradient id={`${id}F`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={fill} /><stop offset="1" stopColor="#DBEAFE" /></linearGradient></defs>
-    <path d={indiaPath(g)} fill={`url(#${id}F)`} opacity={fillA * clamp01(p * 1.6 - 0.6)} />
-    <path d={indiaPath(g)} fill="none" stroke={stroke} strokeWidth={3} strokeLinejoin="round" style={dash(3200, p)} />
-  </g>
-);
+export const IndiaMap: React.FC<{ g: Geo; p: number; fill?: string; stroke?: string; fillA?: number; id?: string }> = ({ g, p, fill = "#FEF3C7", stroke = C.gold, fillA = 0.55, id = "in" }) => {
+  /* paper-cutout map: white cut margin, pale paper tint, halftone dot shading, torn ink outline */
+  const op = clamp01(p * 1.6 - 0.6);
+  const d = indiaPath(g);
+  return (
+    <g>
+      <defs>
+        <pattern id={`${id}H`} width={11} height={11} patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+          <circle cx={5.5} cy={5.5} r={2.1} fill={stroke} opacity={0.42} />
+        </pattern>
+        <linearGradient id={`${id}F`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={fill} /><stop offset="1" stopColor="#FFFFFF" /></linearGradient>
+        <filter id={`${id}T`} x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves={2} seed={4} /><feDisplacementMap in="SourceGraphic" scale={4} /></filter>
+      </defs>
+      <g opacity={op} filter={`url(#${id}T)`}>
+        <path d={d} fill="#FFFFFF" stroke="#FFFFFF" strokeWidth={18} strokeLinejoin="round" />
+        <path d={d} fill={`url(#${id}F)`} opacity={Math.min(1, fillA * 1.6)} />
+        <path d={d} fill={`url(#${id}H)`} />
+      </g>
+      <path d={d} fill="none" stroke={C.ink} strokeWidth={3} strokeLinejoin="round" style={dash(3200, p)} />
+    </g>
+  );
+};
 
 /* curved arc between two points (quadratic, bowed upward) */
 export const arcD = (a: [number, number], b: [number, number], bow = 0.3) => {
@@ -230,4 +245,17 @@ export const qPoint = (a: [number, number], b: [number, number], bow: number, t:
   const c: [number, number] = [mx + dy * bow, my - Math.abs(dx) * bow];
   const u = 1 - t;
   return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]];
+};
+
+/* red editorial ink stamp that slams in (scale 1.7 -> 1) */
+export const Stamp: React.FC<{ at: number; x: number; y: number; top: string; big: string; rot?: number; col?: string; size?: number }> = ({ at, x, y, top, big, rot = -9, col = "#DC2626", size = 64 }) => {
+  const f = useCurrentFrame();
+  const st = useSpring()(f, S(at - 0.15));
+  if (st <= 0.001) return null;
+  return (
+    <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${1.7 - 0.7 * st})`, opacity: clamp01(st * 2), border: `6px solid ${col}`, outline: `2px solid ${col}`, outlineOffset: 6, borderRadius: 10, padding: "10px 24px", textAlign: "center", color: col, background: "rgba(255,255,255,0.55)", whiteSpace: "nowrap" }}>
+      <div style={{ fontFamily: MONO, fontSize: size * 0.32, fontWeight: 700, letterSpacing: 4 }}>{top}</div>
+      <div style={{ fontFamily: DISPLAY, fontSize: size, fontWeight: 700, letterSpacing: 4, lineHeight: 1.02 }}>{big}</div>
+    </div>
+  );
 };

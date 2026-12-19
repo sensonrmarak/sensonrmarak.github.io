@@ -1,7 +1,7 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import {
-  C, CITY, CORAL, COBALT, Callout, Count, EMERALD, Headline, Headset, IndiaMap, Kicker, Line, Person, Phone, Ripple, S, SAFFRON, SANS, SLATE, Shell, Svg,
+  MONO, SERIF, C, CITY, CORAL, COBALT, Callout, Count, EMERALD, Headline, Headset, IndiaMap, Kicker, Line, Person, Phone, Ripple, S, SAFFRON, SANS, SLATE, Shell, Svg,
   arcD, clamp01, dash, ease, geo, lin, pseudo, qPoint, useSpring, useWords,
 } from "./ui";
 
@@ -35,9 +35,13 @@ export const Scene17: React.FC = () => {
         </g>
         {/* cinema spotlight */}
         <g transform={`translate(${sx} ${sy}) scale(${pB})`} opacity={clamp01(pB)}>
-          <path d="M-10 -20 L-150 120 H130 Z" fill="rgba(254,243,199,0.8)" />
-          <path d="M-40 -60 L30 -40 L20 0 L-50 -20 Z" fill={C.ink} />
-          <circle cx={-10} cy={-30} r={34} fill="none" stroke={C.ink} strokeWidth={6} />
+          <rect x={-96} y={-36} width={192} height={130} rx={8} fill="#FFFFFF" stroke="#FFFFFF" strokeWidth={14} />
+          <rect x={-96} y={-36} width={192} height={130} rx={8} fill={C.ink} />
+          <text y={44} textAnchor="middle" fontFamily={MONO} fontSize={20} fontWeight={700} fill="#FFFFFF" letterSpacing={3}>BOLLYWOOD</text>
+          <g transform={`rotate(${-18 + 18 * Math.abs(Math.sin(f / 14))} -96 -40)`}>
+            <rect x={-96} y={-74} width={192} height={34} fill="#FFFFFF" stroke={C.ink} strokeWidth={5} />
+            {[0, 1, 2, 3, 4].map((k) => <path key={k} d={`M${-86 + k * 40} -72 l24 0 l-14 30 l-24 0 Z`} fill={C.ink} />)}
+          </g>
         </g>
         {/* Hindi voice pack waves */}
         <g transform={`translate(${hx} ${hy}) scale(${pH})`} opacity={clamp01(pH)}>
@@ -91,10 +95,10 @@ export const Scene18: React.FC = () => {
           <Person x={0} y={112} s={0.62} col={EMERALD} />
         </g>
       </Svg>
-      <Callout at={st[0] + 0.3} x={420} y={400} align="right" text="Kids from smaller towns" tone="gold" size={32} />
-      {[["Streaming", 0], ["Casting", 1], ["Esports", 2]].map(([t, i]) => <Callout key={t as string} at={w((t as string).toLowerCase())} x={1120 - 190 + (i as number) * 190} y={730} align="center" text={t as string} tone="blue" size={30} />)}
-      <Callout at={st[2] + 0.4} x={1660} y={560} align="center" text="Families rethink careers" tone="emerald" size={32} />
-      <Line at={w("legitimate") - 0.2} x={154} y={300} width={600} size={28} text={<>Earning <b style={{ color: C.ink }}>legitimate livelihoods</b> in digital entertainment</>} />
+      <Callout at={st[0] + 0.3} x={420} y={400} align="right" text="Creators from smaller towns" tone="gold" size={32} />
+      {[["Creators", 0], ["Streaming", 1], ["Esports", 2]].map(([t, i]) => <Callout key={t as string} at={w((t as string).toLowerCase())} x={1120 - 190 + (i as number) * 190} y={730} align="center" text={t as string} tone="blue" size={30} />)}
+      <Callout at={st[2] + 0.4} x={1660} y={560} align="center" text="New digital careers" tone="emerald" size={32} />
+      <Line at={w("livelihoods") - 0.2} x={154} y={300} width={600} size={28} text={<>Earning <b style={{ color: C.ink }}>real livelihoods</b> in digital entertainment</>} />
     </Shell>
   );
 };
@@ -136,7 +140,7 @@ export const Scene19: React.FC = () => {
       </Svg>
       <Callout at={w("tournaments")} x={cx} y={cy - 30} align="center" text="BGIS · BMPS" tone="ink" size={34} />
       <Count at={w("seven") - 0.2} to={728} suffix="K+" x={330} y={430} align="center" tone="blue" size={100} label="Peak live viewers" />
-      <Count at={w("twelve") - 0.2} dur={0.9} to={12000} suffix="+" x={1590} y={430} align="center" tone="gold" size={100} label="Fans in the arena" />
+      <Count at={w("packing") - 0.2} dur={0.9} to={12000} suffix="+" x={1590} y={430} align="center" tone="gold" size={100} label="Fans in the arena" />
       <Kicker at={w("records") - 0.3} align="center" x={0} y={930} text="Records in 2026" tone="gold" />
     </Shell>
   );
@@ -149,7 +153,7 @@ export const Scene20: React.FC = () => {
   const items = ["SouL", "trophy", "GodLike", "lens", "Orangutan", "mic"];
   const rot = f / 110;
   const on = ease(f, S(0.3), S(1.6));
-  const careers: [string, number][] = [["Pro athletes", w("athletes")], ["Casters", w("casters")], ["Coaches", w("coaches")], ["Content creators", w("content")]];
+  const careers: [string, number][] = [["Pro athletes", w("athletes")], ["Casters", w("casters")], ["Coaches", w("coaches")], ["Creators", w("creators")]];
   const draw = (k: string) => {
     if (k === "trophy") return (<g><path d="M-40 -60 H40 V-20 C40 20,-40 20,-40 -20 Z" fill={SAFFRON} /><path d="M-40 -50 C-70 -50,-70 -10,-36 -8 M40 -50 C70 -50,70 -10,36 -8" fill="none" stroke={C.gold} strokeWidth={6} /><path d="M-8 18 H8 V44 H-8 Z M-34 44 H34 V58 H-34 Z" fill={C.gold} /></g>);
     if (k === "lens") return (<g><circle r={56} fill="#FFFFFF" stroke={C.ink} strokeWidth={8} /><circle r={34} fill={COBALT} opacity={0.85} /><circle r={14} fill="#0F172A" /><circle cx={-12} cy={-14} r={6} fill="#FFFFFF" /></g>);
@@ -227,7 +231,7 @@ export const Scene21: React.FC = () => {
       <Kicker at={0.3} x={1000} y={190} text="Financially" tone="gold" />
       <Count at={w("five") - 0.3} to={500} prefix="$" suffix="M+" x={1000} y={240} tone="gold" size={150} label="Krafton's bet on India's tech ecosystem" />
       <Callout at={w("nautilus")} x={1000} y={540} text="Nautilus Mobile" sub="maker of Real Cricket · acquired" tone="blue" size={46} />
-      <Callout at={w("startups") - 0.4} x={1000} y={680} text="Indian gaming & AI startups" tone="emerald" size={42} />
+      <Callout at={w("startups") - 0.4} x={1000} y={680} text="Indian gaming startups" tone="emerald" size={42} />
     </Shell>
   );
 };
@@ -237,7 +241,7 @@ export const Scene22: React.FC = () => {
   const f = useCurrentFrame();
   const { w } = useWords(22);
   const g = geo(170, 140, 22);
-  const tT = w("tier"), tA = w("air");
+  const tT = w("smaller"), tA = w("air");
   const towns = Array.from({ length: 90 }, (_, i) => {
     let lo = 70 + pseudo(i) * 22, la = 9 + pseudo(i + 50) * 22;
     if (lo > 88 && la < 23) lo -= 10;
@@ -267,7 +271,7 @@ export const Scene22: React.FC = () => {
         </g>
       </Svg>
       <Kicker at={0.3} x={1000} y={150} text="Beyond metro cities" tone="gold" />
-      <Headline at={0.5} x={1000} y={195} size={64} lines={[[["Tier-2 & Tier-3"]], [["Towns Joined In", "gold"]]]} />
+      <Headline at={0.5} x={1000} y={195} size={64} lines={[[["Smaller Towns"]], [["Joined In", "gold"]]]} />
       <Count at={w("seventy") - 0.4} to={270} suffix="M+" x={1000} y={400} tone="blue" size={120} label="Downloads" />
       <Callout at={tA} x={1000} y={640} text="Lightweight BGMI Air" sub="budget phones compete smoothly" tone="blue" size={40} />
       <Line at={w("democratized") - 0.2} x={1004} y={880} width={560} size={24} text="Competitive gaming, democratised" />
@@ -279,7 +283,7 @@ export const Scene22: React.FC = () => {
 export const Scene23: React.FC = () => {
   const f = useCurrentFrame();
   const { w } = useWords(23);
-  const tR = w("recognition"), tP = w("pipeline"), tW = w("world");
+  const tR = w("recognition"), tP = w("path"), tW = w("world");
   const lau = ease(f, S(tR - 0.6), S(tR + 1));
   const arc = ease(f, S(tP - 0.3), S(tW + 0.4));
   const glb = ease(f, S(tP), S(tP + 1));
@@ -318,7 +322,7 @@ export const Scene23: React.FC = () => {
         </g>
       </Svg>
       <Callout at={tR} x={L[0]} y={790} align="center" text="Official recognition" sub="esports as a multi-sport discipline" tone="emerald" size={40} />
-      <Callout at={tW - 0.2} x={G[0]} y={790} align="center" text="Esports World Cup" sub="a direct pipeline for Indian squads" tone="blue" size={40} />
+      <Callout at={tW - 0.2} x={G[0]} y={790} align="center" text="Esports World Cup" sub="a direct path for Indian squads" tone="blue" size={40} />
     </Shell>
   );
 };
@@ -381,7 +385,7 @@ export const Scene25: React.FC = () => {
     { x: 1600, year: "2026", title: "Gaming Backbone", col: EMERALD, at: w("built") - 1 },
   ];
   const ribbon = `M -200 820 C 300 760, 500 860, 900 800 S 1500 760, 1900 820 S 2600 780, 3600 800`;
-  const labels: [string, number, "gold" | "blue" | "emerald"][] = [["How young Indians socialize", w("socialize"), "gold"], ["Digital-wellness conversations", w("wellness"), "blue"], ["A multi-hundred-million-dollar industry", w("industry"), "emerald"]];
+  const labels: [string, number, "gold" | "blue" | "emerald"][] = [["How youth socialize", w("socializing"), "gold"], ["Digital-wellness guardrails", w("wellness"), "blue"], ["A booming industry, from scratch", w("industry"), "emerald"]];
   return (
     <Shell n={25} warm={[700, 600]} cool={[1400, 500]}>
       <Headline at={0.3} x={150} y={110} size={70} lines={[[["Far More Than a"], ["Rebrand", "gold"]]]} />
@@ -416,8 +420,8 @@ export const Scene26: React.FC = () => {
   const f = useCurrentFrame();
   const { w } = useWords(26);
   const tT = w("thanks");
-  const rise = ease(f, S(11), S(18), 0, -60);
-  const cm = ease(f, S(w("comments") - 0.6), S(w("comments") + 0.4));
+  const rise = ease(f, S(11), S(12.6), 0, -170);
+  const cm = ease(f, S(w("comment") - 0.6), S(w("comment") + 0.4));
   return (
     <Shell n={26} warm={[960, 460]} cool={[960, 820]}>
       <Svg>
@@ -433,11 +437,11 @@ export const Scene26: React.FC = () => {
         <Headline at={w("reshaped") - 0.2} align="center" x={0} y={370} size={92} stagger={0.14} lines={[[["It Reshaped a"], ["Generation", "blue"]]]} />
         <Line at={w("entire") - 0.2} align="center" x={0} y={520} size={32} text="Two bans. One generation of Indian gamers." />
         <div style={{ position: "absolute", left: 0, right: 0, top: 660, textAlign: "center", opacity: ease(f, S(tT - 0.2), S(tT + 0.6)) }}>
-          <span style={{ fontFamily: SANS, fontSize: 46, fontWeight: 800, color: C.ink }}>Thanks for watching</span>
+          <span style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 50, fontWeight: 800, color: C.ink }}>Thanks for watching</span>
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, top: 750, display: "flex", justifyContent: "center", alignItems: "center", gap: 20, opacity: cm, transform: `translateY(${(1 - cm) * 20}px)` }}>
           <svg width={64} height={60} viewBox="0 0 64 60"><path d="M8 6 H56 C60 6,62 8,62 12 V38 C62 42,60 44,56 44 H26 L12 56 V44 H8 C4 44,2 42,2 38 V12 C2 8,4 6,8 6 Z" fill="rgba(254,243,199,0.9)" stroke={C.gold} strokeWidth={4} strokeLinejoin="round" /><circle cx={20} cy={25} r={3.5} fill={C.gold} /><circle cx={32} cy={25} r={3.5} fill={C.gold} /><circle cx={44} cy={25} r={3.5} fill={C.gold} /></svg>
-          <span style={{ fontFamily: SANS, fontSize: 36, fontWeight: 600, color: C.slate }}>Your favourite <b style={{ color: C.gold }}>PUBG</b> or <b style={{ color: C.gold }}>BGMI</b> memory? Tell me in the comments.</span>
+          <span style={{ fontFamily: SERIF, fontSize: 36, fontWeight: 500, color: C.slate }}>Which season of <b style={{ color: C.gold }}>PUBG</b> or <b style={{ color: C.gold }}>BGMI</b> did you start in? Tell me in the comments.</span>
         </div>
       </div>
     </Shell>

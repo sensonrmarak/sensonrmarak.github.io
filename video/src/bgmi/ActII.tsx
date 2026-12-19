@@ -1,51 +1,80 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import {
-  C, CITY, CORAL, COBALT, Callout, Count, EMERALD, Headline, IndiaMap, Kicker, Line, Phone, Ripple, S, SAFFRON, SANS, SLATE, Shell, Svg,
+  DISPLAY, HAND, MONO, SERIF, jitter, C, CITY, CORAL, COBALT, Callout, Count, EMERALD, Headline, IndiaMap, Kicker, Line, Phone, Ripple, S, SAFFRON, SANS, SLATE, Shell, Svg,
   arcD, clamp01, dash, ease, geo, lin, pseudo, qPoint, useSpring, useWords,
 } from "./ui";
 
 /* ACT II - cutting ties and rebuilding for India (scenes 8-11) */
 
-/* Scene 8 - interlocking 2.5D rings (Krafton cobalt, Tencent slate) uncouple; cobalt expands into a saffron horizon */
+/* Scene 8 - two paper-cutout corporate seals (Krafton cobalt, Tencent slate) tear apart along a jagged perforated line */
+const sealPath = (R: number, n = 40, bump = 7) => {
+  let d = "";
+  for (let i = 0; i <= n * 2; i++) { const a = (i / (n * 2)) * Math.PI * 2; const r = R + (i % 2 ? bump : -bump * 0.3); d += `${i ? "L" : "M"}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }
+  return d + "Z";
+};
+const Seal: React.FC<{ col: string; name: string; sub: string; R?: number; grey?: number }> = ({ col, name, sub, R = 170, grey = 0 }) => (
+  <g style={{ filter: grey ? `grayscale(${grey})` : undefined }}>
+    <path d={sealPath(R + 12)} fill="#FFFFFF" />
+    <path d={sealPath(R)} fill={col} />
+    <circle r={R - 26} fill="none" stroke="#FFFFFF" strokeWidth={4} />
+    <circle r={R - 38} fill="none" stroke="#FFFFFF" strokeWidth={1.5} strokeDasharray="3 6" />
+    <text y={8} textAnchor="middle" fontFamily={DISPLAY} fontSize={R * 0.3} fontWeight={700} fill="#FFFFFF" letterSpacing={2}>{name}</text>
+    <text y={R * 0.34} textAnchor="middle" fontFamily={MONO} fontSize={16} fontWeight={700} fill="#FFFFFF" letterSpacing={3}>{sub}</text>
+  </g>
+);
 export const Scene08: React.FC = () => {
   const f = useCurrentFrame();
   const { w } = useWords(8);
-  const tCut = w("severed"), tSub = w("subsidiary");
-  const apart = ease(f, S(tCut - 0.1), S(tCut + 1.6));
-  const grow = ease(f, S(w("set") - 0.3), S(tSub + 0.6));
-  const ring = (x: number, col: string, tilt: number, op: number, s: number, label: string, lop: number) => (
-    <g opacity={op} transform={`translate(${x} 560) scale(${s})`}>
-      <ellipse rx={190} ry={190 * tilt} fill="none" stroke={col} strokeWidth={34} opacity={0.18} />
-      <ellipse rx={190} ry={190 * tilt} fill="none" stroke={col} strokeWidth={14} />
-      <text y={190 * tilt + 70} textAnchor="middle" fontFamily={SANS} fontSize={34} fontWeight={800} fill={col} opacity={lop}>{label}</text>
+  const tCut = w("revoked"), tSub = w("subsidiary"), tEst = w("established");
+  const spr = useSpring();
+  const inn = spr(f, S(0.6));
+  const perf = ease(f, S(tCut - 1.2), S(tCut - 0.2));
+  const apart = ease(f, S(tCut), S(tCut + 1.4));
+  const grow = ease(f, S(tEst - 0.2), S(tEst + 1));
+  const [jx, jy, jr] = jitter(f, 8, 1.2, 5);
+  let jag = "";
+  for (let i = 0; i <= 24; i++) jag += `${i ? "L" : "M"}${960 + (i % 2 ? 13 : -13)} ${330 + i * 22}`;
+  const half = (side: -1 | 1, children: React.ReactNode) => (
+    <g transform={`translate(${side * apart * (side < 0 ? 260 : 160)} ${side < 0 ? apart * 40 : 0}) rotate(${side * apart * (side < 0 ? 7 : -3)} ${960} ${600})`}>
+      <g clipPath={`url(#s8${side < 0 ? "L" : "R"})`}>{children}</g>
     </g>
   );
-  const tilt = 0.42 + 0.06 * Math.sin(f / 50);
-  const k = ease(f, S(0.3), S(1.4));
+  const band = (
+    <g opacity={clamp01(inn * 1.5)}>
+      <path d="M560 540 L1360 528 L1364 672 L556 682 Z" fill="#FFFFFF" />
+      <path d="M570 548 L1350 538 L1354 664 L566 672 Z" fill="#F3F4F6" />
+      <text x={960} y={616} textAnchor="middle" fontFamily={MONO} fontSize={22} fontWeight={700} fill={C.ink} letterSpacing={5}>PUBLISHING RIGHTS · INDIA</text>
+    </g>
+  );
   return (
-    <Shell n={8} warm={[960, 900]} cool={[960, 460]}>
+    <Shell n={8}>
       <Kicker at={0.2} align="center" x={0} y={110} text="Act II · Rebuilding for India" tone="blue" />
       <Headline at={0.5} align="center" x={0} y={160} size={84} lines={[[["Cutting"], ["Ties", "coral"]]]} />
       <Svg>
         <defs>
-          <radialGradient id="s8h" cx="50%" cy="100%" r="70%"><stop offset="0" stopColor="#FDE68A" stopOpacity={0.95} /><stop offset="0.5" stopColor="#FEF3C7" stopOpacity={0.6} /><stop offset="1" stopColor="#FFFFFF" stopOpacity={0} /></radialGradient>
+          <clipPath id="s8L"><path d={`M0 0 H947 ${jag.replace(/M/, "L")} L947 1080 H0 Z`} /></clipPath>
+          <clipPath id="s8R"><path d={`M1920 0 H973 ${jag.replace(/M/, "L")} L973 1080 H1920 Z`} /></clipPath>
         </defs>
-        {/* saffron horizon */}
-        <g opacity={grow}>
-          <ellipse cx={960} cy={1040} rx={1100 * grow} ry={420 * grow} fill="url(#s8h)" />
-          <path d={`M ${960 - 760 * grow} 900 Q 960 ${900 - 260 * grow} ${960 + 760 * grow} 900`} fill="none" stroke={SAFFRON} strokeWidth={5} strokeLinecap="round" />
-        </g>
-        {ring(860 - apart * 360 + 0 * k, SLATE, tilt, k * (1 - apart * 0.75), 1 - apart * 0.25, "Tencent Games", k)}
-        {ring(1060 + apart * 80 - grow * 100, COBALT, tilt, k, 1 + grow * 0.5, "Krafton", k * (1 - grow))}
-        {/* cut mark */}
-        <g opacity={ease(f, S(tCut - 0.1), S(tCut + 0.2)) * (1 - ease(f, S(tCut + 1.4), S(tCut + 2)))} transform="translate(960 560)">
-          <path d="M-30 -90 L30 90" stroke={CORAL} strokeWidth={6} strokeLinecap="round" />
+        <g transform={`translate(${jx} ${jy + (1 - inn) * 80}) rotate(${jr * 0.3} 960 600)`}>
+          {half(-1, <><g transform={`translate(830 600) scale(${inn})`}><Seal col={SLATE} name="TENCENT" sub="PUBLISHER" grey={apart * 0.6} /></g></>)}
+          {half(1, <><g transform={`translate(1090 600) scale(${inn * (1 + grow * 0.12)})`}><Seal col={COBALT} name="KRAFTON" sub="CREATOR" /></g></>)}
+          {/* perforation */}
+          <path d={jag} fill="none" stroke={C.ink} strokeWidth={3} strokeDasharray="4 8" opacity={perf * (1 - apart)} />
+          {/* scissors */}
+          <g opacity={perf * (1 - apart)} transform={`translate(960 ${330 + perf * 520}) rotate(90)`}>
+            <circle cx={-26} cy={-12} r={12} fill="none" stroke={C.ink} strokeWidth={4} /><circle cx={-26} cy={12} r={12} fill="none" stroke={C.ink} strokeWidth={4} />
+            <path d="M-16 -8 L30 10 M-16 8 L30 -10" stroke={C.ink} strokeWidth={4} strokeLinecap="round" />
+          </g>
         </g>
       </Svg>
-      <Line at={w("rescue") - 0.2} x={150} y={360} width={480} size={28} text={<>To rescue its <b style={{ color: C.ink }}>most important market</b>…</>} />
-      <Callout at={tCut + 0.4} x={150} y={460} text="Publishing ties with Tencent cut" tone="coral" size={34} />
-      <Callout at={tSub} x={1430} y={400} text="Krafton India" sub="its own dedicated subsidiary" tone="blue" size={52} />
+      {/* yellow marker sweep behind KRAFTON */}
+      <div style={{ position: "absolute", left: 1090 + 160 - 175, top: 812, width: 350, height: 54, background: "rgba(250,204,21,0.92)", mixBlendMode: "multiply",
+        clipPath: "polygon(1% 18%, 99% 6%, 100% 84%, 0% 96%)", transform: `scaleX(${grow})`, transformOrigin: "left center" }} />
+      <div style={{ position: "absolute", left: 1090 + 160 - 175, top: 812, width: 350, textAlign: "center", fontFamily: SERIF, fontStyle: "italic", fontWeight: 800, fontSize: 40, color: C.ink, opacity: grow }}>Krafton India</div>
+      <Line at={w("rescue") - 0.2} x={150} y={360} width={480} size={28} text={<>To rescue its <b style={{ color: C.ink }}>largest market</b>…</>} />
+      <Callout at={tCut + 0.4} x={150} y={850} text="Rights revoked from Tencent" tone="coral" size={34} />
+      <Callout at={tSub} x={1380} y={360} text="Its own Indian subsidiary" tone="blue" size={36} />
     </Shell>
   );
 };
@@ -96,8 +125,13 @@ export const Scene09: React.FC = () => {
       </Svg>
       <Headline at={w("battlegrounds") - 0.2} align="center" x={0} y={730} size={72} stagger={0.12} lines={[[["Battlegrounds Mobile India"]]]} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 830, textAlign: "center", opacity: ease(f, S(tB - 0.2), S(tB + 0.5)), transform: `scale(${0.8 + 0.2 * ease(f, S(tB - 0.2), S(tB + 0.5))})` }}>
-        <span style={{ fontFamily: SANS, fontSize: 96, fontWeight: 900, letterSpacing: 4, backgroundImage: "linear-gradient(90deg,#F59E0B,#D97706 45%,#059669)", WebkitBackgroundClip: "text", color: "transparent" }}>BGMI</span>
+        <span style={{ fontFamily: DISPLAY, fontSize: 110, fontWeight: 700, letterSpacing: 4, backgroundImage: "linear-gradient(90deg,#F59E0B,#D97706 45%,#059669)", WebkitBackgroundClip: "text", color: "transparent" }}>BGMI</span>
       </div>
+      {(() => { const st = useSpring()(f, S(w("exclusively") - 0.15)); return (
+        <div style={{ position: "absolute", left: 1290, top: 520, opacity: clamp01(st * 2), transform: `rotate(-9deg) scale(${1.7 - 0.7 * st})`, border: `6px solid ${CORAL}`, outline: `2px solid ${CORAL}`, outlineOffset: 6, borderRadius: 10, padding: "10px 22px", textAlign: "center", color: CORAL }}>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 700, letterSpacing: 4 }}>MADE EXCLUSIVELY</div>
+          <div style={{ fontFamily: DISPLAY, fontSize: 64, fontWeight: 700, letterSpacing: 4, lineHeight: 1 }}>FOR INDIA</div>
+        </div>); })()}
       <Callout at={w("compliance")} x={1440} y={380} text="Built for Indian compliance" tone="emerald" size={32} />
       <Callout at={w("brand-new") - 0.1} x={150} y={380} text="A brand-new identity" tone="gold" size={34} />
     </Shell>
@@ -116,8 +150,8 @@ export const Scene10: React.FC = () => {
   const spr = useSpring();
   return (
     <Shell n={10} warm={[700, 520]} cool={[1400, 560]}>
-      <Headline at={0.3} align="center" x={0} y={130} size={80} lines={[[["Far Beyond the"], ["Emblem", "gold"]]]} />
-      <Svg>
+      <Headline at={0.3} align="center" x={0} y={130} size={80} lines={[[["Far Beyond the"], ["Logo", "gold"]]]} />
+      <Svg style={{ transform: "translateY(110px)" }}>
         {/* flowing hairline linking the four changes */}
         <path d="M150 560 C 400 500, 560 640, 720 560 S 1000 480, 1170 560 S 1460 640, 1760 560" fill="none" stroke={C.grid} strokeWidth={3} style={dash(1800, ease(f, S(0.6), S(3)))} />
         {/* 1 splash -> leaves */}
@@ -146,15 +180,15 @@ export const Scene10: React.FC = () => {
         </g>
       </Svg>
       {/* 2 killed -> finished */}
-      <div style={{ position: "absolute", left: cols[1], top: 470, transform: "translateX(-50%)", textAlign: "center", opacity: ap(1) }}>
-        <div style={{ position: "relative", fontFamily: SANS, fontSize: 54, fontWeight: 900, color: CORAL, letterSpacing: 2, opacity: 1 - 0.6 * fin }}>
+      <div style={{ position: "absolute", left: cols[1], top: 580, transform: "translateX(-50%)", textAlign: "center", opacity: ap(1) }}>
+        <div style={{ position: "relative", fontFamily: DISPLAY, fontSize: 64, fontWeight: 700, color: CORAL, letterSpacing: 2, opacity: 1 - 0.6 * fin }}>
           KILLED
-          <div style={{ position: "absolute", left: 0, top: "52%", height: 6, width: `${fin * 100}%`, background: C.ink, borderRadius: 3 }} />
+          <div style={{ position: "absolute", left: 0, top: "52%", height: 16, marginTop: -8, width: `${fin * 104}%`, background: "rgba(250,204,21,0.9)", mixBlendMode: "multiply", borderRadius: 3 }} />
         </div>
-        <div style={{ fontFamily: SANS, fontSize: 54, fontWeight: 900, color: EMERALD, letterSpacing: 2, opacity: fin, transform: `translateY(${(1 - fin) * 20}px)` }}>FINISHED</div>
+        <div style={{ fontFamily: HAND, fontSize: 60, fontWeight: 400, color: EMERALD, letterSpacing: 2, opacity: fin, transform: `translateY(${(1 - fin) * 20}px)` }}>FINISHED</div>
       </div>
       {[["Green leaves", "emerald"], ["Softer words", "gold"], ["Fully clothed", "blue"], ["Virtual-world reminder", "gold"]].map(([txt, tone], i) => (
-        <Callout key={txt} at={t[i] + 0.3} x={cols[i]} y={700} align="center" text={txt} tone={tone as "gold"} size={34} />
+        <Callout key={txt} at={t[i] + 0.3} x={cols[i]} y={820} align="center" text={txt} tone={tone as "gold"} size={34} />
       ))}
     </Shell>
   );
@@ -179,7 +213,7 @@ export const Scene11: React.FC = () => {
         {/* cloud */}
         <g transform={`translate(${cloud[0]} ${cloud[1] + Math.sin(f / 40) * 6})`} opacity={ease(f, S(0.4), S(1.2)) * (1 - 0.5 * stream)}>
           <path d="M-90 30 C-130 30,-130 -24,-86 -24 C-80 -70,-10 -78,6 -36 C30 -60,80 -44,76 -6 C120 -4,116 30,84 30 Z" fill="#FFFFFF" stroke={COBALT} strokeWidth={5} strokeLinejoin="round" />
-          <text y={88} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize={18} fontWeight={700} fill={SLATE} letterSpacing={3}>OVERSEAS</text>
+          <text y={88} textAnchor="middle" fontFamily={MONO} fontSize={18} fontWeight={700} fill={SLATE} letterSpacing={3}>OVERSEAS</text>
         </g>
         {/* golden particles along the arc */}
         {Array.from({ length: 28 }, (_, i) => {
@@ -187,7 +221,24 @@ export const Scene11: React.FC = () => {
           const p = qPoint(cloud, srv, 0.2, q);
           return <circle key={i} cx={p[0]} cy={p[1]} r={4 + 3 * Math.sin(q * Math.PI)} fill={SAFFRON} opacity={stream * Math.sin(q * Math.PI) * 0.9} />;
         })}
-        <path d={arcD(cloud, srv, 0.2)} fill="none" stroke={SAFFRON} strokeWidth={2} strokeDasharray="2 9" opacity={0.6 * stream} />
+        <path d={arcD(cloud, srv, 0.2)} fill="none" stroke={C.ink} strokeWidth={3} strokeDasharray="2 10" strokeLinecap="round" opacity={0.8 * stream} />
+        {/* cut-out helmet & outfit icons riding the dotted line home */}
+        {[0, 1, 2].map((i) => {
+          const q = clamp01((f - S(w("transfer") - 0.6 + i * 0.5)) / S(2.2));
+          if (q <= 0 || q >= 1) return null;
+          const p = qPoint(cloud, srv, 0.2, ease(q * 100, 0, 100));
+          return (
+            <g key={i} transform={`translate(${p[0]} ${p[1]}) rotate(${Math.sin(f / 6 + i) * 8}) scale(${1 - 0.4 * q})`}>
+              {i === 1 ? (
+                <><path d="M-34 -20 L-14 -30 H14 L34 -20 L28 6 L18 2 V36 H-18 V2 L-28 6 Z" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth={10} strokeLinejoin="round" />
+                  <path d="M-34 -20 L-14 -30 H14 L34 -20 L28 6 L18 2 V36 H-18 V2 L-28 6 Z" fill={SAFFRON} stroke={C.ink} strokeWidth={3} strokeLinejoin="round" /></>
+              ) : (
+                <><path d="M-36 14 C-36 -30,36 -30,36 14 Z" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth={10} />
+                  <path d="M-36 14 C-36 -30,36 -30,36 14 Z" fill="#374151" stroke={C.ink} strokeWidth={3} /><path d="M-40 14 H40" stroke={C.ink} strokeWidth={5} strokeLinecap="round" /></>
+              )}
+            </g>
+          );
+        })}
         {/* server monument */}
         <g transform={`translate(${srv[0]} ${srv[1]})`} opacity={tower}>
           {[0, 1, 2, 3].map((i) => {

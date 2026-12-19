@@ -1,7 +1,7 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import {
-  C, CORAL, COBALT, Callout, Count, EMERALD, Headline, Kicker, Line, Person, Phone, Ripple, S, SAFFRON, SANS, SLATE, Shell, Svg,
+  DISPLAY, Highlight, MONO, SERIF, Stamp, C, CORAL, COBALT, Callout, Count, EMERALD, Headline, Kicker, Line, Person, Phone, Ripple, S, SAFFRON, SANS, SLATE, Shell, Svg,
   clamp01, dash, ease, lin, pseudo, useSpring, useWords,
 } from "./ui";
 
@@ -51,6 +51,7 @@ export const Scene12: React.FC = () => {
       </Svg>
       <Line at={w("following") - 0.2} x={1084} y={530} width={640} size={30} text={<>Following fresh government directives over <b style={{ color: C.ink }}>data routing</b></>} />
       <Callout at={tP} x={1084} y={680} text="Removed from app stores" tone="coral" size={50} />
+      <Stamp at={tP + 0.2} x={620} y={860} rot={-7} top="JULY 28, 2022" big="PULLED FROM APP STORES" size={54} />
       <Line at={w("year") - 0.3} x={1084} y={200} width={600} size={24} color={SLATE} text="Just one year after launch" />
     </Shell>
   );
@@ -69,30 +70,44 @@ export const Scene13: React.FC = () => {
       <Headline at={0.3} x={150} y={130} size={76} lines={[[["Players Refused"]], [["to Switch", "gold"]]]} />
       <Svg>
         {/* futuristic drone (wireframe) */}
-        <g transform={`translate(${520 - glide * 200} ${560 + Math.sin(f / 18) * 10})`} opacity={(1 - fade) * ease(f, S(0.4), S(1.2))}>
+        <g transform={`translate(${520 - glide * 200} ${560 + Math.sin(f / 18) * 10})`} opacity={(1 - fade * 0.75) * ease(f, S(0.4), S(1.2))} style={{ filter: `grayscale(${fade}) contrast(${1 - 0.5 * fade})` }}>
           {[-1, 1].map((sd) => (
             <g key={sd}>
-              <line x1={0} y1={0} x2={sd * 150} y2={-40} stroke="#22D3EE" strokeWidth={4} />
-              <ellipse cx={sd * 150} cy={-48} rx={70} ry={12} fill="none" stroke="#22D3EE" strokeWidth={3} opacity={0.5 + 0.5 * Math.sin(f / 2 + sd)} />
+              <line x1={0} y1={0} x2={sd * 150} y2={-40} stroke={C.ink} strokeWidth={4} />
+              <ellipse cx={sd * 150} cy={-48} rx={70} ry={12} fill="none" stroke={C.ink} strokeWidth={3} opacity={0.5 + 0.5 * Math.sin(f / 2 + sd)} />
             </g>
           ))}
-          <path d="M-60 0 L0 -30 L60 0 L0 34 Z" fill="rgba(34,211,238,0.12)" stroke="#06B6D4" strokeWidth={4} />
-          <circle cy={2} r={10} fill="#06B6D4" />
-          <text y={110} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize={22} fontWeight={700} fill="#0891B2" letterSpacing={3}>NEW STATE MOBILE</text>
+          <path d="M-60 0 L0 -30 L60 0 L0 34 Z" fill="#E5E7EB" stroke={C.ink} strokeWidth={4} />
+          <circle cy={2} r={10} fill={COBALT} />
+          <text y={110} textAnchor="middle" fontFamily={MONO} fontSize={22} fontWeight={700} fill={C.ink} letterSpacing={3}>NEW STATE MOBILE</text>
         </g>
         {/* golden island silhouettes */}
         <g transform={`translate(${1500 - glide * 200} 560)`}>
           <g opacity={isl("e", tE)} transform={`translate(-170 0) scale(${0.85 + 0.15 * isl("e", tE)})`}>
-            <path d="M-150 -40 C-140 -120,-40 -150,30 -120 C90 -150,170 -90,150 -10 C190 40,120 120,40 100 C-10 150,-110 120,-130 60 C-190 40,-170 -10,-150 -40 Z" fill="rgba(254,243,199,0.95)" stroke={C.gold} strokeWidth={5} />
+            <path d="M-150 -40 C-140 -120,-40 -150,30 -120 C90 -150,170 -90,150 -10 C190 40,120 120,40 100 C-10 150,-110 120,-130 60 C-190 40,-170 -10,-150 -40 Z" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth={22} />
+            <path d="M-150 -40 C-140 -120,-40 -150,30 -120 C90 -150,170 -90,150 -10 C190 40,120 120,40 100 C-10 150,-110 120,-130 60 C-190 40,-170 -10,-150 -40 Z" fill="#FEF3C7" stroke={C.ink} strokeWidth={4} />
+            {[0.75, 0.5, 0.28].map((k) => <path key={k} d="M-150 -40 C-140 -120,-40 -150,30 -120 C90 -150,170 -90,150 -10 C190 40,120 120,40 100 C-10 150,-110 120,-130 60 C-190 40,-170 -10,-150 -40 Z" fill="none" stroke={C.gold} strokeWidth={2} opacity={0.6} transform={`scale(${k})`} />)}
             <path d="M-100 -20 C-40 -60,40 0,110 -40 M-60 50 C0 20,50 60,100 30" fill="none" stroke={SAFFRON} strokeWidth={3} strokeDasharray="4 8" />
-            <text y={175} textAnchor="middle" fontFamily={SANS} fontSize={40} fontWeight={800} fill={C.gold}>Erangel</text>
+            
           </g>
           <g opacity={isl("l", tL)} transform={`translate(210 40) scale(${0.85 + 0.15 * isl("l", tL)})`}>
-            <path d="M-80 -30 C-70 -90,10 -100,50 -70 C100 -60,110 0,80 30 C70 80,0 90,-40 70 C-100 60,-110 10,-80 -30 Z" fill="rgba(209,250,229,0.95)" stroke={EMERALD} strokeWidth={5} />
-            <text y={130} textAnchor="middle" fontFamily={SANS} fontSize={40} fontWeight={800} fill={EMERALD}>Livik</text>
+            <path d="M-80 -30 C-70 -90,10 -100,50 -70 C100 -60,110 0,80 30 C70 80,0 90,-40 70 C-100 60,-110 10,-80 -30 Z" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth={22} />
+            <path d="M-80 -30 C-70 -90,10 -100,50 -70 C100 -60,110 0,80 30 C70 80,0 90,-40 70 C-100 60,-110 10,-80 -30 Z" fill="#D1FAE5" stroke={C.ink} strokeWidth={4} />
+            {[0.65, 0.35].map((k) => <path key={k} d="M-80 -30 C-70 -90,10 -100,50 -70 C100 -60,110 0,80 30 C70 80,0 90,-40 70 C-100 60,-110 10,-80 -30 Z" fill="none" stroke={EMERALD} strokeWidth={2} opacity={0.6} transform={`scale(${k})`} />)}
+            
           </g>
         </g>
       </Svg>
+      {/* ink arrow from the spin-off to the classic maps */}
+      <Svg style={{ filter: "none" }}>
+        <path d={`M${700 - glide * 200} 560 C ${880 - glide * 200} 470, ${1020 - glide * 200} 470, ${1150 - glide * 200} 540`} fill="none" stroke={C.ink} strokeWidth={5} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ease(f, S(tR), S(tR + 0.8))} />
+        <path d={`M${1150 - glide * 200} 540 l-30 -4 m30 4 l-14 -26`} fill="none" stroke={C.ink} strokeWidth={5} strokeLinecap="round" opacity={ease(f, S(tR + 0.7), S(tR + 0.9))} />
+      </Svg>
+      {[["Erangel", tE, 1330, 720], ["Livik", tL, 1710, 720]].map(([t, at, x, y]) => (
+        <div key={t as string} style={{ position: "absolute", left: (x as number) - glide * 200, top: y as number, transform: "translateX(-50%)", opacity: ease(f, S((at as number) - 0.2), S((at as number) + 0.4)), fontFamily: SERIF, fontStyle: "italic", fontWeight: 800, fontSize: 48, color: C.ink }}>
+          <Highlight p={ease(f, S((at as number) + 0.1), S((at as number) + 0.7))} color="rgba(250,204,21,0.92)">{t}</Highlight>
+        </div>
+      ))}
       <Line at={w("futuristic") - 0.2} x={154} y={330} width={620} size={28} text="Krafton had already released a futuristic spin-off…" />
       <Count at={w("ten") - 0.2} dur={1.2} to={10} x={150} y={720} tone="blue" size={110} label="Months auditing servers with regulators" />
     </Shell>
@@ -170,12 +185,14 @@ export const Scene15: React.FC = () => {
           const a = f / 30 + i * 0.55, r = 230 + i * 6 + Math.sin(f / 20 + i) * 8;
           return <circle key={i} cx={cx + Math.cos(a) * r} cy={cy + Math.sin(a) * r * 0.9} r={5 + (i % 4) * 2} fill={SAFFRON} opacity={orbs * (0.35 + 0.5 * ((i % 5) / 5))} />;
         })}
+        {[-1, 1].map((sd) => <g key={sd} transform={`rotate(${sd * 38 + Math.sin(f * 1.3) * 4 * dark} ${cx} ${cy})`}><path d={`M${cx - 60} ${cy - 196} A60 60 0 0 1 ${cx + 60} ${cy - 196} Z`} fill={C.ink} /><path d={`M${cx} ${cy - 256} V${cy - 280}`} stroke={C.ink} strokeWidth={8} strokeLinecap="round" /></g>)}
+        <path d={`M${cx - 120} ${cy + 140} L${cx - 160} ${cy + 200} M${cx + 120} ${cy + 140} L${cx + 160} ${cy + 200}`} stroke={C.ink} strokeWidth={10} strokeLinecap="round" />
         <circle cx={cx} cy={cy} r={180} fill="#FFFFFF" stroke={C.ink} strokeWidth={8} style={{ filter: "drop-shadow(0 20px 40px rgba(15,23,42,0.10))" }} />
         {Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return <line key={i} x1={cx + Math.cos(a) * 150} y1={cy + Math.sin(a) * 150} x2={cx + Math.cos(a) * 168} y2={cy + Math.sin(a) * 168} stroke={C.ink} strokeWidth={i % 3 ? 3 : 6} />; })}
         <line x1={cx} y1={cy} x2={cx + Math.sin((hA * Math.PI) / 180) * 95} y2={cy - Math.cos((hA * Math.PI) / 180) * 95} stroke={C.ink} strokeWidth={10} strokeLinecap="round" />
         <line x1={cx} y1={cy} x2={cx + Math.sin((mA * Math.PI) / 180) * 140} y2={cy - Math.cos((mA * Math.PI) / 180) * 140} stroke={CORAL} strokeWidth={5} strokeLinecap="round" />
         <circle cx={cx} cy={cy} r={10} fill={C.ink} />
-        <text x={cx} y={cy + 80} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize={26} fontWeight={700} fill={hours >= 25.9 ? CORAL : SLATE}>{`${String(Math.floor(hours % 12) || 12).padStart(2, "0")}:${String(Math.floor((hours % 1) * 60)).padStart(2, "0")} ${hours % 24 >= 12 ? "PM" : "AM"}`}</text>
+        <text x={cx} y={cy + 80} textAnchor="middle" fontFamily={MONO} fontSize={26} fontWeight={700} fill={hours >= 25.9 ? CORAL : SLATE}>{`${String(Math.floor(hours % 12) || 12).padStart(2, "0")}:${String(Math.floor((hours % 1) * 60)).padStart(2, "0")} ${hours % 24 >= 12 ? "PM" : "AM"}`}</text>
         {/* textbook with crimson shadow */}
         <g transform={`translate(${cx} ${cy + 330})`} opacity={book}>
           <ellipse cx={20} cy={40} rx={180 * book} ry={26} fill="rgba(220,38,38,0.25)" />
@@ -230,8 +247,8 @@ export const Scene16: React.FC = () => {
           <path d="M-32 -8 H32 V40 H-32 Z" fill={EMERALD} />
         </g>
       </Svg>
-      <Callout at={w("parental")} x={150} y={300} text="Parental fears" sub="academic drop-off" tone="coral" size={40} />
-      <Callout at={w("relief")} x={1770} y={300} align="right" text="Only stress relief" sub="young players" tone="blue" size={40} />
+      <Callout at={w("parental")} x={150} y={300} text="Parental worry" sub="over grades" tone="coral" size={40} />
+      <Callout at={w("relief")} x={1770} y={300} align="right" text="Youth stress relief" sub="after school & college" tone="blue" size={40} />
       <Callout at={tCap} x={740} y={760} text="3-hour daily cap" sub="for minors" tone="gold" size={40} />
       <Callout at={tOtp} x={1310} y={760} text="Parental OTP lock" tone="emerald" size={40} />
     </Shell>
