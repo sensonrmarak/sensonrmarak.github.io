@@ -192,13 +192,12 @@ export const Scene24: React.FC = () => {
   const a = spr(f, S(w("they") - 0.3));
   const intu = spr(f, S(w("intuition") - 0.2));
   const verif = spr(f, S(w("verification") - 0.2));
-  const up = ease(f, S(11), S(12.2));
   const end = ease(f, S(w("thanks") - 0.2), S(w("thanks") + 0.8));
   const pre = ease(f, S(0.4), S(1.4)) * (1 - ease(f, S(w("they") - 0.8), S(w("they") - 0.2)));
   return (
     <Shell n={24} fadeWhite>
       <Label x={260} y={440} w={1400} a={pre} col={C.human} size={40} weight={600}>Not humans alone. Not AI guessing in the dark.</Label>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 330 - 200 * up, textAlign: "center", opacity: Math.min(1, a * 1.5), transform: `scale(${(0.85 + 0.15 * a) * (1 - 0.18 * up)})` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 380, textAlign: "center", opacity: Math.min(1, a * 1.5), transform: `scale(${(0.85 + 0.15 * a) })` }}>
         <div style={{ fontFamily: SANS, fontSize: 60, fontWeight: 800, color: C.txt }}>The Future of Discovery Is</div>
         <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 40, marginTop: 40 }}>
           <div style={{ padding: "22px 40px", borderRadius: 18, border: `2px solid ${C.human}`, fontFamily: SANS, fontSize: 50, fontWeight: 700, color: C.txt, opacity: intu, transform: `scale(${0.7 + 0.3 * intu})` }}>Human Intuition</div>
@@ -206,12 +205,7 @@ export const Scene24: React.FC = () => {
           <div style={{ padding: "22px 40px", borderRadius: 18, border: `2px solid ${C.ok}`, fontFamily: SANS, fontSize: 50, fontWeight: 700, color: C.ok, opacity: verif, transform: `scale(${0.7 + 0.3 * verif})`, boxShadow: `0 0 30px ${C.ok}44` }}>Machine Verification</div>
         </div>
       </div>
-      {/* end-screen zone: room for YouTube end-screen elements */}
-      <div style={{ position: "absolute", left: 360, top: 560, width: 640, height: 360, borderRadius: 18, border: `2px dashed ${C.astra}66`, opacity: end, display: "flex", alignItems: "center", justifyContent: "center",
-        fontFamily: SANS, fontSize: 30, color: C.astra }}>▶  Watch next</div>
-      <div style={{ position: "absolute", left: 1140, top: 600, width: 280, height: 280, borderRadius: 140, border: `2px dashed ${C.human}66`, opacity: end, display: "flex", alignItems: "center", justifyContent: "center",
-        fontFamily: SANS, fontSize: 28, color: C.human }}>Subscribe</div>
-      <Label x={360} y={950} w={1060} a={end} col={C.human} size={26} weight={500}>Thanks for watching</Label>
+      <Label x={360} y={680} w={1200} a={end} col={C.human} size={30} weight={500}>Thanks for watching</Label>
       <LikeSubscribe at={2.4} x={560} y={760} />
     </Shell>
   );

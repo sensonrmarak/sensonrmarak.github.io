@@ -1,556 +1,556 @@
 1
-00:00:04,650 --> 00:00:07,405
+00:00:00,650 --> 00:00:03,405
 What happens when an AI sits down for
 
 2
-00:00:07,425 --> 00:00:09,480
+00:00:03,425 --> 00:00:05,480
 a graduate-level physics exam,
 
 3
-00:00:09,500 --> 00:00:12,292
+00:00:05,500 --> 00:00:08,292
 and ends up correcting the professors who wrote it?
 
 4
-00:00:12,312 --> 00:00:15,405
+00:00:08,312 --> 00:00:11,405
 For years, we measured AI by how well
 
 5
-00:00:15,425 --> 00:00:17,455
+00:00:11,425 --> 00:00:13,455
 it passed human tests.
 
 6
-00:00:17,475 --> 00:00:20,280
+00:00:13,475 --> 00:00:16,280
 Now, a quiet physics experiment has flipped that
 
 7
-00:00:20,300 --> 00:00:21,775
+00:00:16,300 --> 00:00:17,775
 on its head.
 
 8
-00:00:23,550 --> 00:00:25,755
+00:00:19,550 --> 00:00:21,755
 On standard AI leaderboards today,
 
 9
-00:00:25,775 --> 00:00:29,805
+00:00:21,775 --> 00:00:25,805
 almost every frontier model scores close to ninety-nine percent.
 
 10
-00:00:29,825 --> 00:00:32,880
+00:00:25,825 --> 00:00:28,880
 It looks like AI has mastered human knowledge.
 
 11
-00:00:32,900 --> 00:00:36,305
+00:00:28,900 --> 00:00:32,305
 But many benchmark questions had leaked into public training data,
 
 12
-00:00:36,325 --> 00:00:40,800
+00:00:32,325 --> 00:00:36,800
 so models were often memorizing patterns rather than truly reasoning.
 
 13
-00:00:42,575 --> 00:00:46,243
+00:00:38,575 --> 00:00:42,243
 To test whether AI could do original scientific thinking,
 
 14
-00:00:46,263 --> 00:00:49,168
+00:00:42,263 --> 00:00:45,168
 physicists and AI researchers from Harvard,
 
 15
-00:00:49,188 --> 00:00:53,280
+00:00:45,188 --> 00:00:49,280
 ICTS Bengaluru, and Google DeepMind joined forces.
 
 16
-00:00:53,300 --> 00:00:54,030
+00:00:49,300 --> 00:00:50,030
 Their goal:
 
 17
-00:00:54,050 --> 00:00:56,542
+00:00:50,050 --> 00:00:52,542
 build a physics exam no model could possibly
 
 18
-00:00:56,562 --> 00:00:59,900
+00:00:52,562 --> 00:00:55,900
 have seen before, and call it TheoPhysEval.
 
 19
-00:01:01,650 --> 00:01:05,655
+00:00:57,650 --> 00:01:01,655
 TheoPhysEval wasn't built from textbook exercises.
 
 20
-00:01:05,675 --> 00:01:07,992
+00:01:01,675 --> 00:01:03,992
 It consisted of fifty brand-new,
 
 21
-00:01:08,012 --> 00:01:13,255
+00:01:04,012 --> 00:01:09,255
 unpublished, research-level problems spanning the hardest corners of modern physics,
 
 22
-00:01:13,275 --> 00:01:16,392
+00:01:09,275 --> 00:01:12,392
 from quantum field theory and cosmology to condensed
 
 23
-00:01:16,412 --> 00:01:18,975
+00:01:12,412 --> 00:01:14,975
 matter and general relativity.
 
 24
-00:01:20,625 --> 00:01:23,418
+00:01:16,625 --> 00:01:19,418
 There were no multiple-choice guesses here.
 
 25
-00:01:23,438 --> 00:01:28,155
+00:01:19,438 --> 00:01:24,155
 Every single problem demanded multi-page analytical derivations,
 
 26
-00:01:28,175 --> 00:01:31,655
+00:01:24,175 --> 00:01:27,655
 the exact kind of painstaking pen-and-paper math that
 
 27
-00:01:31,675 --> 00:01:35,655
+00:01:27,675 --> 00:01:31,655
 theoretical physicists spend weeks working through before publishing
 
 28
-00:01:35,675 --> 00:01:37,625
+00:01:31,675 --> 00:01:33,625
 a peer-reviewed paper.
 
 29
-00:01:39,650 --> 00:01:41,180
+00:01:35,650 --> 00:01:37,180
 To grade the test fairly,
 
 30
-00:01:41,200 --> 00:01:44,617
+00:01:37,200 --> 00:01:40,617
 the domain experts who invented each problem carefully
 
 31
-00:01:44,637 --> 00:01:49,142
+00:01:40,637 --> 00:01:45,142
 wrote out the official step-by-step solutions and final expressions.
 
 32
-00:01:49,162 --> 00:01:50,655
+00:01:45,162 --> 00:01:46,655
 Everything was locked in,
 
 33
-00:01:50,675 --> 00:01:52,130
+00:01:46,675 --> 00:01:48,130
 or so everyone thought,
 
 34
-00:01:52,150 --> 00:01:56,325
+00:01:48,150 --> 00:01:52,325
 before GPT-6 Astra was put to the test.
 
 35
-00:01:58,650 --> 00:02:02,380
+00:01:54,650 --> 00:01:58,380
 When GPT-6 Astra finished the exam and its
 
 36
-00:02:02,400 --> 00:02:05,630
+00:01:58,400 --> 00:02:01,630
 answers were run through the automated grading script,
 
 37
-00:02:05,650 --> 00:02:09,030
+00:02:01,650 --> 00:02:05,030
 the initial score came back at eighty-eight percent.
 
 38
-00:02:09,050 --> 00:02:11,730
+00:02:05,050 --> 00:02:07,730
 Forty-four problems matched the official key,
 
 39
-00:02:11,750 --> 00:02:15,575
+00:02:07,750 --> 00:02:11,575
 while six answers came back flagged as incorrect.
 
 40
-00:02:17,550 --> 00:02:21,267
+00:02:13,550 --> 00:02:17,267
 At first glance, eighty-eight percent on unpublished theoretical
 
 41
-00:02:21,287 --> 00:02:24,192
+00:02:17,287 --> 00:02:20,192
 physics was already an extraordinary result.
 
 42
-00:02:24,212 --> 00:02:26,580
+00:02:20,212 --> 00:02:22,580
 Most people would have assumed those six missed
 
 43
-00:02:26,600 --> 00:02:30,580
+00:02:22,600 --> 00:02:26,580
 questions simply represented the upper limit of AI reasoning,
 
 44
-00:02:30,600 --> 00:02:34,600
+00:02:26,600 --> 00:02:30,600
 the boundary where human intuition still beat silicon.
 
 45
-00:02:36,575 --> 00:02:40,292
+00:02:32,575 --> 00:02:36,292
 Except GPT-6 Astra wasn't operating like an older
 
 46
-00:02:40,312 --> 00:02:43,542
+00:02:36,312 --> 00:02:39,542
 chatbot that predicts one word after another in a single,
 
 47
-00:02:43,562 --> 00:02:44,867
+00:02:39,562 --> 00:02:40,867
 fragile pass.
 
 48
-00:02:44,887 --> 00:02:49,205
+00:02:40,887 --> 00:02:45,205
 Instead, Astra was running inside an autonomous research environment,
 
 49
-00:02:49,225 --> 00:02:51,342
+00:02:45,225 --> 00:02:47,342
 a continuous loop designed to plan,
 
 50
-00:02:51,362 --> 00:02:53,825
+00:02:47,362 --> 00:02:49,825
 test, and verify its own work.
 
 51
-00:02:55,600 --> 00:02:57,455
+00:02:51,600 --> 00:02:53,455
 Take a look at what happened behind the
 
 52
-00:02:57,475 --> 00:03:00,617
+00:02:53,475 --> 00:02:56,617
 scenes on one of those six flagged questions.
 
 53
-00:03:00,637 --> 00:03:02,918
+00:02:56,637 --> 00:02:58,918
 Rather than jumping straight to an answer,
 
 54
-00:03:02,938 --> 00:03:06,568
+00:02:58,938 --> 00:03:02,568
 Astra broke the challenge into three distinct phases:
 
 55
-00:03:06,588 --> 00:03:10,030
+00:03:02,588 --> 00:03:06,030
 searching physics literature, deriving symbolic equations,
 
 56
-00:03:10,050 --> 00:03:12,900
+00:03:06,050 --> 00:03:08,900
 and validating every step with code.
 
 57
-00:03:14,625 --> 00:03:18,330
+00:03:10,625 --> 00:03:14,330
 First, Astra scanned relevant literature to confirm standard
 
 58
-00:03:18,350 --> 00:03:20,605
+00:03:14,350 --> 00:03:16,605
 conventions and physical limits.
 
 59
-00:03:20,625 --> 00:03:22,755
+00:03:16,625 --> 00:03:18,755
 Next, it decomposed the massive,
 
 60
-00:03:22,775 --> 00:03:25,318
+00:03:18,775 --> 00:03:21,318
 intimidating problem into four smaller,
 
 61
-00:03:25,338 --> 00:03:28,318
+00:03:21,338 --> 00:03:24,318
 manageable lemmas, tackling one logical bridge at a
 
 62
-00:03:28,338 --> 00:03:31,850
+00:03:24,338 --> 00:03:27,850
 time so errors couldn't snowball unnoticed.
 
 63
-00:03:33,725 --> 00:03:38,217
+00:03:29,725 --> 00:03:34,217
 Line by line, Astra constructed the full analytical derivation,
 
 64
-00:03:38,237 --> 00:03:41,330
+00:03:34,237 --> 00:03:37,330
 tracking tensor indices, covariant derivatives,
 
 65
-00:03:41,350 --> 00:03:44,892
+00:03:37,350 --> 00:03:40,892
 and asymptotic expansions with relentless precision.
 
 66
-00:03:44,912 --> 00:03:48,943
+00:03:40,912 --> 00:03:44,943
 On paper, Astra's derivation looked completely coherent from
 
 67
-00:03:48,963 --> 00:03:50,675
+00:03:44,963 --> 00:03:46,675
 start to finish.
 
 68
-00:03:52,550 --> 00:03:54,542
+00:03:48,550 --> 00:03:50,542
 Here is where things got interesting.
 
 69
-00:03:54,562 --> 00:03:57,942
+00:03:50,562 --> 00:03:53,942
 Astra didn't trust its own symbolic math blindly.
 
 70
-00:03:57,962 --> 00:03:59,605
+00:03:53,962 --> 00:03:55,605
 Inside its coding sandbox,
 
 71
-00:03:59,625 --> 00:04:02,943
+00:03:55,625 --> 00:03:58,943
 it wrote custom Python verification scripts using symbolic
 
 72
-00:04:02,963 --> 00:04:05,905
+00:03:58,963 --> 00:04:01,905
 algebra libraries to check dimensional consistency,
 
 73
-00:04:05,925 --> 00:04:07,605
+00:04:01,925 --> 00:04:03,605
 test special boundary limits,
 
 74
-00:04:07,625 --> 00:04:09,925
+00:04:03,625 --> 00:04:05,925
 and verify every transition.
 
 75
-00:04:11,625 --> 00:04:14,630
+00:04:07,625 --> 00:04:10,630
 When Astra ran its own verification code,
 
 76
-00:04:14,650 --> 00:04:18,467
+00:04:10,650 --> 00:04:14,467
 the algebraic residual came back at exactly zero.
 
 77
-00:04:18,487 --> 00:04:20,693
+00:04:14,487 --> 00:04:16,693
 Every internal check passed.
 
 78
-00:04:20,713 --> 00:04:23,830
+00:04:16,713 --> 00:04:19,830
 Yet when compared against the official benchmark rubric,
 
 79
-00:04:23,850 --> 00:04:26,405
+00:04:19,850 --> 00:04:22,405
 the grader still flashed a mismatch.
 
 80
-00:04:26,425 --> 00:04:28,375
+00:04:22,425 --> 00:04:24,375
 Something didn't add up.
 
 81
-00:04:30,700 --> 00:04:34,280
+00:04:26,700 --> 00:04:30,280
 Intrigued by why an internally consistent proof was
 
 82
-00:04:34,300 --> 00:04:37,830
+00:04:30,300 --> 00:04:33,830
 failing the rubric, the human physicists who authored
 
 83
-00:04:37,850 --> 00:04:40,380
+00:04:33,850 --> 00:04:36,380
 the benchmark pulled up the raw logs and
 
 84
-00:04:40,400 --> 00:04:43,492
+00:04:36,400 --> 00:04:39,492
 audited the derivation line by line against their
 
 85
-00:04:43,512 --> 00:04:45,775
+00:04:39,512 --> 00:04:41,775
 own handwritten notes.
 
 86
-00:04:49,675 --> 00:04:52,780
+00:04:45,675 --> 00:04:48,780
 Buried deep inside a multi-page calculation,
 
 87
-00:04:52,800 --> 00:04:54,267
+00:04:48,800 --> 00:04:50,267
 they found the culprit.
 
 88
-00:04:54,287 --> 00:04:55,918
+00:04:50,287 --> 00:04:51,918
 In the official answer key,
 
 89
-00:04:55,938 --> 00:04:58,342
+00:04:51,938 --> 00:04:54,342
 one term carried a minus sign.
 
 90
-00:04:58,362 --> 00:05:02,530
+00:04:54,362 --> 00:04:58,530
 In Astra's derivation, that same term carried a plus sign.
 
 91
-00:05:02,550 --> 00:05:04,455
+00:04:58,550 --> 00:05:00,455
 The expert who wrote the key had made
 
 92
-00:05:04,475 --> 00:05:06,625
+00:05:00,475 --> 00:05:02,625
 a subtle sign error.
 
 93
-00:05:08,625 --> 00:05:11,792
+00:05:04,625 --> 00:05:07,792
 In theoretical physics, a single flipped sign isn't
 
 94
-00:05:11,812 --> 00:05:13,055
+00:05:07,812 --> 00:05:09,055
 a minor typo.
 
 95
-00:05:13,075 --> 00:05:16,730
+00:05:09,075 --> 00:05:12,730
 It completely changes the physical reality of an equation.
 
 96
-00:05:16,750 --> 00:05:18,168
+00:05:12,750 --> 00:05:14,168
 Depending on the context,
 
 97
-00:05:18,188 --> 00:05:21,418
+00:05:14,188 --> 00:05:17,418
 turning a minus into a plus can transform a stable,
 
 98
-00:05:21,438 --> 00:05:23,717
+00:05:17,438 --> 00:05:19,717
 oscillating wave into an unphysical,
 
 99
-00:05:23,737 --> 00:05:25,675
+00:05:19,737 --> 00:05:21,675
 runaway explosion.
 
 100
-00:05:27,725 --> 00:05:29,355
+00:05:23,725 --> 00:05:25,355
 Realizing what had happened,
 
 101
-00:05:29,375 --> 00:05:34,567
+00:05:25,375 --> 00:05:30,567
 the researchers re-checked all six problems Astra had supposedly failed.
 
 102
-00:05:34,587 --> 00:05:36,418
+00:05:30,587 --> 00:05:32,418
 Out of the six discrepancies,
 
 103
-00:05:36,438 --> 00:05:39,668
+00:05:32,438 --> 00:05:35,668
 only one was an actual mistake by Astra.
 
 104
-00:05:39,688 --> 00:05:42,205
+00:05:35,688 --> 00:05:38,205
 The other five were errors in the experts'
 
 105
-00:05:42,225 --> 00:05:44,275
+00:05:38,225 --> 00:05:40,275
 own answer keys.
 
 106
-00:05:46,700 --> 00:05:49,618
+00:05:42,700 --> 00:05:45,618
 One by one, the benchmark authors corrected the
 
 107
-00:05:49,638 --> 00:05:54,405
+00:05:45,638 --> 00:05:50,405
 sign slips and algebraic oversights in their official solutions.
 
 108
-00:05:54,425 --> 00:05:56,930
+00:05:50,425 --> 00:05:52,930
 Five red flags flipped to green,
 
 109
-00:05:56,950 --> 00:05:59,530
+00:05:52,950 --> 00:05:55,530
 not because the AI changed its answer,
 
 110
-00:05:59,550 --> 00:06:03,925
+00:05:55,550 --> 00:05:59,925
 but because human science caught up to the machine's calculation.
 
 111
-00:06:05,675 --> 00:06:07,930
+00:06:01,675 --> 00:06:03,930
 Once the benchmark key was fixed,
 
 112
-00:06:07,950 --> 00:06:12,918
+00:06:03,950 --> 00:06:08,918
 GPT-6 Astra's true score surged from eighty-eight percent
 
 113
-00:06:12,938 --> 00:06:15,780
+00:06:08,938 --> 00:06:11,780
 to a staggering forty-nine out of fifty:
 
 114
-00:06:15,800 --> 00:06:18,267
+00:06:11,800 --> 00:06:14,267
 ninety-eight percent on unpublished,
 
 115
-00:06:18,287 --> 00:06:21,225
+00:06:14,287 --> 00:06:17,225
 frontier-level theoretical physics.
 
 116
-00:06:24,575 --> 00:06:27,468
+00:06:20,575 --> 00:06:23,468
 And this wasn't an isolated party trick.
 
 117
-00:06:27,488 --> 00:06:28,892
+00:06:23,488 --> 00:06:24,892
 Around the same time,
 
 118
-00:06:28,912 --> 00:06:32,080
+00:06:24,912 --> 00:06:28,080
 OpenAI reported deploying a swarm of its most
 
 119
-00:06:32,100 --> 00:06:34,967
+00:06:28,100 --> 00:06:30,967
 advanced AI agents against one of the hardest
 
 120
-00:06:34,987 --> 00:06:37,355
+00:06:30,987 --> 00:06:33,355
 open challenges in mathematics:
 
 121
-00:06:37,375 --> 00:06:41,900
+00:06:33,375 --> 00:06:37,900
 the Navier-Stokes Millennium Prize Problem of fluid dynamics.
 
 122
-00:06:43,675 --> 00:06:46,330
+00:06:39,675 --> 00:06:42,330
 To ensure there wasn't a single hidden sign
 
 123
-00:06:46,350 --> 00:06:48,205
+00:06:42,350 --> 00:06:44,205
 flip or logical gap,
 
 124
-00:06:48,225 --> 00:06:52,717
+00:06:44,225 --> 00:06:48,717
 GPT-6 Astra translated the proof into Lean,
 
 125
-00:06:52,737 --> 00:06:56,418
+00:06:48,737 --> 00:06:52,418
 a formal proof assistant that mechanically verifies every
 
 126
-00:06:56,438 --> 00:07:00,475
+00:06:52,438 --> 00:06:56,475
 mathematical step before a human ever reads it.
 
 127
-00:07:02,600 --> 00:07:04,955
+00:06:58,600 --> 00:07:00,955
 Think about what this means for research.
 
 128
-00:07:04,975 --> 00:07:06,192
+00:07:00,975 --> 00:07:02,192
 For the past decade,
 
 129
-00:07:06,212 --> 00:07:09,355
+00:07:02,212 --> 00:07:05,355
 humans built benchmarks to measure whether AI was
 
 130
-00:07:09,375 --> 00:07:12,592
+00:07:05,375 --> 00:07:08,592
 smart enough to join the scientific conversation.
 
 131
-00:07:12,612 --> 00:07:16,017
+00:07:08,612 --> 00:07:12,017
 Now, AI is becoming an automated peer reviewer,
 
 132
-00:07:16,037 --> 00:07:20,000
+00:07:12,037 --> 00:07:16,000
 auditing human calculations for subtle blind spots.
 
 133
-00:07:21,650 --> 00:07:24,430
+00:07:17,650 --> 00:07:20,430
 The next great breakthroughs in physics won't come
 
 134
-00:07:24,450 --> 00:07:26,168
+00:07:20,450 --> 00:07:22,168
 from humans working alone,
 
 135
-00:07:26,188 --> 00:07:28,892
+00:07:22,188 --> 00:07:24,892
 or from AI guessing in the dark.
 
 136
-00:07:28,912 --> 00:07:31,605
+00:07:24,912 --> 00:07:27,605
 They will come from pairing human intuition with
 
 137
-00:07:31,625 --> 00:07:34,217
+00:07:27,625 --> 00:07:30,217
 relentless machine verification.
 
 138
-00:07:34,237 --> 00:07:36,530
+00:07:30,237 --> 00:07:32,530
 Thanks for watching, and check out the next
 
 139
-00:07:36,550 --> 00:07:38,650
+00:07:32,550 --> 00:07:34,650
 video on screen.
 

@@ -4,7 +4,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 d = json.loads((root / "src/astra19/script.json").read_text())
 SUBS = [("GPT-6", "G P T six"), ("TheoPhysEval", "Theo Phys Eval")]
-OFFSET = 4.0  # the 4 s logo intro plays before scene 1
+OFFSET = 0.0  # seconds before scene 1 (no intro)
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 def ts(t):
     ms = int(round(t * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
