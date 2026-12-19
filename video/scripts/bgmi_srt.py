@@ -13,7 +13,7 @@ cues = []
 for sc in d["scenes"]:
     n = sc["n"]; T0 = OFFSET + (n - 1) * d["sceneSeconds"]
     toks = json.loads((root / f"public/bgmi/s{n:02d}_words.json").read_text())["words"]
-    words = sc["text"].split()
+    words = sc["text"].replace("—", " — ").split()
     A, owner = [], []
     for i, w in enumerate(words):
         e = w
