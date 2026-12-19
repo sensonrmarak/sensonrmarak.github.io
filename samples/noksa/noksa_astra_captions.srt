@@ -1,0 +1,31 @@
+1
+00:00:00,200 --> 00:00:06,520
+What happens when an AI model takes a graduate-level physics exam, and ends up correcting the professors who wrote it?
+
+2
+00:00:07,200 --> 00:00:14,363
+Researchers recently tested GPT-6 Astra on TheoPhysEval: fifty unpublished, research-level theoretical physics problems, written and graded by domain experts.
+
+3
+00:00:15,200 --> 00:00:21,201
+When the initial results came back, Astra scored eighty-eight percent, appearing to miss six difficult questions.
+
+4
+00:00:23,200 --> 00:00:32,813
+But Astra hadn't just guessed. Inside a coding sandbox, it searched the literature, and wrote its own Python verification scripts to check every multi-page derivation.
+
+5
+00:00:33,200 --> 00:00:42,829
+When the benchmark authors audited those six discrepancies, they spotted something unexpected. A subtle minus-versus-plus sign flip, hidden deep inside their own official answer key.
+
+6
+00:00:43,200 --> 00:00:49,429
+The physicists re-checked the proofs, confirmed five separate errors in their grading key, and updated the benchmark.
+
+7
+00:00:51,200 --> 00:00:57,786
+Once fixed, Astra's true score jumped from eighty-eight percent to a near-perfect ninety-eight. Forty-nine out of fifty.
+
+8
+00:00:59,200 --> 00:01:03,579
+AI isn't just solving tough equations anymore. It's beginning to audit human science.
