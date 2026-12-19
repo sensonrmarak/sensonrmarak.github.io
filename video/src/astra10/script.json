@@ -1,0 +1,36 @@
+{
+  "fps": 60,
+  "sceneSeconds": 25,
+  "holdSeconds": 3,
+  "voice": "am_fenrir",
+  "scenes": [
+    {
+      "n": 1,
+      "title": "Cold Open Hook",
+      "start": 0.9,
+      "text": "An AI model sat one of the hardest physics exams ever written: fifty brand-new problems, set by senior physicists. When the grades came back, it seemed to have failed six. It hadn't. The mistakes were in the answer key. This is how GPT-6 Astra found them, and why it changes how science gets checked.",
+      "sfx": [
+        [
+          "whoosh",
+          0.0,
+          1.0,
+          0.09
+        ],
+        [
+          "ping",
+          1.0,
+          523,
+          0.08,
+          1.6
+        ],
+        [
+          "ping",
+          2.6,
+          1046,
+          0.08,
+          1.2
+        ]
+      ]
+    }
+  ]
+}
