@@ -1,14 +1,14 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import words from "../../public/astra10/s01_words.json";
-import { Background, C, Glass, Logo, S, SANS, contentOut, ease, useSpring } from "./kit";
+import { Background, C, Glass, S, SANS, contentOut, ease, useSpring } from "./kit";
 
-/* Scene 1 (0:00-0:25) — Cold open hook. Narration-synced: teaser chips land on "fifty", "six" and "answer key". */
+/* Scene 1 (0:00-0:25) — Cold open hook. Narration-synced: teaser chips land on "graduate-level", "measured" and "flipped". */
 const at = (w: string, n = 0) => (words.words as { w: string; s: number }[]).filter((x) => x.w.toLowerCase().startsWith(w))[n].s;
 const CHIPS = [
-  { t: at("fifty"), label: "50 Unpublished Problems", col: C.human },
-  { t: at("six"), label: "6 Answers Marked Wrong", col: C.err },
-  { t: at("answer"), label: "The Error Was in the Key", col: C.warn },
+  { t: at("graduate"), label: "A Graduate-Level Physics Exam", col: C.human },
+  { t: at("measured"), label: "AI Measured by Human Tests", col: C.astra },
+  { t: at("flipped"), label: "Now the Roles Flipped", col: C.warn },
 ];
 
 export const Scene01: React.FC = () => {
@@ -21,7 +21,7 @@ export const Scene01: React.FC = () => {
   const pulse = 0.5 + 0.5 * Math.sin(((f - S(2.4)) / 60) * Math.PI * 1.1);
   const lift = ease(f, S(CHIPS[0].t - 0.6), S(CHIPS[0].t + 0.3)) * 150;
   const push = 1 + ease(f, S(2), S(22), 0, 0.05);
-  const astraGlow = ease(f, S(at("astra") - 0.1), S(at("astra") + 0.4)) * (1 - ease(f, S(at("astra") + 1.6), S(at("astra") + 2.6)));
+  const g0 = at("correcting"); const astraGlow = ease(f, S(g0 - 0.1), S(g0 + 0.4)) * (1 - ease(f, S(g0 + 1.6), S(g0 + 2.6)));
   return (
     <AbsoluteFill>
       <Background scene={1} />
@@ -62,7 +62,6 @@ export const Scene01: React.FC = () => {
           })}
         </div>
       </AbsoluteFill>
-      <Logo />
       <Audio src={staticFile("astra10/s01.wav")} />
     </AbsoluteFill>
   );
