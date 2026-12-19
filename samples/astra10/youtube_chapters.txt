@@ -1,0 +1,24 @@
+0:00 Cold Open Hook
+0:25 The Benchmark Contamination Problem
+0:50 Assembling the Research Team
+1:15 Inside TheoPhysEval
+1:40 Why This Exam Was Different
+2:05 The Human Answer Key
+2:30 Initial Automated Grading
+2:55 The Surface Conclusion
+3:20 Old LLMs vs. GPT-6 Astra
+3:45 Zooming Into Problem #27
+4:10 Literature & Lemma Decomposition
+4:35 Writing the Symbolic Proof
+5:00 The Autonomous Python Sandbox
+5:25 Zero-Residual Verification
+5:50 Auditing the Discrepancy
+6:15 The Sign Flip Revealed
+6:40 Why One Sign Changes Physics
+7:05 Auditing All Six Flagged Problems
+7:30 Updating the Benchmark
+7:55 The True Score (98%)
+8:20 Beyond Benchmarks (Navier-Stokes)
+8:45 Formal Verification with Lean
+9:10 The Paradigm Shift
+9:35 Closing Takeaway & End Screen
