@@ -611,7 +611,8 @@ export const PunchScene18: React.FC = () => {
     <PShell n={18}>
       <div style={{ position: "absolute", inset: 0, transform: `translateY(${-85 * lp}px) scale(${1 - 0.5 * lp})`, transformOrigin: "960px 270px", opacity: fadeOut }}>
         <Svg><FloatHearts x={960} y={250} at={0.6} n={8} spread={300} /></Svg>
-        <Sticker src="gold_heart" x={960} y={270} w={440} at={0.2} from="pop" float={3} />
+        <Sticker src="gold_heart" x={1075} y={255} w={380} at={0.2} from="pop" float={3} />
+        <Sticker src="hug" x={835} y={290} w={330} at={0.5} from="pop" rot={-4} float={4} />
       </div>
       <div style={{ position: "absolute", inset: 0, transform: `translateY(${lift}px)`, opacity: fadeOut }}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 500, textAlign: "center", opacity: ease(f, S(w("rest") - 0.3), S(w("rest") + 0.4)) }}>
