@@ -18,7 +18,9 @@ def synth(text, speed):
         parts.append(a); t += len(a) / SR
     v = np.concatenate(parts); idx = np.where(np.abs(v) > 0.005)[0]
     return v[idx[0]: idx[-1] + 1], [dict(w, s=w["s"] - idx[0] / SR, e=w["e"] - idx[0] / SR) for w in words]
+ONLY = {int(x) for x in sys.argv[3].split(",")} if len(sys.argv) > 3 else None
 for sc in CFG["scenes"]:
+    if ONLY and sc["n"] not in ONLY: continue
     n = sc["n"]; L = slots[n] - slots[n - 1]
     sents = [s for s in re.split(r"(?<=[.!?\"”])\s+(?=[A-Z\"“])", sc["text"]) if s.strip()]
     clips = [synth(s, sc["speed"]) for s in sents]
