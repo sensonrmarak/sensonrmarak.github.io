@@ -1,14 +1,16 @@
-"""Build SRT + YouTube chapters for the Meghalaya documentary from the per-scene word timings."""
-import json, re, difflib
-cfg = json.load(open("src/meghalaya/script.json"))
+"""Build SRT + YouTube chapters for the Meghalaya documentary from the per-scene word timings.
+usage: python mg_srt.py [script.json words_dir out_prefix]   (defaults: the 8-scene short cut)"""
+import json, re, difflib, sys
+A = sys.argv[1:] or ["src/meghalaya/script.json", "public/meghalaya", "../samples/meghalaya/living_root_bridges"]
+cfg = json.load(open(A[0]))
 rev = {v: k for k, v in cfg["spoken"].items()}
 def fmt(t):
     ms = int(round(t * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
     return f"{h:02}:{m:02}:{s:02},{ms:03}"
 def norm(x): return re.sub(r"[^\w-]", "", x)
 cues, off, starts = [], 0.0, []
-for n in range(1, 9):
-    d = json.load(open(f"public/meghalaya/s{n:02}_words.json"))
+for n in range(1, len(cfg["scenes"]) + 1):
+    d = json.load(open(f"{A[1]}/s{n:02}_words.json"))
     toks = d["words"]; merged = []; i = 0
     while i < len(toks):
         hit = None
@@ -44,11 +46,12 @@ for n in range(1, 9):
 # make sure cues don't overlap
 for i in range(len(cues) - 1):
     a, b, t = cues[i]; cues[i] = (a, min(b, cues[i + 1][0] - 0.02), t)
-with open("../samples/meghalaya/living_root_bridges.srt", "w") as f:
+with open(A[2] + ".srt", "w") as f:
     for i, (a, b, t) in enumerate(cues, 1): f.write(f"{i}\n{fmt(a)} --> {fmt(b)}\n{t}\n\n")
-names = ["The monsoon problem", "Jingkieng Jri: the double-decker bridge", "How a bridge is grown", "Inosculation: roots that fuse",
+names = [sc["title"] for sc in cfg["scenes"]] if len(sys.argv) > 1 else ["The monsoon problem", "Jingkieng Jri: the double-decker bridge", "How a bridge is grown", "Inosculation: roots that fuse",
          "Concrete vs. living roots", "The mega-span: Rangthylliang", "Guardians & the UNESCO nomination", "Work with nature"]
-with open("../samples/meghalaya/youtube_chapters.txt", "w") as f:
+chap = A[2].rsplit("/", 1)[0] + ("/youtube_chapters_long.txt" if len(sys.argv) > 1 else "/youtube_chapters.txt")
+with open(chap, "w") as f:
     for s, nm in zip(starts, names):
         s = round(s); f.write(f"{s // 60}:{s % 60:02} {nm}\n")
-print(len(cues), "cues"); print(open("../samples/meghalaya/youtube_chapters.txt").read())
+print(len(cues), "cues"); print(open(chap).read())

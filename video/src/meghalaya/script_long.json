@@ -1,0 +1,149 @@
+{
+ "fps": 30,
+ "voice": "am_fenrir",
+ "start": 0.5,
+ "tail": 1.0,
+ "speed": 0.95,
+ "spoken": {
+  "Jingkieng Jri": "Jing-kee-eng Jree",
+  "Ficus elastica": "Fy-kus ee-lass-tih-kah",
+  "Khasi": "Kah-see",
+  "Jaintia": "Jyn-tee-ah",
+  "Meghalaya": "May-gah-lay-ah",
+  "inosculation": "in-oss-kyoo-lay-shun",
+  "Umshiang": "Oom-shee-ang",
+  "Nongriat": "Nong-ree-at",
+  "UNESCO": "you-ness-co",
+  "kwai": "kwy",
+  "thigmomorphogenesis": "thig-mo-mor-fo-jen-uh-sis",
+  "Baubotanik": "Bow-bo-tah-nik",
+  "Rangthylliang": "Rang-thil-lee-ang",
+  "Pynursla": "Pin-oor-slah",
+  "Jaintia Hills": "Jyn-tee-ah Hills",
+  "escarpment": "es-carp-ment"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "title": "The Hook",
+   "text": "Every modern bridge begins dying the exact day it’s finished. Steel rusts. Concrete cracks. Heavy monsoon rains wash foundations away. In most parts of the world, engineers can fight decay with regular maintenance and thick layers of paint. But in one corner of Northeast India, the climate doesn't just wear down modern infrastructure—it obliterates it. So, centuries ago, the indigenous Khasi and Jaintia communities of Meghalaya stopped fighting the rainforest—and started growing their bridges instead.",
+   "speed": 0.92,
+   "lead": 0.6,
+   "tail": 0.8
+  },
+  {
+   "n": 2,
+   "title": "The Wettest Place on Earth",
+   "text": "To understand why you would ever wait thirty years to grow a bridge, you first have to look at the geography. Meghalaya—literally translating to \"the abode of clouds\"—sits directly in the path of the Bay of Bengal monsoon winds. When moisture-heavy clouds slam into the steep southern escarpment of the Khasi and Jaintia Hills, they dump over eleven thousand millimeters of rain every single year. That is more than ten times the annual rainfall of London or Seattle.",
+   "speed": 0.86
+  },
+  {
+   "n": 3,
+   "title": "Why Steel and Concrete Fail Here",
+   "text": "In these vertical gorges, calm turquoise streams transform into violent, boulder-crushing torrents in a matter of minutes. For modern civil engineers, this environment is a nightmare. Flash floods undercut concrete bridge abutments, extreme humidity accelerates rust on steel suspension cables, and wooden planks rot into mush within a single monsoon season. If you build a rigid structure across a Meghalaya river, nature will eventually tear it down.",
+   "speed": 0.86,
+   "maxgap": 2.3
+  },
+  {
+   "n": 4,
+   "title": "Meet the Ficus Elastica",
+   "text": "The Khasi people realized that the only material strong enough to survive the monsoon was already growing on the riverbanks: Ficus elastica, the Indian rubber fig tree. Unlike ordinary trees whose roots stay hidden underground, Ficus elastica sends out long, flexible secondary aerial roots from high up on its trunk and branches—reaching down toward the forest floor in search of water and nutrients.",
+   "speed": 0.86,
+   "maxgap": 2.3
+  },
+  {
+   "n": 5,
+   "title": "The Betel Nut Scaffolding",
+   "text": "Centuries ago, villagers figured out how to hijack this natural growth system. When a community needed a crossing, they wouldn't chop down trees to build timber planks. Instead, they took the trunks of betel nut palms—locally known as kwai—hollowed out their soft centers, and laid them across the river like natural pipes. Then, they gently threaded the young, pliable aerial roots of the rubber fig through the hollow tubes, guiding them inch by inch toward the opposite bank.",
+   "speed": 0.86
+  },
+  {
+   "n": 6,
+   "title": "Inosculation",
+   "text": "Once the roots reached the other side and anchored deep into the soil, a remarkable biological process took over: inosculation—or natural self-grafting. Just like two pieces of metal welded together, when aerial roots are pressed tightly against one another, their outer bark wears away and their vascular systems fuse into a single, continuous living organism.",
+   "speed": 0.86,
+   "maxgap": 2.3
+  },
+  {
+   "n": 7,
+   "title": "Thigmomorphogenesis",
+   "text": "Even more astonishing is how the bridge responds to weight. In plant biology, there is a phenomenon called thigmomorphogenesis—where physical stress and mechanical pressure trigger a plant to grow thicker, denser, and stronger cell walls. Every single time villagers walk across a root bridge, their footsteps send subtle mechanical signals through the wood, prompting the tree to reinforce its own load-bearing fibers.",
+   "speed": 0.86
+  },
+  {
+   "n": 8,
+   "title": "The 30-Year Timeline",
+   "text": "Of course, bio-engineering operates on forest time, not human time. It takes anywhere from fifteen to thirty years before a newly guided root bridge is thick enough to safely carry a human being. That means the person who plants and threads the first roots rarely lives long enough to walk across the finished bridge. It is a deliberate, patient act of infrastructure built entirely for children and grandchildren.",
+   "speed": 0.86,
+   "maxgap": 2.3
+  },
+  {
+   "n": 9,
+   "title": "Concrete vs. Roots",
+   "text": "Once a Jingkieng Jri reaches maturity, however, the payoff is unmatched by anything in modern construction. While a reinforced concrete bridge in a heavy monsoon zone typically lasts fifty to seventy-five years before requiring demolition or major structural overhaul, a mature living root bridge can thrive for over five hundred years—and comfortably support the weight of fifty or more people standing on it at the exact same time.",
+   "speed": 0.86,
+   "maxgap": 2.3
+  },
+  {
+   "n": 10,
+   "title": "Self-Healing & the Double-Decker",
+   "text": "And if a cyclone snaps a branch or heavy debris damages the walkway, the bridge doesn't need a repair crew—it heals itself by growing new root tissue around the wound. In the village of Nongriat, when historic floods surged higher than the original bridge over the Umshiang River, villagers simply wove a second living bridge directly on top of the first—creating the world-famous Double-Decker Root Bridge.",
+   "speed": 0.86
+  },
+  {
+   "n": 11,
+   "title": "The Rangthylliang Mega-Span",
+   "text": "Across the deep valleys of Meghalaya, over one hundred of these living structures connect more than seventy remote villages. Near Pynursla, the Rangthylliang bridge stretches over fifty meters—more than one hundred and sixty feet—high above a roaring canyon, making it the longest known living root bridge on Earth.",
+   "speed": 0.86,
+   "maxgap": 2.3
+  },
+  {
+   "n": 12,
+   "title": "Community Stewardship",
+   "text": "Yet these bridges are never truly \"finished.\" They are living partnerships. Generations of local stewards continuously tuck stray aerial tendrils into the handrails, clear fallen leaves so the roots don't rot, and wedge flat stones into the root lattice to create a flat, non-slip walking deck.",
+   "speed": 0.86,
+   "maxgap": 2.3
+  },
+  {
+   "n": 13,
+   "title": "The UNESCO Milestone",
+   "text": "In 2026, India officially submitted the Jingkieng Jri Cultural Landscape to UNESCO for World Heritage status—recognizing not just a collection of bridges, but an entire indigenous knowledge system of sustainable, zero-carbon engineering.",
+   "speed": 0.86,
+   "maxgap": 1.0
+  },
+  {
+   "n": 14,
+   "title": "Modern Architects Copying Meghalaya",
+   "text": "Today, structural engineers and bio-architects around the world—from Germany’s Baubotanik movement to climate-resilient urban designers—are actively studying Meghalaya’s root bridges to learn how living trees can be shaped into self-repairing flood barriers and urban walkways.",
+   "speed": 0.86,
+   "maxgap": 1.0
+  },
+  {
+   "n": 15,
+   "title": "Designing With Nature",
+   "text": "As modern cities scramble for sustainable materials to survive a changing climate, the greatest breakthrough in green infrastructure might not be invented in a lab. It has been growing quietly in the rainforests of Meghalaya for centuries—proving that when humans work with nature instead of against it, what we build can last forever.",
+   "speed": 0.9,
+   "lead": 0.5,
+   "tail": 3.5,
+   "maxgap": 0.9
+  }
+ ],
+ "slots": [
+  0,
+  40,
+  85,
+  135,
+  175,
+  220,
+  265,
+  300,
+  345,
+  385,
+  420,
+  460,
+  495,
+  520,
+  545,
+  570
+ ]
+}

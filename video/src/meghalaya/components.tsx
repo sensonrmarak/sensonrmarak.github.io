@@ -13,12 +13,12 @@ const smooth = (x: number) => { const t = clamp01(x); return t * t * (3 - 2 * t)
 /** eased 0→1 ramp starting at `a` seconds lasting `d` seconds */
 export const ramp = (t: number, a: number, d = 0.6) => smooth((t - a) / d);
 
-/** scene clock in seconds + snappy editorial spring (damping 14, stiffness 120) */
+/** scene clock in seconds + snappy editorial spring (damping 14, stiffness 130) */
 export const useClock = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = f / fps;
-  const spr = (at: number) => (t < at ? 0 : spring({ frame: f - at * fps, fps, config: { damping: 14, stiffness: 120, mass: 1 } }));
+  const spr = (at: number) => (t < at ? 0 : spring({ frame: f - at * fps, fps, config: { damping: 14, stiffness: 130, mass: 1 } }));
   return { f, t, fps, spr };
 };
 
