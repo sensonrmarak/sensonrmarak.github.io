@@ -140,7 +140,6 @@ export const PunchScene02: React.FC = () => {
         {[0, 1, 2].map((i) => <path key={i} d={`M${tx + 70 + i * 30} ${ty + 160} c 14 -24, -14 -44, 0 -68 c 14 -24, -14 -44, 0 -68`} fill="none" stroke={TERRA} strokeWidth={4} strokeLinecap="round" opacity={heat * (0.5 + 0.5 * Math.sin(f / 8 + i * 2))} transform={`translate(0 ${-((f / 2 + i * 12) % 20)})`} />)}
         <InkArrow at={w("near") - 0.2} d={`M${px + 16} ${py + 40} C ${px + 70} ${py + 210}, 1080 ${py + 230}, 1165 ${py + 70}`} head={[1165, py + 70, -1.1]} />
       </Svg>
-      <Kicker at={0.3} x={1180} y={180} text="Act I · A Lonely Beginning" tone="ink" />
       <Headline at={0.4} x={1180} y={225} size={76} lines={[[["His Name Was"]], [["Punch", "gold"]]]} />
       <Callout at={w("affectionately") - 0.1} x={1184} y={440} text={<>known as <span style={{ background: YELLOW, padding: "0 8px" }}>Punch-kun</span></>} tone="ink" size={44} sub="kun · a warm Japanese suffix for boys" />
       <div style={{ position: "absolute", left: 1184, top: 610, fontFamily: SERIF, color: C.ink, opacity: ease(f, S(tB - 0.2), S(tB + 0.5)) }}>
@@ -230,7 +229,6 @@ export const PunchScene05: React.FC = () => {
   const win = ease(f, S(tC), S(tC + 1));
   return (
     <PShell n={5}>
-      <Kicker at={0.3} x={150} y={120} text="Act II · The Science of Attachment" tone="ink" />
       <Headline at={0.4} x={150} y={160} size={68} lines={[[["1950s Harry Harlow Study"]]]} />
       <Sticker src="wire" x={560} y={560} w={420} at={w("harlow") + 0.2} from="left" rot={-3} filter={`grayscale(${0.3 * win})`} out={0.35 * win} />
       <Sticker src="cloth" x={1340} y={560} w={460} at={w("harlow") + 0.6} from="right" rot={3} />
@@ -384,7 +382,6 @@ export const PunchScene10: React.FC = () => {
   const tC = w("chased"), tR = w("running");
   return (
     <PShell n={10}>
-      <Kicker at={0.3} x={150} y={120} text="Act III · Struggle, Growth & Triumph" tone="ink" />
       <Headline at={0.4} x={150} y={160} size={66} lines={[[["Punch’s Hardest Test"]]]} />
       <Sticker src="troop" x={X} y={Y} w={WD} at={0.2} from="rise" float={2} />
       <Svg>
@@ -492,7 +489,6 @@ export const PunchScene14: React.FC = () => {
         {Array.from({ length: 9 }, (_, i) => { const a = i * 0.7; const x = 1260 + Math.cos(a) * 430, y = 520 + Math.sin(a) * 330; return <path key={i} d={`M${x} ${y} l6 -18 l6 18 l18 6 l-18 6 l-6 18 l-6 -18 l-18 -6 Z`} fill={YELLOW} opacity={tale * (0.6 + 0.4 * Math.sin(f / 6 + i))} />; })}
       </Svg>
       <Sticker src="steth" x={1260} y={540} w={820} at={w("tragedy") - 0.3} from="pop" float={3} filter={`saturate(${1 - 0.4 * sad})`} />
-      <Kicker at={0.3} x={150} y={120} text="Act IV · The Sudden Goodbye" tone="ink" />
       <Line at={0.5} x={154} y={170} width={820} size={34} text={<i>Just as his story seemed like a fairy tale…</i>} />
       {/* flipping calendar page */}
       {f / 60 > tD - 1.1 && (() => {
@@ -611,8 +607,8 @@ export const PunchScene18: React.FC = () => {
     <PShell n={18}>
       <div style={{ position: "absolute", inset: 0, transform: `translateY(${-85 * lp}px) scale(${1 - 0.5 * lp})`, transformOrigin: "960px 270px", opacity: fadeOut }}>
         <Svg><FloatHearts x={960} y={250} at={0.6} n={8} spread={300} /></Svg>
-        <Sticker src="gold_heart" x={1075} y={255} w={380} at={0.2} from="pop" float={3} />
-        <Sticker src="hug" x={835} y={290} w={330} at={0.5} from="pop" rot={-4} float={4} />
+        <Sticker src="gold_heart" x={1170} y={265} w={340} at={0.2} from="pop" float={3} />
+        <Sticker src="hug" x={750} y={280} w={320} at={0.5} from="pop" rot={-3} float={4} />
       </div>
       <div style={{ position: "absolute", inset: 0, transform: `translateY(${lift}px)`, opacity: fadeOut }}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 500, textAlign: "center", opacity: ease(f, S(w("rest") - 0.3), S(w("rest") + 0.4)) }}>
