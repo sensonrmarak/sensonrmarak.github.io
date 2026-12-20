@@ -1,0 +1,283 @@
+{
+ "fps": 60,
+ "sceneSeconds": 19,
+ "narrationEnd": 18.0,
+ "voice": "am_fenrir",
+ "spoken": {
+  "Punch-kun": "Punch koon",
+  "HangInTherePunch": "Hang In There Punch",
+  "IKEA": "Ikea"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "title": "Cold Open Hook",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Sometimes the smallest creatures leave the deepest mark on the human heart. Over the past year, a lonely baby monkey in Japan and his worn stuffed toy united millions of strangers—until his sudden passing last week.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.05
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "title": "July 2025 at Ichikawa City Zoo",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "His name was Punch, affectionately known in Japan as Punch-kun. Born on July twenty-sixth, 2025, at Ichikawa City Zoo near Tokyo, he entered the world during one of the most punishing summer heatwaves on record.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Rejected at Birth",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Exhausted by the extreme heat, his first-time mother rejected him immediately after birth. Alone and fragile, the tiny Japanese macaque had no warm fur to cling to—forcing zookeepers to step in and hand-raise him.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Enter the Plush Orangutan",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Knowing baby monkeys instinctively grip their mothers for survival, keepers tried rolled-up towels before offering him a soft, orange IKEA orangutan plushie. Instantly, Punch wrapped his tiny arms around it—and refused to let go.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Why Soft Touch Matters",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "What happened next confirmed a famous discovery from nineteen-fifties psychology. Researcher Harry Harlow showed that infant primates need soft, comforting contact even more than food alone to regulate stress and feel safe in the world.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "title": "A Safe Base to Explore",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Psychologists call this a secure base. Whenever Punch felt frightened, he buried his face into the orange plushie; once calmed, that borrowed courage allowed him to step out, climb, and explore his enclosure.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Going Viral Worldwide",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "When zoo visitors posted clips of Punch dragging his oversized toy everywhere he walked, the internet fell instantly in love. Within weeks, the hashtag HangInTherePunch trended across timelines from Tokyo to Mumbai and New York.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Why Humans Felt His Pain",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Why did a baby monkey strike such a raw nerve? Because in an increasingly noisy, isolated digital world, watching a small creature seek comfort in a simple toy mirrored our own universal need to belong.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Global Outpouring of Love",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Fans flooded Ichikawa Zoo with over two thousand five hundred handwritten birthday cards and gifts, while IKEA stores around the globe completely sold out of the exact stuffed orangutan Punch carried every day.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "title": "The Difficult Troop Introduction",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Still, Punch’s hardest test was learning to live with other monkeys. When keepers first introduced him to the main macaque troop, older monkeys chased him away—sending Punch running straight back to his stuffed companion.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Learning to Let Go",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Week after week, keepers patiently guided his transition. Gradually, Punch needed the plushie less during the day—gaining the confidence to sit beside adult monkeys without flinching or retreating into isolation.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Grooming & Friendship",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "By spring 2026, millions cheered as videos showed older troop members finally grooming Punch’s fur—the ultimate sign of trust and social acceptance inside Japanese macaque society.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Becoming a Protector",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Even more touching, as Punch grew stronger, he began gently watching over and playing with younger baby monkeys in the troop—passing on the exact warmth and protection he had once missed.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "title": "December 2026: Sudden Illness",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Just as his story seemed like a complete fairy tale, tragedy struck in early December 2026. Punch suddenly lost his appetite and grew weak after contracting a severe parasitic infection.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "title": "December 11, 2026: A Peaceful Farewell",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Despite intensive, round-the-clock veterinary treatment, Punch passed away peacefully on December eleventh at just sixteen months old. In a quiet tribute, zookeepers placed his beloved orange plushie gently beside him one final time.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "title": "The World Mourns Together",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "News of his passing sparked an outpouring of grief across social media, with thousands of flowers arriving at Ichikawa Zoo ahead of a public memorial scheduled for early 2027.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "title": "What Punch Taught Us About Empathy",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "In just sixteen short months, Punch taught millions a quiet, unforgettable truth: emotional comfort isn't a luxury—it is what gives fragile lives the courage to heal and grow.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Closing Tribute",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Rest in peace, sweet Punch—you will never be forgotten. Thanks for watching, and feel free to share a tribute or heart for Punch in the comments below.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7,
+     0.04
+    ]
+   ]
+  }
+ ]
+}

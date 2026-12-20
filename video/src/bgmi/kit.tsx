@@ -76,7 +76,7 @@ const Crosshair: React.FC<{ x: number; y: number; f: number; seed: number }> = (
     </g>
   );
 };
-export const Background: React.FC<{ scene: number; warm?: [number, number]; cool?: [number, number]; flow?: boolean }> = ({ scene, flow }) => {
+export const Background: React.FC<{ scene: number; warm?: [number, number]; cool?: [number, number]; flow?: boolean; bloom?: boolean }> = ({ scene, flow, bloom }) => {
   const f = useCurrentFrame();
   const t = (scene - 1) * SCENE_SEC + f / FPS;
   const dx = Math.sin(t * 0.03) * 26, dy = Math.cos(t * 0.025) * 18;
@@ -100,6 +100,22 @@ export const Background: React.FC<{ scene: number; warm?: [number, number]; cool
             }
             return <path key={i} d={d} fill="none" stroke={i % 5 === 2 ? "#DBEAFE" : "#E5E7EB"} strokeWidth={i % 4 === 1 ? 2 : 1.2} opacity={0.8} />;
           })}
+        </svg>
+      )}
+      {/* faint cherry-blossom branches (Punch film) */}
+      {bloom && (
+        <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: 0.55 }}>
+          {[[0, 0, 1], [1920, 1080, -1]].map(([ox, oy, k], j) => (
+            <g key={j} transform={`translate(${ox} ${oy}) scale(${k})`}>
+              <path d="M-10 160 C 120 150, 220 120, 330 60 M150 145 C 190 190, 250 210, 300 205 M240 105 C 260 60, 300 30, 350 20" fill="none" stroke="#D6D3D1" strokeWidth={4} strokeLinecap="round" />
+              {[[330, 60], [300, 205], [350, 20], [200, 128], [260, 150], [110, 152]].map(([x, y], i) => (
+                <g key={i} transform={`translate(${x} ${y}) rotate(${i * 23 + Math.sin(t * 0.3 + i) * 6})`}>
+                  {[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx={0} cy={-11} rx={7} ry={11} fill="#FCE7F3" stroke="#F9A8D4" strokeWidth={1} transform={`rotate(${a})`} />)}
+                  <circle r={3} fill="#F59E0B" opacity={0.6} />
+                </g>
+              ))}
+            </g>
+          ))}
         </svg>
       )}
       {/* faint topographic lines */}

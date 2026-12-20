@@ -39,12 +39,12 @@ export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const pseudo = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 /* scene frame: background, breath fade, slow camera push, 3D tilt drift, logo, narration */
-export const Shell: React.FC<{ n: number; warm?: [number, number]; cool?: [number, number]; children: React.ReactNode; dir?: string; flow?: boolean }> = ({ n, warm, cool, children, dir = "bgmi", flow }) => {
+export const Shell: React.FC<{ n: number; warm?: [number, number]; cool?: [number, number]; children: React.ReactNode; dir?: string; flow?: boolean; bloom?: boolean }> = ({ n, warm, cool, children, dir = "bgmi", flow, bloom }) => {
   const f = useCurrentFrame();
   const push = 1 + ease(f, 0, S(19), 0, 0.045);
   return (
     <AbsoluteFill>
-      <Background scene={n} warm={warm} cool={cool} flow={flow} />
+      <Background scene={n} warm={warm} cool={cool} flow={flow} bloom={bloom} />
       <AbsoluteFill style={{ opacity: breath(f), transform: `scale(${push})` }}>{children}</AbsoluteFill>
       <Logo instant />
       <Audio src={staticFile(`${dir}/s${String(n).padStart(2, "0")}.wav`)} />
