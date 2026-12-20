@@ -1,0 +1,70 @@
+{
+ "fps": 30,
+ "voice": "am_fenrir",
+ "start": 0.5,
+ "tail": 1.1,
+ "speed": 0.94,
+ "spoken": {
+  "Jingkieng Jri": "Jing-kee-eng Jree",
+  "Ficus elastica": "Fy-kus ee-lass-tih-kah",
+  "Khasi": "Kah-see",
+  "Jaintia": "Jyn-tee-ah",
+  "Meghalaya": "May-gah-lay-ah",
+  "inosculation": "in-oss-kyoo-lay-shun",
+  "Umshiang": "Oom-shee-ang",
+  "Nongriat": "Nong-ree-at",
+  "UNESCO": "you-ness-co",
+  "kwai": "kwy"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "title": "The Hook: Modern Steel Failure",
+   "text": "Every modern bridge begins dying the exact day it’s finished. Steel rusts. Concrete cracks. Heavy monsoon rains wash foundations away. In the wettest places on Earth, standard engineering is fighting a losing battle against nature.",
+   "speed": 0.88
+  },
+  {
+   "n": 2,
+   "title": "The Reveal: The Double-Decker Root Bridge",
+   "text": "So, centuries ago, the indigenous Khasi and Jaintia communities of Meghalaya stopped fighting the rainforest—and started growing their infrastructure instead. These are the Jingkieng Jri—living root bridges that don’t decay with time. They actually get stronger every single year.",
+   "speed": 0.92
+  },
+  {
+   "n": 3,
+   "title": "The Science: Betel Nut Trunk Scaffolding",
+   "text": "To understand how a living bridge works, you have to look at the Ficus elastica—the Indian rubber fig tree. Unlike normal trees, it sends out secondary aerial roots from high up on its trunk. When villagers need to cross a raging monsoon river, they don’t pour cement. They take the hollowed-out trunks of betel nut palms—locally known as kwai—lay them across the water as a guide, and gently thread the young, pliable roots through the hollow tubes until they reach the opposite bank and take root in the soil.",
+   "speed": 0.96
+  },
+  {
+   "n": 4,
+   "title": "Inosculation: Self-Grafting Roots",
+   "text": "Then comes a biological phenomenon called inosculation—or self-grafting. As the roots grow, intertwine, and feel the pressure of human footsteps, they naturally fuse together into a single, seamless wooden lattice. It takes 15 to 30 years before a bridge can safely hold a person. Because of that timeline, the person who plants the bridge rarely lives long enough to cross it. It is an act of engineering built purely for the next generation.",
+   "speed": 0.94
+  },
+  {
+   "n": 5,
+   "title": "50 Years vs. 500 Years",
+   "text": "Compare that to modern civil engineering. A reinforced concrete bridge in a high-rainfall zone might last 50 to 75 years before needing massive repairs. A mature living root bridge can last over 500 years—and hold the weight of 50 or more people at once.",
+   "speed": 0.93
+  },
+  {
+   "n": 6,
+   "title": "The Mega-Span: Rangthylliang Bridge",
+   "text": "Even better? They are self-healing. If a branch breaks in a cyclone, the tree grows new tissue around the wound. If flash floods rise higher than expected—like they did over the Umshiang River in Nongriat—villagers simply weave a second bridge directly on top of the first, creating the famous Double-Decker root bridge.",
+   "speed": 0.95
+  },
+  {
+   "n": 7,
+   "title": "Cultural Stewardship & UNESCO",
+   "text": "Today, over 100 living root bridges connect more than 70 villages across Meghalaya. They aren't static monuments; they are living systems that require continuous care—tucking stray roots, clearing debris, and weaving handrails. In 2026, India officially submitted the Jingkieng Jri Cultural Landscape to UNESCO for World Heritage status—recognizing what structural engineers around the world are only now trying to replicate: regenerative, zero-carbon architecture.",
+   "speed": 0.95
+  },
+  {
+   "n": 8,
+   "title": "Outro: Regenerative Architecture",
+   "text": "As modern architects search for sustainable materials to survive climate change, the answer might not be invented in a lab. It might already be growing in the rainforests of Meghalaya—proving that when humans work with nature instead of against it, what we build can last forever.",
+   "extra": 9.0,
+   "speed": 0.9
+  }
+ ]
+}
