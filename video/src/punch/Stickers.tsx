@@ -602,14 +602,14 @@ export const PunchScene18: React.FC = () => {
   const f = useCurrentFrame();
   const { w } = useW(18);
   const spr = useSpring();
-  const lift = ease(f, S(11), S(12.6), 0, -210);
+  const lift = ease(f, S(11), S(12.6), 0, -200);
   const lp = ease(f, S(11), S(12.6));
   const ls = spr(f, S(11.6));
   const tT = w("thanks"), tS = w("share");
   const fadeOut = 1 - ease(f, S(18.3), S(19));
   return (
     <PShell n={18}>
-      <div style={{ position: "absolute", inset: 0, transform: `translateY(${-130 * lp}px) scale(${1 - 0.4 * lp})`, transformOrigin: "960px 270px", opacity: fadeOut }}>
+      <div style={{ position: "absolute", inset: 0, transform: `translateY(${-85 * lp}px) scale(${1 - 0.5 * lp})`, transformOrigin: "960px 270px", opacity: fadeOut }}>
         <Svg><FloatHearts x={960} y={250} at={0.6} n={8} spread={300} /></Svg>
         <Sticker src="gold_heart" x={960} y={270} w={440} at={0.2} from="pop" float={3} />
       </div>
