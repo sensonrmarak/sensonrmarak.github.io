@@ -184,9 +184,9 @@ export const FloodWave: React.FC<{ at: number; x: number; y: number; w?: number;
   const lvl = ramp(t, at + 0.8, 3.5);
   const scour = ramp(t, at + 3.5, 4);
   const crack = ramp(t, at + 7.2, 0.6);
-  const bedY = h - 70, waterY = bedY - 60 - lvl * 230;
+  const bedY = h - 60, waterY = bedY - 50 - lvl * 170;
   const wave = Array.from({ length: 41 }, (_, i) => { const xx = (i / 40) * w; return `${i ? "L" : "M"}${xx} ${waterY + Math.sin(i * 0.6 - t * 5) * 10 * (0.4 + lvl)}`; }).join(" ") + ` L${w} ${bedY} L0 ${bedY} Z`;
-  const abX = w * 0.58, abW = 150, abTop = 60;
+  const abX = w * 0.58, abW = 150, abTop = 150;
   const holeW = 70 * scour;
   return (
     <div style={{ position: "absolute", left: x, top: y, width: w, height: h, transform: `scale(${pin}) rotate(${(1 - pin) * 6 + 1}deg)`, transformOrigin: "50% 50%", background: CARD, boxShadow: "0 0 0 6px #FFFFFF, 0 18px 36px rgba(0,0,0,0.25)" }}>
@@ -297,7 +297,7 @@ export const WeightArrows: React.FC<{ at: number; pts: P[]; color?: string; len?
 };
 
 /** footstep icons stamping down with flexing tension arrows and compression rings */
-export const FootPress: React.FC<{ at: number; pts: P[]; period?: number }> = ({ at, pts, period = 1.3 }) => {
+export const FootPress: React.FC<{ at: number; pts: P[]; period?: number; prints?: boolean }> = ({ at, pts, period = 1.3, prints = false }) => {
   const { t } = useT();
   if (t < at) return null;
   return (
@@ -309,10 +309,10 @@ export const FootPress: React.FC<{ at: number; pts: P[]; period?: number }> = ({
         const fy = y - 120 + down * 70;
         return (
           <g key={i} opacity={clamp01((t - at - i * 0.15) * 3)}>
-            <g transform={`translate(${x} ${fy}) rotate(${-12 + i * 8}) scale(${1 + (1 - down) * 0.1})`}>
+            {prints && <g transform={`translate(${x} ${fy}) rotate(${-12 + i * 8}) scale(${1 + (1 - down) * 0.1})`}>
               <path d="M-22 -10 C-26 -46 -10 -62 4 -60 C20 -58 26 -40 22 -16 C20 4 16 22 4 26 C-10 30 -20 14 -22 -10 Z" fill={INK} opacity={0.88} />
               {[0, 1, 2, 3, 4].map((j) => <circle key={j} cx={-16 + j * 9} cy={-74 + Math.abs(j - 1.5) * 4} r={5 - j * 0.5} fill={INK} opacity={0.88} />)}
-            </g>
+            </g>}
             {hit >= 0 && <ellipse cx={x} cy={y} rx={30 + 90 * hit} ry={10 + 30 * hit} fill="none" stroke={YELLOW} strokeWidth={6 * (1 - hit)} opacity={1 - hit} />}
             <g opacity={down}>
               {[-1, 1].map((s) => <path key={s} d={`M${x + s * 46} ${y - 30} q ${s * 14} 30 0 ${54 + down * 8}`} fill="none" stroke={EMERALD} strokeWidth={6} strokeLinecap="round" markerEnd="" />)}

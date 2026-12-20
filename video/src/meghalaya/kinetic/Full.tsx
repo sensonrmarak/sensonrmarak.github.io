@@ -22,7 +22,7 @@ export const MeghalayaKineticFull: React.FC = () => {
     <AbsoluteFill style={{ background: CANVAS }}>
       {BEATS.map((B, i) => {
         const from = Math.round(BEAT_STARTS[i] * fps);
-        const nextHasTrans = i + 1 < BEATS.length && BEAT_TRANS[i + 1] !== "none";
+        const nextHasTrans = i + 1 < BEATS.length && BEAT_TRANS[i + 1] !== "none" && BEAT_TRANS[i + 1] !== "pop";
         const dur = beatFrames(i, fps) + (nextHasTrans ? TRANS_FRAMES : 0);
         return (
           <Sequence key={i} from={from} durationInFrames={dur} name={`B${i + 1}`}>
