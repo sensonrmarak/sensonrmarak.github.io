@@ -74,10 +74,10 @@ export const Plush: React.FC<{ s?: number }> = ({ s = 1 }) => (
 );
 
 /* baby Japanese macaque, sitting, facing right toward the toy; hug=1 wraps the arm forward across it */
-export const Macaque: React.FC<{ s?: number; hug?: number; eyes?: "open" | "closed"; tone?: string }> = ({ s = 1, hug = 1, eyes = "closed", tone = FUR }) => (
+export const Macaque: React.FC<{ s?: number; hug?: number; eyes?: "open" | "closed"; tone?: string; rest?: boolean }> = ({ s = 1, hug = 1, eyes = "closed", tone = FUR, rest }) => (
   <g transform={`scale(${s})`}>
     {/* back arm behind */}
-    <Cut d={`M20 2 C${50 + 40 * hug} -28,${90 + 60 * hug} -32,${112 + 60 * hug} -10 C${122 + 60 * hug} 2,${110 + 60 * hug} 14,${96 + 60 * hug} 6 C${74 + 40 * hug} -8,50 -4,30 16 Z`} fill={FUR_D} margin={8} sw={2.5} />
+    {!rest && <Cut d={`M20 2 C${50 + 40 * hug} -28,${90 + 60 * hug} -32,${112 + 60 * hug} -10 C${122 + 60 * hug} 2,${110 + 60 * hug} 14,${96 + 60 * hug} 6 C${74 + 40 * hug} -8,50 -4,30 16 Z`} fill={FUR_D} margin={8} sw={2.5} />}
     <Cut d={fuzz(0, 40, 58, 70, 30, 4, 4)} fill={tone} />
     {/* feet */}
     <Cut d="M-34 98 C-54 116,-40 130,-12 124 Z" fill={FUR_D} margin={8} sw={2.5} />
@@ -92,7 +92,7 @@ export const Macaque: React.FC<{ s?: number; hug?: number; eyes?: "open" | "clos
     <path d="M2 -32 q4 3 8 0" fill="none" stroke={C.ink} strokeWidth={2} strokeLinecap="round" />
     <path d="M-6 -86 q10 -10 20 -2" fill="none" stroke={FUR_D} strokeWidth={3} strokeLinecap="round" />
     {/* front hugging arm wrapping across */}
-    <Cut d={`M12 26 C${50 + 50 * hug} 4,${96 + 70 * hug} 6,${122 + 70 * hug} 30 C${134 + 70 * hug} 42,${124 + 70 * hug} 58,${108 + 70 * hug} 50 C${86 + 60 * hug} 32,${50 + 30 * hug} 34,16 48 Z`} fill={FUR_D} margin={8} sw={2.5} />
+    {rest ? <Cut d="M18 6 C40 20,50 60,44 92 C40 104,24 104,24 92 C26 64,20 40,6 28 Z" fill={FUR_D} margin={8} sw={2.5} /> : <Cut d={`M12 26 C${50 + 50 * hug} 4,${96 + 70 * hug} 6,${122 + 70 * hug} 30 C${134 + 70 * hug} 42,${124 + 70 * hug} 58,${108 + 70 * hug} 50 C${86 + 60 * hug} 32,${50 + 30 * hug} 34,16 48 Z`} fill={FUR_D} margin={8} sw={2.5} />}
   </g>
 );
 
@@ -128,3 +128,38 @@ export const InkArrow: React.FC<{ d: string; at: number; dur?: number; col?: str
     </g>
   );
 };
+
+/* keeper's hand (sleeve + mitten hand), fingers pointing down; place with translate/rotate */
+export const Hand: React.FC<{ s?: number; flip?: boolean }> = ({ s = 1, flip }) => (
+  <g transform={`scale(${flip ? -s : s} ${s})`}>
+    <Cut d="M-46 -260 L46 -260 L40 -40 L-40 -40 Z" fill={SLATEB} />
+    <path d="M-40 -60 H40" stroke="#FFFFFF" strokeWidth={4} opacity={0.6} />
+    <Cut d="M-38 -44 C-44 0,-40 40,-24 62 C-14 74,10 76,22 62 C38 42,42 0,38 -44 Z" fill="#F1C9A5" />
+    <Cut d="M30 -20 C52 -6,58 18,48 30 C40 38,30 30,30 18 Z" fill="#F1C9A5" margin={8} sw={2.5} />
+    <path d="M-14 20 V56 M2 22 V62 M18 20 V52" stroke="#C08A68" strokeWidth={2} strokeLinecap="round" />
+  </g>
+);
+
+/* adult macaque: bigger, eyes open, resting arm; dir -1 faces left */
+export const Adult: React.FC<{ s?: number; dir?: 1 | -1; tone?: string; eyes?: "open" | "closed" }> = ({ s = 1.6, dir = 1, tone = "#857263", eyes = "open" }) => (
+  <g transform={`scale(${dir} 1)`}><Macaque s={s} hug={0} eyes={eyes} tone={tone} rest /></g>
+);
+
+/* torn calendar page cutout */
+export const Calendar: React.FC<{ x: number; y: number; month: string; day: string; year: string; p: number; rot?: number; col?: string; w?: number }> = ({ x, y, month, day, year, p, rot = -4, col = "#DC2626", w = 300 }) => (
+  <div style={{ position: "absolute", left: x - w / 2, top: y - w * 0.6, width: w, opacity: Math.min(1, p * 2), transform: `rotate(${rot}deg) scale(${0.6 + 0.4 * p})`, filter: "drop-shadow(0 10px 18px rgba(0,0,0,0.14))" }}>
+    <div style={{ background: col, color: "#FFF", fontFamily: "'BG Oswald', sans-serif", fontWeight: 700, fontSize: w * 0.15, letterSpacing: 4, textAlign: "center", padding: "6px 0", clipPath: "polygon(0 8%,4% 0,96% 0,100% 8%,100% 100%,0 100%)" }}>{month}</div>
+    <div style={{ background: "#FFFFFF", border: `3px solid ${C.ink}`, borderTop: "none", textAlign: "center", paddingBottom: 10, clipPath: "polygon(0 0,100% 0,100% 94%,90% 100%,78% 95%,64% 100%,50% 94%,36% 100%,22% 95%,10% 100%,0 95%)" }}>
+      <div style={{ fontFamily: "'BG Oswald', sans-serif", fontWeight: 700, fontSize: w * 0.42, color: C.ink, lineHeight: 1.1 }}>{day}</div>
+      <div style={{ fontFamily: "'BG Playfair', serif", fontStyle: "italic", fontSize: w * 0.1, color: "#475569" }}>{year}</div>
+    </div>
+  </div>
+);
+
+/* map helper: lon/lat to screen for world.json coords (x = 10 lon, y = -10 lat) */
+export const MapG: React.FC<{ paths: string[]; ox: number; oy: number; k: number; fill?: string; stroke?: string; op?: number }> = ({ paths, ox, oy, k, fill = "#F3F4F6", stroke = "#9CA3AF", op = 1 }) => (
+  <g transform={`translate(${ox} ${oy}) scale(${k})`} opacity={op}>
+    {paths.map((d, i) => <path key={i} d={d} fill={fill} stroke={stroke} strokeWidth={1.6 / k} strokeLinejoin="round" />)}
+  </g>
+);
+export const ll = (ox: number, oy: number, k: number, lon: number, lat: number): [number, number] => [ox + lon * 10 * k, oy - lat * 10 * k];
