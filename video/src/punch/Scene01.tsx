@@ -1,6 +1,6 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { C, COBALT, Callout, Headline, Kicker, Line, S, SERIF, Stamp, Svg, clamp01, ease, useSpring } from "../bgmi/ui";
+import { C, COBALT, Callout, Headline, Line, S, SERIF, Stamp, Svg, clamp01, ease, useSpring } from "../bgmi/ui";
 import { AMBER, InkArrow, Macaque, PShell, Petals, Plush, SLATEB, heart, useW } from "./common";
 
 /* Scene 1 - cold open: paper-cutout baby macaque hugging his orange plush settles onto the page */
@@ -41,8 +41,7 @@ export const PunchScene01: React.FC = () => {
         </g>
         <InkArrow at={w("toy") - 0.1} d="M1640 300 C 1620 250, 1560 240, 1490 270" head={[1490, 270, 2.7]} col={C.ink} />
       </Svg>
-      <Kicker at={0.4} x={150} y={170} text="A Senson R. Marak documentary" tone="gold" />
-      <Headline at={0.5} x={150} y={210} size={84} stagger={0.12} lines={[[["How a Baby Monkey"]], [["and a Stuffed Toy"]], [["Touched the World", "gold"]]]} />
+            <Headline at={0.5} x={150} y={210} size={84} stagger={0.12} lines={[[["How a Baby Monkey"]], [["and a Stuffed Toy"]], [["Touched the World", "gold"]]]} />
       <Line at={w("smallest") - 0.2} x={154} y={560} width={640} size={32} text={<i>Sometimes the smallest creatures leave the deepest mark.</i>} />
       <Callout at={w("toy")} x={1560} y={180} text="his worn stuffed toy" tone="gold" size={34} />
       <Stamp at={w("japan")} x={360} y={800} top="ICHIKAWA CITY ZOO" big="JAPAN" col={COBALT} rot={-7} size={56} />
