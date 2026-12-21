@@ -1,0 +1,70 @@
+{
+ "voice": "am_fenrir",
+ "speed": 0.95,
+ "spoken": {
+  "vavs": "[vavs](/vˈɑvz/)",
+  "baolis": "[baolis](/bˈWliz/)",
+  "Gujarat": "[Gujarat](/ɡˌuʤəɹˈɑt/)",
+  "Rajasthan": "[Rajasthan](/ɹˈɑʤəstˌɑn/)",
+  "Chand Baori": "[Chand](/ʧˈʌnd/) [Baori](/bˈWɹi/)",
+  "Abhaneri": "[Abhaneri](/ˌʌbhənˈAɹi/)",
+  "Rani ki Vav": "[Rani](/ɹˈɑni/) [ki](/ki/) [Vav](/vˈɑv/)",
+  "Patan": "[Patan](/pˈʌtən/)",
+  "Udayamati": "[Udayamati](/ˌudəjəmˈɑti/)",
+  "Jodhpur": "[Jodhpur](/ʤˈOdpʊɹ/)",
+  "Jaipur": "[Jaipur](/ʤˈIpʊɹ/)",
+  "Ahmedabad": "[Ahmedabad](/ˈɑmədəbˌɑd/)",
+  "—": ", ",
+  "’": "'"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "text": "In the arid heart of western India, where monsoon rains fall for just a few weeks each year and summer temperatures routinely soar past forty-five degrees Celsius, ancient engineers didn't build walls to block the desert. Instead, they carved upside-down temples deep into the earth. Known as vavs or baolis, these subterranean stepwells combine sacred fractal geometry, seismic engineering, and precision hydrology into some of the most extraordinary water architecture ever built."
+  },
+  {
+   "n": 2,
+   "text": "To understand why stepwells were invented, you have to look at the violent rhythm of the Indian monsoon. For nine months of the year, semi-arid regions like Gujarat and Rajasthan face blistering heat and bone-dry riverbeds. Then, between June and September, torrential monsoon storms dump an entire year’s worth of rain in a matter of weeks—causing the underground water table to rise and fall by as much as twenty meters between wet and dry seasons."
+  },
+  {
+   "n": 3,
+   "text": "An ordinary vertical well couldn't solve this problem at scale—hundreds of villagers couldn't lower buckets down a narrow shaft at the same time, and standing surface ponds quickly evaporated in the desert sun. So over fifteen hundred years ago, Indian architects flipped the concept of a building upside down: instead of raising towers toward the sky, they excavated massive stepped corridors descending seven stories straight down to the aquifer."
+  },
+  {
+   "n": 4,
+   "text": "Look at the cross-section of a classic stepwell, and you immediately see why those thousands of crisscrossing stairs aren't just decorative. As the water table drops during the scorching dry months, villagers simply walk further down the terraced steps to reach the water’s edge—allowing dozens of people to draw water, wash, and gather simultaneously at whatever level the aquifer sits that week."
+  },
+  {
+   "n": 5,
+   "text": "Even more ingenious is how stepwells prevent the surrounding earth from caving in. Digging thirty meters deep into loose soil creates immense inward lateral pressure—especially when monsoon rains saturate the ground. Rather than relying on heavy solid walls that could crack under pressure, builders constructed a three-dimensional lattice of stone pillars, cross-beams, and stepped terraces that act like internal structural buttresses—pushing outward against the earth and dispersing seismic shockwaves during earthquakes."
+  },
+  {
+   "n": 6,
+   "text": "Nowhere is this architectural mastery clearer than at Chand Baori in Abhaneri, Rajasthan. Built between the eighth and ninth centuries, Chand Baori plunges nearly thirty meters—or one hundred feet—into the earth across thirteen distinct stories. Its three walls are lined with three thousand five hundred narrow, symmetrical double-flight steps arranged in hypnotic inverted pyramids—turning a functional water reservoir into a mathematical work of art."
+  },
+  {
+   "n": 7,
+   "text": "Just a few hundred miles west in Patan, Gujarat, stands the eleventh-century Rani ki Vav—the Queen’s Stepwell—now a UNESCO World Heritage site. Commissioned by Queen Udayamati in memory of her husband, Rani ki Vav was engineered like a seven-story subterranean temple. Every terrace, colonnade, and pavilion is aligned along a precise east-west axis, with over five hundred major sculptures and geometric friezes carved into the structural load-bearing walls."
+  },
+  {
+   "n": 8,
+   "text": "Step inside one of these subterranean corridors during peak summer, and you experience a dramatic drop in temperature. Because dense stone absorbs heat slowly and cool groundwater sits at the bottom of the shaded shaft, hot desert air sinks downward, cools over the water, and creates a natural thermal microclimate—making the bottom gallery five to six degrees Celsius cooler than the scorching ground above."
+  },
+  {
+   "n": 9,
+   "text": "Beyond cooling and storage, stepwells operated as sophisticated watershed machines. Ancient builders lined the surrounding catchment slopes with stone channels and silt-settling basins that filtered muddy monsoon runoff before it entered the main shaft—allowing clean water to percolate back into the surrounding aquifer and recharge wells across the entire village."
+  },
+  {
+   "n": 10,
+   "text": "Yet for over a century, many of these architectural marvels were abandoned and forgotten. During the colonial era, British administrators viewed open stepwells as unsanitary breeding grounds for parasites and sealed many of them off. Later, the arrival of electric borewells and piped municipal water made walking down a hundred steps with clay pots seem obsolete—leaving thousands of baolis choked with silt, garbage, and collapsing masonry."
+  },
+  {
+   "n": 11,
+   "text": "Today, however, severe groundwater depletion across Indian cities has sparked a remarkable revival. Architects, hydrologists, and community groups are desilting and restoring historic stepwells across Jodhpur, Delhi, Jaipur, and Ahmedabad—reconnecting their ancient stone catchment channels so they once again capture millions of liters of monsoon rainwater and replenish falling urban water tables."
+  },
+  {
+   "n": 12,
+   "text": "Modern sustainable architects are even adapting stepwell geometry for contemporary cities—designing terraced public plazas that double as flood-retention basins during extreme cloudbursts and cool microclimates during heatwaves. Thousands of years later, India’s inverted temples prove that the smartest way to survive a harsh climate isn't to conquer nature—it’s to carve a space that works with it."
+  }
+ ]
+}

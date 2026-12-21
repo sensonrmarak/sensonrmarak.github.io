@@ -32,6 +32,7 @@ import { VO_SRC, totalFromAudio } from "./meghalaya/kinetic/timing";
 import { AlphaFoldFull, AlphaFoldScene, AF_DEFAULT, AF_TL, afMetadata } from "./alphafold/Video";
 import { MeghalayaThumbnail } from "./meghalaya/kinetic/Thumbnail";
 import { AlphaFoldThumbnail } from "./alphafold/Thumbnail";
+import { StepwellFull, StepwellScene, SW_DEFAULT, SW_TL, swMetadata } from "./stepwell/Video";
 import { CrisprThumbnail } from "./crispr/Thumbnail";
 import { CrisprFull, CrisprScene, CR_DEFAULT, CR_TL, crMetadata } from "./crispr/Video";
 
@@ -90,6 +91,8 @@ export const RemotionRoot = () => (
     <Composition id="AlphaFold-Thumbnail" component={AlphaFoldThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="AlphaFold-Full" component={AlphaFoldFull} defaultProps={AF_DEFAULT} calculateMetadata={afMetadata} durationInFrames={AF_TL.total} fps={30} width={1920} height={1080} />
     {AF_TL.dur.map((fr, i) => <Composition key={`af${i}`} id={`AlphaFold-S${i + 1}`} component={AlphaFoldScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}
+    <Composition id="MainComposition" component={StepwellFull} defaultProps={SW_DEFAULT} calculateMetadata={swMetadata} durationInFrames={SW_TL.total} fps={30} width={1920} height={1080} />
+    {SW_TL.dur.map((fr, i) => <Composition key={`sw${i}`} id={`Stepwell-S${i + 1}`} component={StepwellScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}
     <Composition id="CRISPR-Thumbnail" component={CrisprThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="CRISPR-Full" component={CrisprFull} defaultProps={CR_DEFAULT} calculateMetadata={crMetadata} durationInFrames={CR_TL.total} fps={30} width={1920} height={1080} />
     {CR_TL.dur.map((fr, i) => <Composition key={`cr${i}`} id={`CRISPR-S${i + 1}`} component={CrisprScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}
