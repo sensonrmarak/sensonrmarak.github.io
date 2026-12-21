@@ -29,6 +29,7 @@ import { MeghalayaKineticFull, KineticBeatPreview, kineticTotalFrames, beatFrame
 import { getAudioDurationInSeconds } from "@remotion/media-utils";
 import { staticFile, type CalculateMetadataFunction } from "remotion";
 import { VO_SRC, totalFromAudio } from "./meghalaya/kinetic/timing";
+import { MeghalayaThumbnail } from "./meghalaya/kinetic/Thumbnail";
 
 /** the kinetic cut is exactly as long as its narration: measured voiceover.mp3 → last word → short end card */
 const kineticMetadata: CalculateMetadataFunction<Record<string, unknown>> = async () => {
@@ -81,6 +82,7 @@ export const RemotionRoot = () => (
   <Composition id="UpscWbMonsoon" component={WbBranded} durationInFrames={brandedFrames(WB_FRAMES, WB_FPS)} fps={WB_FPS} width={3840} height={2160} />
   <Composition id="MonsoonStatics" component={MonsoonStatics} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ layer: "paper" }} />
   <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
+    <Composition id="MeghalayaKinetic-Thumbnail" component={MeghalayaThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="MeghalayaKinetic-Full" component={MeghalayaKineticFull} durationInFrames={kineticTotalFrames(30)} calculateMetadata={kineticMetadata} fps={30} width={1920} height={1080} />
     {Array.from({ length: 28 }, (_, i) => <Composition key={`kb${i}`} id={`MeghalayaKinetic-B${i + 1}`} component={KineticBeatPreview} defaultProps={{ i }} durationInFrames={beatFrames(i, 30)} fps={30} width={1920} height={1080} />)}
     <Composition id="MeghalayaLong-Full" component={MeghalayaLongFull} durationInFrames={longTotalFrames(30)} fps={30} width={1920} height={1080} />
