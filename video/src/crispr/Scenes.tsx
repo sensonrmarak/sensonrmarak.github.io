@@ -15,7 +15,7 @@ import { CORAL, EMERALD, GOLD, INK, MUTED, SANS, SERIF, TEAL, clamp01, ramp, use
  * (times from PLANS[n].t / .side).
  */
 type S = React.FC<{ dur: number }>;
-const COLW = 813;
+const COLW = 718;
 const T = (n: number) => PLANS[n - 1].t;
 const SD = (n: number) => PLANS[n - 1].side ?? {};
 const label = (text: string, color = MUTED, size = 20) => <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: size, letterSpacing: 4, color }}>{text}</div>;
@@ -45,7 +45,7 @@ const Step: React.FC<{ at: number; n: string; title: string; sub?: string; color
     <Pop at={at}>
       <div style={{ display: "flex", alignItems: "center", gap: 18, position: "relative" }}>
         <div style={{ flex: "0 0 58px", height: 58, borderRadius: "50%", background: color, color: "#FFFFFF", fontFamily: SANS, fontWeight: 900, fontSize: 30, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 0 5px #FFFFFF, 0 8px 16px rgba(24,34,47,0.25)" }}>{n}</div>
-        <div><div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 31, color: INK, lineHeight: 1.08 }}>{title}</div>{sub && <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 21, color: MUTED, marginTop: 3 }}>{sub}</div>}</div>
+        <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 31, color: INK, lineHeight: 1.08 }}>{title}</div>{sub && <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 21, color: MUTED, marginTop: 3 }}>{sub}</div>}</div>
         {link && <svg width={20} height={34} style={{ position: "absolute", left: 19, top: 62, overflow: "visible" }}><path d="M10 0 L10 26" stroke={INK} strokeWidth={4} strokeLinecap="round" strokeDasharray={26} strokeDashoffset={26 * (1 - d)} />{d >= 1 && <path d="M3 20 L10 28 L17 20" fill="none" stroke={INK} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />}</svg>}
       </div>
     </Pop>
@@ -74,7 +74,7 @@ export const Scene1: S = ({ dur }) => {
 const BaseStrip: React.FC<{ at: number; typo: number }> = ({ at, typo }) => {
   const { t, f } = useT();
   const top = "ATGCGTACCTAG".split(""), comp: Record<string, string> = { A: "T", T: "A", G: "C", C: "G" };
-  const MUT = 6, m = ramp(t, typo, 0.35), w = 62;
+  const MUT = 6, m = ramp(t, typo, 0.35), w = 54;
   return (
     <svg width={12 * w} height={230} style={{ overflow: "visible" }}>
       <line x1={0} x2={12 * w} y1={40} y2={40} stroke={INK} strokeWidth={6} strokeLinecap="round" />

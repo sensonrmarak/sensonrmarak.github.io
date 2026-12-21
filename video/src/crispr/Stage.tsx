@@ -15,8 +15,8 @@ import { GOLD, IMG, INK, SANS, TEAL, clamp01, ramp, useT } from "./theme";
  *  P1 card       centre (960,560) · 876×500 incl. 8 px border            (panels layout: centre (960,600))
  *  P2/P3 card    centre (620,470) · scale 0.82 → x 261–979, y 265–675
  *  P3 slot       x 261–979, y 705–875   sticker / callout seal + label, arrow draws up into the card
- *  right column  x 1027–1840, y 230–900 (flex row: 718 px card lane · gap 48 · column)
- *  P4 card       centre (960,560) · scale 1.18 → x 443–1477, y 265–855;  side margin x 1505–1875, y 250–850
+ *  right column  x 1027–1745, y 230–900 (flex row: 718 px card lane · gap 48 · column)
+ *  P4 card       centre (960,560) · scale 1.18 → x 443–1477, y 265–855;  side margin x 1500–1820 (z 55), y 250–850
  *  corner helix  x 40–380, y 800–940 · logo: x ≥ 1746, y ≥ 912
  *
  * CSS 3D pop-up diorama: everything sits on a preserve-3d stage under perspective 1200px. The camera drifts
@@ -90,7 +90,7 @@ export const Stage: React.FC<{ n: number; dur: number; builder?: React.ReactNode
 
         {/* right column builds in P2 (flex lane keeps it clear of the card) */}
         <Z z={20} opacity={colO * ui}>
-          <div style={{ position: "absolute", left: 0, right: 0, top: COL_TOP, height: COL_H, boxSizing: "border-box", padding: `0 80px 0 ${LANE_L}px`, display: "flex", gap: 48 }}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: COL_TOP, height: COL_H, boxSizing: "border-box", padding: `0 175px 0 ${LANE_L}px`, display: "flex", gap: 48 }}>
             <div style={{ flex: `0 0 ${LANE_W}px` }} />
             <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: 20 }}>{t >= p2 - 0.1 && builder}</div>
           </div>
@@ -129,8 +129,8 @@ export const Stage: React.FC<{ n: number; dur: number; builder?: React.ReactNode
 
         {/* P4: side stamps in the free right margin + the SVG helix in the corner */}
         {p4 < 90 && t >= p4 && side && (
-          <Z z={90} opacity={ramp(t, p4, 0.4) * ui}>
-            <div style={{ position: "absolute", left: 1505, top: 250, width: 370, height: 600, display: "flex", flexDirection: "column", justifyContent: "center", gap: 22 }}>{side}</div>
+          <Z z={55} opacity={ramp(t, p4, 0.4) * ui}>
+            <div style={{ position: "absolute", left: 1500, top: 250, width: 300, height: 600, display: "flex", flexDirection: "column", justifyContent: "center", gap: 22 }}>{side}</div>
           </Z>
         )}
         {p4 < 90 && (
