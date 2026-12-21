@@ -28,7 +28,7 @@ export const Kinetic: React.FC<{
   let k = 0;
   const word = (w: string, color: string, last: boolean) => {
     const p = sp(at + (k++) * stagger, SNAP);
-    return <span key={k} style={{ display: "inline-block", opacity: clamp01(p * 2), transform: `translateY(${(1 - Math.min(1, p)) * size * 0.5}px) scale(${0.7 + 0.3 * Math.min(1.1, p)})`, marginRight: last ? 0 : size * 0.24, color }}>{w}</span>;
+    return <span key={k} style={{ display: "inline-block", opacity: clamp01(p * 2), transform: `translateY(${-(1 - Math.min(1, p)) * size * 1.2}px) scale(${1.55 - 0.55 * Math.min(1.08, p)})` /* slams down */, marginRight: last ? 0 : size * 0.24, color }}>{w}</span>;
   };
   const base = dark ? "#F3EFE4" : INK;
   return (

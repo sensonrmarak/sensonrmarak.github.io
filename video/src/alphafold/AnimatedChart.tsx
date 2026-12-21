@@ -76,13 +76,13 @@ export const ProgressBar: React.FC<{ at: number; frac: number; dur?: number; col
 
 /** CASP accuracy bars 1994–2016 flat-lining under 40 GDT, then the 2018 AlphaFold bar */
 const CASP = [[1994, 21], [1996, 24], [1998, 26], [2000, 28], [2002, 30], [2004, 31], [2006, 33], [2008, 34], [2010, 35], [2012, 36], [2014, 37], [2016, 39]] as const;
-export const CaspChart: React.FC<{ at: number; markAt: number; width: number; height: number }> = ({ at, markAt, width, height }) => {
+export const CaspChart: React.FC<{ at: number; markAt: number; width: number; height: number; lineAt?: number }> = ({ at, markAt, width, height, lineAt }) => {
   const { t, sp } = useT();
   const L = 74, B = height - 56, T = 30, R = width - 20;
   const y = (v: number) => B - ((B - T) * v) / 100;
   const bw = (R - L) / 14 - 10;
   const xOf = (i: number) => L + 10 + i * ((R - L) / 14);
-  const line40 = ramp(t, at + 0.5, 1.0);
+  const line40 = ramp(t, lineAt ?? at + 0.5, 1.0);
   const m = sp(markAt, SNAP);
   return (
     <svg width={width} height={height} style={{ display: "block", overflow: "visible" }}>
