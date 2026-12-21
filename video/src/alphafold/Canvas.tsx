@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img } from "remotion";
 import { ChannelLogo } from "../meghalaya/components";
-import { CYAN, PAPER, SLATE, SNAP, clamp01, ramp, useT } from "./theme";
+import { CYAN, PAPER, SLATE, SNAP, clamp01, ramp, useSceneDur, useT } from "./theme";
 
 /* ── layout zones (1920x1080) ─────────────────────────────────────────────
  *   TOP BAND   y 40–200     kinetic headlines (one at a time)
@@ -46,24 +46,34 @@ export const CreamPaper: React.FC = () => {
   );
 };
 
-/** full-bleed scene art with a slow Ken Burns push; `from`/`out` cross-fade it */
-export const FullPlate: React.FC<{ src: string; from?: number; out?: number; zoom?: [number, number]; focus?: [number, number]; scrim?: number }> = ({ src, from = 0, out, zoom = [1.04, 1.12], focus = [0.5, 0.5], scrim = 0 }) => {
+/* continuous camera move on every scene image: scale 1.00 → 1.12 plus a gentle pan, across the whole scene */
+const panDir = (src: string) => { let h = 0; for (const c of src) h = (h * 31 + c.charCodeAt(0)) >>> 0; return [h % 2 ? 1 : -1, (h >> 1) % 2 ? 1 : -1]; };
+export const plateMotion = (t: number, from: number, end: number, src: string) => {
+  const u = clamp01((t - from) / Math.max(1, end - from));
+  const e = u * u * (3 - 2 * u) * 0.35 + u * 0.65; // steady drift with a soft start
+  const [dx, dy] = panDir(src);
+  return { k: 1 + 0.12 * e, tx: dx * 70 * e, ty: dy * 24 * e };
+};
+
+/** full-bleed scene art, always moving (scale 1.0 → 1.12 + pan over the scene); `from`/`out` cross-fade it */
+export const FullPlate: React.FC<{ src: string; from?: number; out?: number; focus?: [number, number]; scrim?: number }> = ({ src, from = 0, out, focus = [0.5, 0.5], scrim = 0 }) => {
   const { t } = useT();
+  const dur = useSceneDur();
   if (t < from) return null;
   const o = ramp(t, from, 0.5) * (out !== undefined ? 1 - ramp(t, out, 0.5) : 1);
   if (o <= 0) return null;
-  const k = zoom[0] + (zoom[1] - zoom[0]) * clamp01((t - from) / 30);
+  const { k, tx, ty } = plateMotion(t, from, dur, src);
   return (
     <AbsoluteFill style={{ opacity: o, overflow: "hidden" }}>
-      <Img src={src} style={{ position: "absolute", width: 1920, height: 1080, objectFit: "cover", transform: `scale(${k})`, transformOrigin: `${focus[0] * 100}% ${focus[1] * 100}%` }} />
+      <Img src={src} style={{ position: "absolute", width: 1920, height: 1080, objectFit: "cover", transform: `translate(${tx}px, ${ty}px) scale(${k})`, transformOrigin: `${focus[0] * 100}% ${focus[1] * 100}%` }} />
       {scrim > 0 && <AbsoluteFill style={{ background: `rgba(8,14,20,${scrim})` }} />}
     </AbsoluteFill>
   );
 };
-/** screen position of an image point under FullPlate's Ken Burns zoom */
-export const plateAt = (u: number, v: number, k: number, focus: [number, number] = [0.5, 0.5]): [number, number] => {
+/** screen position of an image point under FullPlate's moving camera */
+export const plateAt = (u: number, v: number, m: { k: number; tx: number; ty: number }, focus: [number, number] = [0.5, 0.5]): [number, number] => {
   const ox = focus[0] * 1920, oy = focus[1] * 1080;
-  return [ox + (u * 1920 - ox) * k, oy + (v * 1080 - oy) * k];
+  return [ox + (u * 1920 - ox) * m.k + m.tx, oy + (v * 1080 - oy) * m.k + m.ty];
 };
 
 /** die-cut card of a scene image (16:9, white border), springs in and pushes in slowly; a flex child */
@@ -74,10 +84,11 @@ export const CardPlate: React.FC<{ src: string; width: number; at?: number; from
   const h = (width * 9) / 16;
   const dx = from === "left" ? -900 : from === "right" ? 900 : 0, dy = from === "drop" ? -700 : 0;
   const fs = Math.floor(f / 2) * 2;
-  const k = 1.02 + 0.06 * clamp01((t - at) / 30);
+  const dur = useSceneDur();
+  const m = plateMotion(t, at, out ?? dur, src);
   return (
     <div style={{ width, height: h, flex: "0 0 auto", position: "relative", overflow: "hidden", opacity: o, transform: `translate(${dx * (1 - Math.min(1, p))}px, ${dy * (1 - Math.min(1, p))}px) rotate(${tilt + Math.sin(fs / 40) * 0.25}deg)`, boxShadow: dark ? `0 0 0 6px #FFFFFF, 0 0 50px ${CYAN}33, 0 24px 50px rgba(0,0,0,0.55)` : "0 0 0 8px #FFFFFF, 0 18px 34px rgba(0,0,0,0.22), 0 36px 70px rgba(40,30,10,0.16)" }}>
-      <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${k})` }} />
+      <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `translate(${(m.tx * width) / 1920}px, ${(m.ty * width) / 1920}px) scale(${m.k})` }} />
     </div>
   );
 };

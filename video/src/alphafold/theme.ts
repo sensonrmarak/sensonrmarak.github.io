@@ -1,3 +1,4 @@
+import React from "react";
 import { spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { SANS, SERIF, clamp01, ramp } from "../meghalaya/long/theme"; // also loads the bundled Inter + Lora fonts
 import W1 from "../../public/alphafold/audio/scene_1_words.json";
@@ -54,4 +55,10 @@ export const cue = (scene: number, word: string, nth = 0, lead = 0.1) => {
   if (!hits[nth]) throw new Error(`cue: "${word}" #${nth} not spoken in scene ${scene}`);
   return Math.max(0, hits[nth].s - lead);
 };
+/* length (s) of the scene's <Sequence>, provided by Video.tsx so backgrounds can move across the whole scene */
+export const SceneDurCtx = React.createContext(30);
+export const useSceneDur = () => React.useContext(SceneDurCtx);
+/* every chart / counter / highlighter grows 0 → 100 % over its first 45 frames */
+export const GROW = 1.5;
+export const POP = { mass: 1, damping: 10, stiffness: 150 }; // sticker bounce
 export const sceneSpeechEnd = (scene: number) => { const ws = WORDS[scene - 1].words; return ws[ws.length - 1].e; };

@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { AttentionGraph, Card, CaspChart, Checklist, Counter, DialGauge, LockOnRings, Pill, PowerCounter, ProgressBar, ScoreBar } from "./AnimatedChart";
-import { COL_L, COL_R, CardPlate, Col, FullPlate, Scene, Split, plateAt } from "./Canvas";
+import { COL_L, COL_R, CardPlate, Col, FullPlate, Scene, Split, plateAt, plateMotion } from "./Canvas";
 import { HighlighterSweep, Kinetic } from "./HighlighterSweep";
 import { ProteinRibbon3D } from "./ProteinRibbon3D";
 import { StickerPop } from "./StickerPop";
@@ -28,7 +28,7 @@ export const Scene1: S = () => {
           </Split>
         </AbsoluteFill>
       )}
-      <FullPlate src={IMG(1, "cellular_machines")} from={P} zoom={[1.02, 1.1]} scrim={t > U ? 0.55 * ramp(t, U, 0.5) : 0.1} />
+      <FullPlate src={IMG(1, "cellular_machines")} from={P} scrim={t > U ? 0.55 * ramp(t, U, 0.5) : 0.1} />
       <Kinetic at={P + 0.2} dark lines={["THESE MACHINES ARE [[PROTEINS]]"]} size={62} out={cue(1, "for") - 0.1} />
       <Kinetic at={cue(1, "for")} dark lines={["50 YEARS: WHAT DO THEY {{LOOK LIKE?}}"]} accent={CYAN} size={62} out={U - 0.1} />
       <Kinetic at={U + 0.1} dark align="center" y={380} lines={["CRACKING THE", "[[CODE OF LIFE]]"]} size={118} rot={-2} stagger={0.12} />
@@ -70,13 +70,13 @@ export const Scene3: S = () => {
   const TEN = cue(3, "ten"), IF = cue(3, "If"), IN = cue(3, "inside");
   return (
     <Scene dark>
-      <FullPlate src={IMG(3, "levinthal_paradox")} zoom={[1.0, 1.1]} focus={[0.5, 0.45]} scrim={0.15 + 0.5 * ramp(t, IF, 0.6)} />
+      <FullPlate src={IMG(3, "levinthal_paradox")} focus={[0.5, 0.45]} scrim={0.15 + 0.5 * ramp(t, IF, 0.6)} />
       <Kinetic at={0.2} dark lines={["SEQUENCE KNOWN · {{3D SHAPE UNKNOWN}}"]} accent={CYAN} size={58} out={cue(3, "nineteen") - 0.1} />
       <Kinetic at={cue(3, "nineteen")} dark lines={["CYRUS LEVINTHAL, {{1969}}"]} accent={GOLD} size={58} out={TEN - 0.1} />
       {t >= TEN && (
         <div style={{ position: "absolute", left: 0, right: 0, top: 36, display: "flex", justifyContent: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 34, background: "rgba(14,22,30,0.9)", padding: "8px 44px 14px", borderRadius: 14, boxShadow: `0 0 0 2px ${GOLD}66, 0 18px 40px rgba(0,0,0,0.5)` }}>
-            <PowerCounter at={TEN} dur={2.6} to={300} size={124} />
+            <PowerCounter at={TEN} to={300} size={124} />
             <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 46, color: "#F3EFE4", lineHeight: 1.05 }}>POSSIBLE<br />SHAPES</div>
           </div>
         </div>
@@ -105,12 +105,12 @@ export const Scene4: S = () => {
           <Card at={Y - 0.3} accent={CORAL}>
             <DialGauge at={Y} label="TIME PER PROTEIN" value="YEARS" />
             <div style={{ height: 18 }} />
-            <DialGauge at={C} dur={2.2} label="COST PER PROTEIN" value={<Counter at={C} dur={2.2} from={0} to={100000} prefix="$" suffix="+" size={50} color={CORAL} />} />
+            <DialGauge at={C} label="COST PER PROTEIN" value={<Counter at={C} from={0} to={100000} prefix="$" suffix="+" size={50} color={CORAL} />} />
           </Card>
           <Card at={M} accent={CORAL}>
             {label("MAPPED BY 2020")}
             <div style={{ display: "flex", alignItems: "baseline", gap: 14, margin: "6px 0 14px" }}>
-              <Counter at={cue(4, "roughly")} dur={1.8} from={0} to={170000} size={58} />
+              <Counter at={cue(4, "roughly")} from={0} to={170000} size={58} />
               <span style={{ fontFamily: SANS, fontWeight: 800, fontSize: 28, color: "#6B7280" }}>/ 200,000,000+</span>
             </div>
             <ProgressBar at={cue(4, "out")} frac={0.0008} />
@@ -150,7 +150,7 @@ export const Scene6: S = () => {
   const R = cue(6, "It"), N9 = cue(6, "ninety"), SOL = cue(6, "Scientists");
   return (
     <Scene dark>
-      <FullPlate src={IMG(6, "alphafold2_graph")} zoom={[1.0, 1.08]} out={R} scrim={0.15} />
+      <FullPlate src={IMG(6, "alphafold2_graph")} out={R} scrim={0.15} />
       <Kinetic at={0.2} dark lines={["CASP14 · NOV 2020: [[ALPHAFOLD 2]]"]} size={60} out={cue(6, "Powered") - 0.1} />
       <Kinetic at={cue(6, "Powered")} dark lines={["POWERED BY {{ATTENTION}}", "A SPATIAL TRANSFORMER"]} accent={CYAN} size={58} out={R - 0.1} />
       <Kinetic at={R} dark lines={["AMINO ACIDS AS A {{3D GRAPH}}"]} accent={CYAN} size={60} out={N9 - 0.3} />
@@ -178,7 +178,7 @@ export const Scene7: S = () => {
   const orgs: [string, string, string][] = [["BACTERIA", "bacteria", TEAL], ["PARASITES", "malaria", CORAL], ["PLANTS", "crop", EMERALD], ["HUMAN", "human", CYAN]];
   return (
     <Scene dark>
-      <FullPlate src={IMG(7, "protein_universe")} zoom={[1.0, 1.12]} scrim={0.12 + 0.4 * ramp(t, W, 0.6)} />
+      <FullPlate src={IMG(7, "protein_universe")} scrim={0.12 + 0.4 * ramp(t, W, 0.6)} />
       <Kinetic at={0.2} dark lines={["NOT LOCKED {{BEHIND CLOSED DOORS}}"]} accent={CYAN} size={60} out={cue(7, "Partnering") - 0.1} />
       <Kinetic at={cue(7, "Partnering")} dark lines={["DEEPMIND + EMBL-EBI: [[FREE & OPEN]]"]} size={60} out={W - 0.1} />
       <Kinetic at={W} dark lines={["ALPHAFOLD PROTEIN {{STRUCTURE DATABASE}}"]} accent={CYAN} size={60} out={WH - 0.1} />
@@ -186,7 +186,7 @@ export const Scene7: S = () => {
       <Split top={250} height={360}>
         <Col w="100%">
           <Card at={W + 0.2} dark accent={GOLD} width="auto" style={{ textAlign: "center", padding: "26px 60px" }}>
-            <Counter at={cue(7, "two") - 1.6} dur={2.4} from={170000} to={200000000} log size={124} color={GOLD} suffix="+" />
+            <Counter at={cue(7, "two") - 1.6} from={170000} to={200000000} log size={124} color={GOLD} suffix="+" />
             {label("PROTEIN STRUCTURES · OPEN-SOURCED", "#CFE3F0")}
           </Card>
         </Col>
@@ -214,7 +214,7 @@ export const Scene8: S = () => {
           {t >= N - 0.4 && (
             <div style={{ width: "100%", boxSizing: "border-box", background: "#F7F1DE", padding: "26px 34px 30px", boxShadow: "0 0 0 6px #FFFFFF, 0 18px 36px rgba(0,0,0,0.25)", transform: `translateX(${(1 - Math.min(1, clip)) * 800}px) rotate(${1.5 + (1 - Math.min(1, clip)) * 8}deg)`, fontFamily: SERIF, color: INK }}>
               <div style={{ display: "flex", justifyContent: "space-between", borderBottom: `3px double ${INK}`, paddingBottom: 8, fontFamily: SANS, fontWeight: 800, fontSize: 18, letterSpacing: 4 }}><span>STOCKHOLM</span><span>OCTOBER 2024</span></div>
-              <div style={{ fontWeight: 700, fontSize: 52, lineHeight: 1.1, margin: "16px 0 8px" }}><HighlighterSweep at={N + 0.2} dur={0.8}>Nobel Prize</HighlighterSweep> in Chemistry</div>
+              <div style={{ fontWeight: 700, fontSize: 52, lineHeight: 1.1, margin: "16px 0 8px" }}><HighlighterSweep at={N + 0.2}>Nobel Prize</HighlighterSweep> in Chemistry</div>
               {[[H, "Demis Hassabis & John Jumper", "for AlphaFold: protein structure prediction"], [BK, "David Baker", "for computational protein design"]].map(([at, who, why], i) => (
                 <div key={i} style={{ marginTop: 18, paddingTop: 14, borderTop: "1px solid #CFC5AE", opacity: clamp01(((t - (at as number)) * 4)), transform: `translateY(${(1 - clamp01((t - (at as number)) * 3)) * 16}px)` }}>
                   <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 34 }}>{who as string}</div>
@@ -230,11 +230,10 @@ export const Scene8: S = () => {
 };
 
 /* 9 · AlphaFold 3: molecules docking together */
-export const Scene9: S = () => {
+export const Scene9: S = ({ dur }) => {
   const { t } = useT();
   const IN = cue(9, "In", 1), AF = cue(9, "AlphaFold"), DK = cue(9, "dock");
-  const k = 1.02 + 0.08 * clamp01((t - IN) / 30);
-  const [px, py] = plateAt(0.53, 0.48, k);
+  const [px, py] = plateAt(0.53, 0.48, plateMotion(t, IN, dur, IMG(9, "alphafold3_docking")));
   const parts: [string, string, string][] = [["DNA", "D", CYAN], ["RNA", "R", TEAL], ["ENZYMES", "enzymes", "#6366F1"], ["DRUG MOLECULES", "drug", GOLD]];
   return (
     <Scene dark>
@@ -248,7 +247,7 @@ export const Scene9: S = () => {
           </Split>
         </AbsoluteFill>
       )}
-      <FullPlate src={IMG(9, "alphafold3_docking")} from={IN} zoom={[1.02, 1.1]} scrim={0.12} />
+      <FullPlate src={IMG(9, "alphafold3_docking")} from={IN} scrim={0.12} />
       {t >= IN && <>
         <Kinetic at={IN + 0.1} dark lines={["2024 · DEEPMIND + ISOMORPHIC LABS"]} size={52} out={AF - 0.1} />
         <Kinetic at={AF} dark lines={["[[ALPHAFOLD 3]] · DNA • RNA • DRUGS", "ATOMIC INTERACTION PREDICTION"]} size={54} />
@@ -326,10 +325,11 @@ export const Scene13: S = ({ dur }) => {
   const fadeAt = dur - 3.5;
   const ui = 1 - ramp(t, fadeAt - 0.4, 0.4);
   const rise = ramp(t, 0.3, dur - 4);
-  const end = fadeAt + 1.2;
+  const end = fadeAt + 0.8; // Like & Subscribe card (dur includes the 1-second fade-out buffer)
+  const black = ramp(t, dur - 0.7, 0.67); // fade to black inside the final-second buffer
   return (
     <Scene dark hideLogo={end - 0.3}>
-      <FullPlate src={IMG(13, "writing_code_of_life")} zoom={[1.0, 1.1]} focus={[0.45, 0.55]} scrim={0.15 + 0.45 * ramp(t, fadeAt - 0.4, 0.6)} />
+      <FullPlate src={IMG(13, "writing_code_of_life")} focus={[0.45, 0.55]} scrim={0.15 + 0.45 * ramp(t, fadeAt - 0.4, 0.6)} />
       <AbsoluteFill style={{ opacity: ui }}>
         <div style={{ position: "absolute", left: 1040, top: 300 + (1 - rise) * 260, opacity: ramp(t, 0.3, 1) }}>
           <ProteinRibbon3D width={760} height={560} progress={0.25 + 0.75 * rise} rotY={t * 0.35} glow />
@@ -353,6 +353,7 @@ export const Scene13: S = ({ dur }) => {
           </div>
         </div>
       )}
+      {black > 0 && <AbsoluteFill style={{ background: "#000", opacity: black, zIndex: 60 }} />}
     </Scene>
   );
 };

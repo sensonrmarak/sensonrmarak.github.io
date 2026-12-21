@@ -1,8 +1,8 @@
 import React from "react";
-import { CARD, GOLD, INK, SANS, SERIF, SNAP, clamp01, ramp, useT } from "./theme";
+import { CARD, GOLD, GROW, INK, SANS, SERIF, SNAP, clamp01, ramp, useT } from "./theme";
 
 /** golden highlighter that sweeps left → right behind its text */
-export const HighlighterSweep: React.FC<{ at: number; dur?: number; color?: string; children: React.ReactNode }> = ({ at, dur = 0.5, color = GOLD, children }) => {
+export const HighlighterSweep: React.FC<{ at: number; dur?: number; color?: string; children: React.ReactNode }> = ({ at, dur = GROW, color = GOLD, children }) => {
   const { t } = useT();
   const p = ramp(t, at, dur);
   return (

@@ -1,5 +1,7 @@
 import React from "react";
-import { CARD, CORAL, CYAN, GOLD, INK, SANS, SERIF, SNAP, TEAL, clamp01, ramp, useT } from "./theme";
+import { CARD, CORAL, CYAN, GOLD, GROW, INK, SANS, SERIF, SNAP, TEAL, clamp01, ramp, useT } from "./theme";
+
+/* every chart / counter grows 0 → 100 % over the first 45 frames (GROW = 1.5 s) of its appearance */
 
 /* All widgets are normal blocks with explicit sizes, so they drop into flex columns and never overlap. */
 
@@ -18,7 +20,7 @@ export const Card: React.FC<{ at: number; width?: number | string; dark?: boolea
 };
 
 /** number that rolls from → to (exponential easing so big jumps feel explosive) */
-export const Counter: React.FC<{ at: number; dur: number; from: number; to: number; size?: number; color?: string; suffix?: string; prefix?: string; log?: boolean }> = ({ at, dur, from, to, size = 96, color = INK, suffix = "", prefix = "", log }) => {
+export const Counter: React.FC<{ at: number; dur?: number; from: number; to: number; size?: number; color?: string; suffix?: string; prefix?: string; log?: boolean }> = ({ at, dur = GROW, from, to, size = 96, color = INK, suffix = "", prefix = "", log }) => {
   const { t } = useT();
   const p = ramp(t, at, dur);
   const v = log ? Math.exp(Math.log(Math.max(1, from)) + (Math.log(to) - Math.log(Math.max(1, from))) * p) : from + (to - from) * p;
@@ -26,7 +28,7 @@ export const Counter: React.FC<{ at: number; dur: number; from: number; to: numb
 };
 
 /** 10^N exponent counter */
-export const PowerCounter: React.FC<{ at: number; dur: number; to: number; size?: number; color?: string }> = ({ at, dur, to, size = 150, color = GOLD }) => {
+export const PowerCounter: React.FC<{ at: number; dur?: number; to: number; size?: number; color?: string }> = ({ at, dur = GROW, to, size = 150, color = GOLD }) => {
   const { t } = useT();
   const p = ramp(t, at, dur);
   const n = Math.round(Math.pow(p, 0.7) * to);
@@ -38,7 +40,7 @@ export const PowerCounter: React.FC<{ at: number; dur: number; to: number; size?
 };
 
 /** semicircle dial: needle sweeps to p of full scale */
-export const DialGauge: React.FC<{ at: number; dur?: number; label: string; value: React.ReactNode; color?: string; to?: number }> = ({ at, dur = 2, label, value, color = CORAL, to = 0.92 }) => {
+export const DialGauge: React.FC<{ at: number; dur?: number; label: string; value: React.ReactNode; color?: string; to?: number }> = ({ at, dur = GROW, label, value, color = CORAL, to = 0.92 }) => {
   const { t } = useT();
   const p = ramp(t, at, dur) * to;
   const r = 78, cx = 95, cy = 92, a = Math.PI * (1 - p);
@@ -60,7 +62,7 @@ export const DialGauge: React.FC<{ at: number; dur?: number; label: string; valu
 };
 
 /** progress bar that crawls to a tiny fraction and stalls */
-export const ProgressBar: React.FC<{ at: number; frac: number; dur?: number; color?: string; dark?: boolean }> = ({ at, frac, dur = 1.6, color = CORAL, dark }) => {
+export const ProgressBar: React.FC<{ at: number; frac: number; dur?: number; color?: string; dark?: boolean }> = ({ at, frac, dur = GROW, color = CORAL, dark }) => {
   const { t } = useT();
   const p = ramp(t, at, dur);
   const stall = p >= 1 ? Math.sin(t * 9) * 0.0012 : 0;
@@ -80,7 +82,7 @@ export const CaspChart: React.FC<{ at: number; markAt: number; width: number; he
   const y = (v: number) => B - ((B - T) * v) / 100;
   const bw = (R - L) / 14 - 10;
   const xOf = (i: number) => L + 10 + i * ((R - L) / 14);
-  const line40 = ramp(t, at + 0.2, 0.8);
+  const line40 = ramp(t, at + 0.5, 1.0);
   const m = sp(markAt, SNAP);
   return (
     <svg width={width} height={height} style={{ display: "block", overflow: "visible" }}>
@@ -92,7 +94,7 @@ export const CaspChart: React.FC<{ at: number; markAt: number; width: number; he
       ))}
       <text x={L - 60} y={T - 8} fontFamily={SANS} fontWeight={800} fontSize={18} letterSpacing={3} fill="#6B7280">GDT SCORE</text>
       {CASP.map(([yr, v], i) => {
-        const p = clamp01((t - at - i * 0.12) / 0.5), h = (B - y(v)) * (1 - Math.pow(1 - p, 3));
+        const p = clamp01((t - at - i * 0.08) / 0.6), h = (B - y(v)) * (1 - Math.pow(1 - p, 3));
         return (
           <g key={yr}>
             <rect x={xOf(i)} y={B - h} width={bw} height={h} fill="#B9B1A0" stroke="#FFFFFF" strokeWidth={3} />
@@ -105,7 +107,7 @@ export const CaspChart: React.FC<{ at: number; markAt: number; width: number; he
         <text x={L + 12} y={y(40) - 14} fontFamily={SANS} fontWeight={900} fontSize={26} fill={CORAL} opacity={line40}>STUCK BELOW 40</text>
       </>}
       {m > 0 && (() => {
-        const i = 12.6, h = (B - y(58)) * Math.min(1, m);
+        const i = 12.6, mm = ramp(t, markAt, GROW), h = (B - y(58)) * (1 - Math.pow(1 - mm, 3));
         return (
           <g>
             <rect x={xOf(i)} y={B - h} width={bw + 18} height={h} fill={CYAN} stroke="#FFFFFF" strokeWidth={3} />
@@ -122,9 +124,9 @@ export const CaspChart: React.FC<{ at: number; markAt: number; width: number; he
 /** dramatic vertical score bar with the lab-accuracy line */
 export const ScoreBar: React.FC<{ at: number; value: number; width: number; height: number; color?: string }> = ({ at, value, width, height, color = CYAN }) => {
   const { t, sp } = useT();
-  const p = sp(at, { mass: 0.9, damping: 13, stiffness: 120 });
+  const g = ramp(t, at, GROW), p = 1 - Math.pow(1 - g, 3);
   const B = height - 50, T = 70, y = (v: number) => B - ((B - T) * v) / 100;
-  const v = value * Math.min(1.04, p);
+  const v = value * p;
   const bx = width / 2 - 75;
   return (
     <svg width={width} height={height} style={{ display: "block", overflow: "visible" }}>
