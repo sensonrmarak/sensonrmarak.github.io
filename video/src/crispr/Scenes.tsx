@@ -44,9 +44,8 @@ const Step: React.FC<{ at: number; n: string; title: string; sub?: string; color
   return (
     <Pop at={at}>
       <div style={{ display: "flex", alignItems: "center", gap: 18, position: "relative" }}>
-        <div style={{ flex: "0 0 58px", height: 58, borderRadius: "50%", background: color, color: "#FFFFFF", fontFamily: SANS, fontWeight: 900, fontSize: 30, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 0 5px #FFFFFF, 0 8px 16px rgba(24,34,47,0.25)" }}>{n}</div>
+        <div style={{ flex: "0 0 58px", height: 58, borderRadius: "50%", background: color, color: "#FFFFFF", fontFamily: SANS, fontWeight: 900, fontSize: 30, display: "flex", alignItems: "center", justifyContent: "center", position: "relative", boxShadow: "0 0 0 5px #FFFFFF, 0 8px 16px rgba(24,34,47,0.25)" }}>{n}{link && <svg width={20} height={34} style={{ position: "absolute", left: 19, top: 62, overflow: "visible" }}><path d="M10 0 L10 26" stroke={INK} strokeWidth={4} strokeLinecap="round" strokeDasharray={26} strokeDashoffset={26 * (1 - d)} />{d >= 1 && <path d="M3 20 L10 28 L17 20" fill="none" stroke={INK} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />}</svg>}</div>
         <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 31, color: INK, lineHeight: 1.08 }}>{title}</div>{sub && <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 21, color: MUTED, marginTop: 3 }}>{sub}</div>}</div>
-        {link && <svg width={20} height={34} style={{ position: "absolute", left: 19, top: 62, overflow: "visible" }}><path d="M10 0 L10 26" stroke={INK} strokeWidth={4} strokeLinecap="round" strokeDasharray={26} strokeDashoffset={26 * (1 - d)} />{d >= 1 && <path d="M3 20 L10 28 L17 20" fill="none" stroke={INK} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />}</svg>}
       </div>
     </Pop>
   );
@@ -227,7 +226,7 @@ export const Scene6: S = ({ dur }) => {
     <Stamp at={k.healthy} color={EMERALD} title="HEALTHY OXYGEN FLOW" size={34} />
   </>} side={<>
     <Stamp at={s.infused} color={TEAL} title="EDITED CELLS INFUSED BACK" size={30} />
-    <Stamp at={s.vanished} color={EMERALD} title="PAIN CRISES: GONE ✓" sub="functionally cured" size={32} />
+    <Stamp at={s.vanished} color={EMERALD} title={"PAIN CRISES: GONE\u00a0✓"} sub="functionally cured" size={32} />
   </>} />;
 };
 
@@ -254,8 +253,8 @@ export const Scene7: S = ({ dur }) => {
   </>} overlay={t >= s.risk + 0.3 && t < dur - 0.2 ? (
     <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
       {/* coral pointer from the warning to the double-strand break on the card */}
-      <path d="M1500 420 C 1380 380, 1180 420, 1060 520" fill="none" stroke={CORAL} strokeWidth={7} strokeLinecap="round" strokeDasharray={520} strokeDashoffset={520 * (1 - d)} />
-      {d >= 1 && <path d="M1066 494 L1058 524 L1088 520" fill="none" stroke={CORAL} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />}
+      <path d="M1456 420 C 1380 370, 1150 400, 1000 500" fill="none" stroke={CORAL} strokeWidth={7} strokeLinecap="round" strokeDasharray={520} strokeDashoffset={520 * (1 - d)} />
+      {d >= 1 && <path d="M1006 472 L996 503 L1028 501" fill="none" stroke={CORAL} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />}
     </svg>
   ) : null} />;
 };
@@ -315,14 +314,14 @@ const Gauge: React.FC<{ at: number; to: number }> = ({ at, to }) => {
   return (
     <Pop at={at}>
       <div style={{ background: "#FBF9F3", borderRadius: 16, padding: "18px 14px 20px", boxShadow: "0 0 0 6px #FFFFFF, 0 18px 34px rgba(24,34,47,0.2)", textAlign: "center" }}>
-        <svg width={340} height={180}>
+        <svg viewBox="0 0 340 180" style={{ display: "block", width: "100%", height: "auto" }}>
           <path d={arc(Math.PI, 0)} fill="none" stroke="#E4DDCB" strokeWidth={30} />
           {p > 0.002 && <path d={arc(Math.PI, a)} fill="none" stroke={TEAL} strokeWidth={30} />}
           <line x1={cx} y1={cy} x2={cx + Math.cos(a) * (r - 22)} y2={cy - Math.sin(a) * (r - 22)} stroke={INK} strokeWidth={7} strokeLinecap="round" />
           <circle cx={cx} cy={cy} r={13} fill={INK} />
         </svg>
-        <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 84, color: TEAL, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{Math.round(p * 100)}%</div>
-        <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 24, color: INK, marginTop: 6, lineHeight: 1.15 }}>OF KNOWN DISEASE-CAUSING<br />HUMAN MUTATIONS</div>
+        <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 80, color: TEAL, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{Math.round(p * 100)}%</div>
+        <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 24, color: INK, marginTop: 6, lineHeight: 1.15 }}>OF KNOWN<br />DISEASE&#8209;CAUSING<br />HUMAN MUTATIONS</div>
       </div>
     </Pop>
   );

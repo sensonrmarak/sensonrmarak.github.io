@@ -16,7 +16,7 @@ import { GOLD, IMG, INK, SANS, TEAL, clamp01, ramp, useT } from "./theme";
  *  P2/P3 card    centre (620,470) · scale 0.82 → x 261–979, y 265–675
  *  P3 slot       x 261–979, y 705–875   sticker / callout seal + label, arrow draws up into the card
  *  right column  x 1027–1745, y 230–900 (flex row: 718 px card lane · gap 48 · column)
- *  P4 card       centre (960,560) · scale 1.18 → x 443–1477, y 265–855;  side margin x 1500–1820 (z 55), y 250–850
+ *  P4 card       centre (920,560) · scale 1.18 → x 403–1437, y 265–855;  side margin x 1468–1760 (z 55), y 250–850
  *  corner helix  x 40–380, y 800–940 · logo: x ≥ 1746, y ≥ 912
  *
  * CSS 3D pop-up diorama: everything sits on a preserve-3d stage under perspective 1200px. The camera drifts
@@ -24,7 +24,7 @@ import { GOLD, IMG, INK, SANS, TEAL, clamp01, ramp, useT } from "./theme";
  *  grid paper −140 · column +20 · card +50 · arrows +70 · headlines +70 · side stamps +90 · stickers +120
  * so nearer layers parallax against the desk, and every drop shadow is offset by the camera angle.
  * ──────────────────────────────────────────────────────────────────────────────────────────────── */
-const POS = { p1: { x: 960, y: 560, s: 1 }, p2: { x: 620, y: 470, s: 0.82 }, p4: { x: 960, y: 560, s: 1.18 } };
+const POS = { p1: { x: 960, y: 560, s: 1 }, p2: { x: 620, y: 470, s: 0.82 }, p4: { x: 920, y: 560, s: 1.18 } };
 const LANE_L = 261, LANE_W = 718, COL_TOP = 230, COL_H = 670, SLOT_TOP = 705, SLOT_H = 170;
 const FLY = { mass: 0.6, damping: 10, stiffness: 200 }; // evidence-card physics
 const GLIDE = { mass: 1, damping: 18, stiffness: 110 };
@@ -99,7 +99,7 @@ export const Stage: React.FC<{ n: number; dur: number; builder?: React.ReactNode
         {/* the evidence card */}
         <Z z={50}>
           <EvidenceCard src={src} x={pos.x + (1 - Math.min(1, fly)) * off[0]} y={pos.y + bob + (1 - Math.min(1, fly)) * off[1]} s={pos.s} tilt={tilt} opacity={clamp01(fly * 3) * ui}
-            shadow={cam.shadow} motion={plateMotion(t, 0, dur, src)} zoom={1 + 0.15 * s4} focus={P.focus} t={t} reticleAt={p4 < 90 ? p4 + 0.3 : undefined} />
+            shadow={cam.shadow} motion={plateMotion(t, 0, dur, src)} zoom={1 + 0.15 * s4} focus={P.focus} t={t} reticleAt={p4 < 90 && P.ring !== false ? p4 + 0.3 : undefined} />
         </Z>
 
         {/* P3: sticker / callout seal + label; a curved arrow draws itself up into the card */}
@@ -130,7 +130,7 @@ export const Stage: React.FC<{ n: number; dur: number; builder?: React.ReactNode
         {/* P4: side stamps in the free right margin + the SVG helix in the corner */}
         {p4 < 90 && t >= p4 && side && (
           <Z z={55} opacity={ramp(t, p4, 0.4) * ui}>
-            <div style={{ position: "absolute", left: 1500, top: 250, width: 300, height: 600, display: "flex", flexDirection: "column", justifyContent: "center", gap: 22 }}>{side}</div>
+            <div style={{ position: "absolute", left: 1468, top: 250, width: 292, height: 600, display: "flex", flexDirection: "column", justifyContent: "center", gap: 22 }}>{side}</div>
           </Z>
         )}
         {p4 < 90 && (

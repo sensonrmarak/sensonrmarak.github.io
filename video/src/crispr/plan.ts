@@ -17,6 +17,7 @@ export type Head = { at: number; text: string };
 export type Plan = {
   img: string; // file stem in public/crispr/img
   focus: [number, number]; // subject inside the image (0–1) for the punch-in + reticle
+  ring?: boolean; // false = no gold target ring in P4 (images without a single subject)
   from: "bottom" | "left" | "right";
   layout?: "stage" | "panels" | "finale";
   p2?: number; p3?: number; p4?: number; // phase overrides (p4 ≥ 90 = no punch-in)
@@ -34,7 +35,7 @@ const TEAL = "#0F766E", CORAL = "#DC2626", GOLD = "#C99A06";
 
 export const PLANS: Plan[] = [
   /* 1 · the 3-billion-letter instruction manual */ {
-    img: "scene_1_dna_instruction_manual", focus: [0.5, 0.42], from: "bottom",
+    img: "scene_1_dna_instruction_manual", focus: [0.52, 0.41], from: "bottom",
     heads: [
       { at: 0, text: "THE [[3-BILLION-LETTER]] CODE OF LIFE" },
       { at: s1("Written"), text: "AN ALPHABET OF JUST {{FOUR LETTERS}}" },
@@ -48,7 +49,7 @@ export const PLANS: Plan[] = [
     callout: { label: "AN INSTRUCTION MANUAL IN EVERY CELL", color: TEAL },
   },
   /* 2 · one letter can break it */ {
-    img: "scene_2_single_letter_typo", focus: [0.47, 0.5], from: "left",
+    img: "scene_2_single_letter_typo", focus: [0.495, 0.51], from: "left",
     heads: [
       { at: 0, text: "HOW [[FRAGILE]] IS THE CODE?" },
       { at: s2("Out"), text: "3 BILLION LETTERS · {{ONE TYPO}}" },
@@ -61,7 +62,7 @@ export const PLANS: Plan[] = [
     callout: { label: "1 LETTER OUT OF 3,000,000,000", color: CORAL },
   },
   /* 3 · a bacterial immune memory */ {
-    img: "scene_3_bacterial_defense", focus: [0.46, 0.47], from: "right",
+    img: "scene_3_bacterial_defense", focus: [0.54, 0.46], from: "right",
     heads: [
       { at: 0, text: "THE BREAKTHROUGH CAME FROM [[YOGURT]]" },
       { at: s3("In"), text: "LATE 2000s: {{STRANGE REPEATS}}" },
@@ -98,7 +99,7 @@ export const PLANS: Plan[] = [
     callout: { label: "CUT → THE CELL STITCHES IT BACK", color: TEAL },
   },
   /* 6 · Victoria Gray */ {
-    img: "scene_6_sickle_cell_transformation", focus: [0.73, 0.5], from: "right", p3: s6("starve"), p4: 30.5,
+    img: "scene_6_sickle_cell_transformation", focus: [0.74, 0.555], from: "right", p3: s6("starve"), p4: 30.5,
     heads: [
       { at: 0, text: "2019: VICTORIA GRAY’S [[HISTORIC RECOVERY]]" },
       { at: s6("Born"), text: "SEVERE [[SICKLE CELL DISEASE]]" },
@@ -112,7 +113,7 @@ export const PLANS: Plan[] = [
     callout: { label: "CRESCENT CELLS STARVE ORGANS", color: CORAL },
   },
   /* 7 · Casgevy, and the limits of scissors */ {
-    img: "scene_7_double_strand_break", focus: [0.47, 0.44], from: "bottom",
+    img: "scene_7_double_strand_break", focus: [0.49, 0.49], from: "bottom",
     heads: [
       { at: 0, text: "[[2023]]: CASGEVY APPROVED" },
       { at: s7("world"), text: "THE {{FIRST CRISPR MEDICINE}}" },
@@ -125,7 +126,7 @@ export const PLANS: Plan[] = [
     callout: { label: "APPROVED IN THE UK + THE US", color: TEAL },
   },
   /* 8 · base editing: pencil and eraser */ {
-    img: "scene_8_base_editing_pencil", focus: [0.5, 0.46], from: "left", p3: s8("pencil"), p4: 28.6,
+    img: "scene_8_base_editing_pencil", focus: [0.516, 0.51], from: "left", p3: s8("pencil"), p4: 28.6,
     heads: [
       { at: 0, text: "[[BASE EDITING]]: PENCIL & ERASER (NO DNA CUTS)" },
       { at: s8("Instead"), text: "NO MORE {{CHOPPING THE LADDER}}" },
@@ -139,7 +140,7 @@ export const PLANS: Plan[] = [
     sticker: { name: "pencil_eraser", label: "BASE EDITOR = PENCIL & ERASER" },
   },
   /* 9 · Alyssa */ {
-    img: "scene_9_car_t_cell_therapy", focus: [0.5, 0.47], from: "right", p4: 27.6,
+    img: "scene_9_car_t_cell_therapy", focus: [0.5, 0.5], from: "right", p4: 27.6,
     heads: [
       { at: 0, text: "2022: ALYSSA’S [[BASE-EDITED LEUKEMIA CURE]]" },
       { at: s9("thirteen"), text: "{{13 YEARS OLD}} · FIRST IN THE WORLD" },
@@ -153,7 +154,7 @@ export const PLANS: Plan[] = [
     callout: { label: "THE WORLD’S FIRST BASE-EDITED CELL THERAPY", color: TEAL },
   },
   /* 10 · prime editing */ {
-    img: "scene_10_prime_editing_word_processor", focus: [0.55, 0.5], from: "bottom", p4: 21.3,
+    img: "scene_10_prime_editing_word_processor", focus: [0.61, 0.5], from: "bottom", p4: 21.3,
     heads: [
       { at: 0, text: "[[PRIME EDITING]]: GENOMIC SEARCH & REPLACE" },
       { at: s10("essentially"), text: "A {{WORD PROCESSOR}} FOR DNA" },
@@ -175,7 +176,7 @@ export const PLANS: Plan[] = [
     t: { b1: s11("cholesterol"), b2: s11("vision"), b3: s11("drought") },
   },
   /* 12 · delivery, price, ethics */ {
-    img: "scene_12_delivery_and_ethics", focus: [0.5, 0.48], from: "right", p3: s12("major"), p4: 18.2,
+    img: "scene_12_delivery_and_ethics", focus: [0.5, 0.48], ring: false, from: "right", p3: s12("major"), p4: 18.2,
     heads: [
       { at: 0, text: "PROFOUND [[CHALLENGES]] AHEAD" },
       { at: s12("Delivering"), text: "CHALLENGE 1: {{ORGAN DELIVERY}}" },

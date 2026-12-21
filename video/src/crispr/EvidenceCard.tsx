@@ -18,7 +18,7 @@ export const EvidenceCard: React.FC<{
         boxShadow: `${shadow[0].toFixed(1)}px ${(22 + shadow[1]).toFixed(1)}px 55px rgba(24,34,47,0.22), ${(shadow[0] * 0.4).toFixed(1)}px ${(6 + shadow[1] * 0.4).toFixed(1)}px 14px rgba(24,34,47,0.12)` }}>
         <Img src={src} style={{ width: CARD_W, height: CARD_H, objectFit: "cover", transform: `translate(${(m.tx * CARD_W) / 1920}px, ${(m.ty * CARD_W) / 1920}px) scale(${m.k * zoom})`, transformOrigin: `${fu * 100}% ${fv * 100}%` }} />
         {reticleAt !== undefined && t >= reticleAt && (() => {
-          const d = ramp(t, reticleAt, 0.7), pulse = ((t - reticleAt) % 1.6) / 1.6, cx = fu * CARD_W, cy = fv * CARD_H;
+          const d = ramp(t, reticleAt, 0.7), pulse = ((t - reticleAt) % 1.6) / 1.6, cx = fu * CARD_W + (m.tx * CARD_W) / 1920, cy = fv * CARD_H + (m.ty * CARD_W) / 1920; // rides the photo's pan, so it stays on the subject
           return (
             <svg width={CARD_W} height={CARD_H} style={{ position: "absolute", inset: 0 }}>
               <circle cx={cx} cy={cy} r={64} fill="none" stroke={GOLD} strokeWidth={5} strokeDasharray={402} strokeDashoffset={402 * (1 - d)} transform={`rotate(-90 ${cx} ${cy})`} />
