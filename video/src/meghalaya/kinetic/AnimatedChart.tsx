@@ -129,10 +129,12 @@ export const LifespanBars: React.FC<{ x: number; y: number; h: number; concreteA
         {/* concrete */}
         <g transform={`translate(${shake} 0)`}>
           <rect x={bx1} y={y - hc} width={bw} height={hc} fill="#9C9A94" stroke={RUST} strokeWidth={5} />
-          {crack > 0 && <path d={`M${bx1 + 20} ${y - hc} L${bx1 + 70} ${y - hc + 40 * crack} L${bx1 + 50} ${y - hc + 80 * crack} L${bx1 + 110} ${y - hc + 120 * crack} L${bx1 + 95} ${y - hc + 160 * crack}`} fill="none" stroke={RUST} strokeWidth={6} strokeLinejoin="round" />}
+          <clipPath id="concreteClip"><rect x={bx1} y={y - hc} width={bw} height={hc} /></clipPath>
+          {/* the crack and falling chips stay inside the bar, clear of the axis and the CONCRETE label */}
+          {crack > 0 && <path clipPath="url(#concreteClip)" d={`M${bx1 + 45} ${y - hc} L${bx1 + 85} ${y - hc + hc * 0.3 * crack} L${bx1 + 68} ${y - hc + hc * 0.55 * crack} L${bx1 + 120} ${y - hc + hc * 0.8 * crack} L${bx1 + 108} ${y - hc + (hc - 2) * crack}`} fill="none" stroke={RUST} strokeWidth={5} strokeLinejoin="round" />}
           {crack > 0 && [0, 1, 2, 3, 4].map((i) => {
             const k = clamp01((t - crackAt - i * 0.05) / 0.9);
-            return <rect key={i} x={bx1 + 30 + i * 30 + k * (i - 2) * 30} y={y - hc + k * k * hc} width={14} height={14} fill="#8D8B85" opacity={1 - k} transform={`rotate(${k * 200 * (i % 2 ? 1 : -1)} ${bx1 + 37 + i * 30} ${y - hc + 7})`} />;
+            return <rect key={i} clipPath="url(#concreteClip)" x={bx1 + 30 + i * 30} y={y - hc + k * (hc - 14)} width={12} height={12} fill="#6F6D68" opacity={1 - k} />;
           })}
         </g>
         {/* living roots */}
@@ -143,9 +145,9 @@ export const LifespanBars: React.FC<{ x: number; y: number; h: number; concreteA
           return <ellipse key={i} cx={bx2 + bw / 2 + Math.cos(a) * 160 * k} cy={y - hr - 10 + Math.sin(a) * 110 * k + k * k * 60} rx={16} ry={7} fill={i % 2 ? "#7BC48F" : YELLOW} opacity={1 - k} transform={`rotate(${a * 57} ${bx2 + bw / 2 + Math.cos(a) * 160 * k} ${y - hr - 10 + Math.sin(a) * 110 * k})`} />;
         })}
       </svg>
-      <div style={{ position: "absolute", left: bx1 - 40, width: bw + 80, top: y + 18, textAlign: "center", fontFamily: SANS, fontWeight: 900, fontSize: 32, color: RUST }}>CONCRETE</div>
+      <div style={{ position: "absolute", left: bx1 - 40, width: bw + 80, top: y + 22, textAlign: "center", fontFamily: SANS, fontWeight: 900, fontSize: 32, color: RUST }}>CONCRETE</div>
       <div style={{ position: "absolute", left: bx2 - 60, width: bw + 120, top: y + 18, textAlign: "center", fontFamily: SERIF, fontWeight: 700, fontStyle: "italic", fontSize: 34, color: EMERALD }}>Jingkieng Jri</div>
-      {pc > 0.98 && <div style={{ position: "absolute", left: bx1 - 30, width: bw + 60, top: y - hc - 70, textAlign: "center", fontFamily: SANS, fontWeight: 900, fontSize: 40, color: RUST, transform: `scale(${0.6 + 0.4 * crack})` }}>50–75 YRS</div>}
+      {pc > 0.98 && <div style={{ position: "absolute", left: bx1 - 30, width: bw + 60, top: y - hc - 62, textAlign: "center", fontFamily: SANS, fontWeight: 900, fontSize: 36, color: RUST, transform: `scale(${0.6 + 0.4 * crack})` }}>50–75 YRS</div>}
       {pr > 0.3 && <div style={{ position: "absolute", left: bx2 - 60, width: bw + 120, top: y - hr - 84, textAlign: "center", fontFamily: SANS, fontWeight: 900, fontSize: 52, color: INK, transform: `scale(${Math.min(1.15, pr)})` }}><HighlighterSweep at={rootsAt + 0.7}>500+ YRS</HighlighterSweep></div>}
     </div>
   );
