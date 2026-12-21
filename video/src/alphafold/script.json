@@ -1,0 +1,103 @@
+{
+ "title": "How AlphaFold & AI Cracked the 'Code of Life'",
+ "voice": "am_fenrir",
+ "speed": 0.95,
+ "spoken": {
+  "CASP14": "Kasp fourteen",
+  "CASP": "Kasp",
+  "AlphaFold 2": "AlphaFold two",
+  "AlphaFold 3": "AlphaFold three",
+  "1969": "nineteen sixty-nine",
+  "1994": "nineteen ninety-four",
+  "2018": "twenty eighteen",
+  "2020": "twenty twenty",
+  "2024": "twenty twenty-four",
+  "3D": "three-D",
+  "1D": "one-D",
+  "RFdiffusion": "R F diffusion",
+  "ProteinMPNN": "protein M P N N",
+  "Hassabis": "Ha-sah-biss",
+  "Levinthal": "Levin-thahl",
+  "Insilico": "In-silly-co",
+  "'de novo'": "day no-vo",
+  "cryo-electron": "cry-oh electron",
+  "PhD": "P H D",
+  "DNA": "D N A",
+  "RNA": "R N A",
+  "AI-designed": "A I designed",
+  "AI-Designed": "A I designed",
+  "AI drug": "A I drug",
+  "AI image": "A I image",
+  "AI system": "A I system",
+  "AI models": "A I models",
+  "AI understands": "A I understands",
+  "AI dramatically": "A I dramatically"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "title": "The Code of Life",
+   "text": "Inside every single cell of your body, millions of microscopic machines are working right now to keep you alive. They carry oxygen in your blood, digest your food, fight off deadly viruses, and fire signals across your brain. These machines are called proteins—and for fifty years, biology’s greatest unsolved mystery was figuring out what they actually look like. Until an artificial intelligence system did in a few minutes what used to take scientists an entire PhD."
+  },
+  {
+   "n": 2,
+   "title": "From 1D String to 3D Shape",
+   "text": "Every protein starts out as a flat, one-dimensional string of chemical building blocks called amino acids—there are twenty different kinds, arranged like letters in a molecular sentence. Yet a flat ribbon of amino acids can’t do anything on its own. Within fractions of a second, physical forces twist, bend, and snap that string into an intricate three-dimensional origami sculpture. And in biology, shape is everything: a protein’s 3D shape determines what it can grab onto, what chemical reactions it triggers, and what happens when it breaks."
+  },
+  {
+   "n": 3,
+   "title": "Levinthal's Paradox",
+   "text": "For decades, scientists knew the 1D genetic sequence of millions of proteins, yet predicting their final 3D shape was virtually impossible. In 1969, molecular biologist Cyrus Levinthal calculated that a single average protein could theoretically fold into ten to the power of three hundred different shapes. If you tried to check every possible configuration one by one, it would take longer than the current age of the universe—yet inside your cells, a protein finds its exact functional shape in milliseconds."
+  },
+  {
+   "n": 4,
+   "title": "The Lab Bottleneck",
+   "text": "Without a reliable way to predict protein shapes on a computer, biologists had to map them physically in a lab using X-ray crystallography or cryo-electron microscopy. Each protein was a grueling puzzle—often taking years of trial and error and costing over a hundred thousand dollars just to map a single molecule. By 2020, humanity had mapped roughly one hundred and seventy thousand proteins, out of more than two hundred million known to science."
+  },
+  {
+   "n": 5,
+   "title": "The Protein Olympics (CASP)",
+   "text": "Every two years since 1994, computational biologists held a global competition called CASP—the Critical Assessment of Protein Structure Prediction—to test who could predict newly discovered protein shapes purely from their amino acid sequence. For twenty-four years, progress crawled forward at a snail's pace, rarely crossing an accuracy score of forty out of one hundred. Then, in 2018, Google DeepMind entered the competition with an AI system called AlphaFold—and everything changed."
+  },
+  {
+   "n": 6,
+   "title": "AlphaFold 2 Solves It",
+   "text": "At CASP14 in November 2020, DeepMind unveiled AlphaFold 2. Powered by a spatial transformer architecture—a close cousin of the attention mechanism behind modern language models—AlphaFold 2 didn't just treat a protein like a line of text. It reasoned about amino acids as a 3D geometric graph, iteratively refining distances and angles between atoms until the structure snapped into place. When the scores were announced, AlphaFold 2 hit a median score of ninety-two point four—matching the precision of physical lab experiments. Scientists declared the fifty-year protein folding problem solved."
+  },
+  {
+   "n": 7,
+   "title": "200 Million Proteins, Open to All",
+   "text": "DeepMind didn't keep the breakthrough locked behind closed doors. Partnering with the European Bioinformatics Institute, they released the AlphaFold Protein Structure Database—free and open to every researcher on Earth. Within months, AlphaFold predicted the 3D structures of over two hundred million proteins—covering nearly every cataloged organism from bacteria and malaria parasites to crop plants and human cells. What would have taken hundreds of millions of years of traditional lab work was suddenly searchable in seconds."
+  },
+  {
+   "n": 8,
+   "title": "The 2024 Nobel Prize",
+   "text": "The scientific impact was so profound that in October 2024, the Royal Swedish Academy of Sciences awarded the Nobel Prize in Chemistry to DeepMind’s Demis Hassabis and John Jumper for AlphaFold, alongside David Baker for computational protein design. For the first time in history, a breakthrough in artificial intelligence had unlocked one of the deepest secrets of molecular biology."
+  },
+  {
+   "n": 9,
+   "title": "AlphaFold 3: Molecules Together",
+   "text": "Yet predicting a static protein shape was only half the story. Inside a living cell, proteins never work alone—they bind to DNA, RNA, enzymes, and small drug molecules. In 2024, DeepMind and Isomorphic Labs introduced AlphaFold 3, built on a diffusion-based architecture similar to AI image generators. Instead of just folding one protein, AlphaFold 3 predicts how entire molecular complexes dock and interact together with atomic accuracy—letting scientists watch how a medicine attaches to a target receptor before synthesizing a single drop in a lab."
+  },
+  {
+   "n": 10,
+   "title": "Designing New Proteins",
+   "text": "Even more radical is what comes next: if AI understands the rules of protein folding, can it invent entirely new proteins that evolution never created? Using generative AI models like RFdiffusion and ProteinMPNN, researchers are now designing custom 'de novo' proteins from scratch—molecular traps engineered to neutralize snake venoms, enzymes designed to break down ocean plastics, and programmable nanoparticles that deliver vaccines directly to targeted cells."
+  },
+  {
+   "n": 11,
+   "title": "AI-Designed Medicines",
+   "text": "This is transforming how humanity discovers medicine. Historically, developing a single new drug took ten to fifteen years, cost over two billion dollars, and failed in clinical trials ninety percent of the time—largely because scientists were searching blindly for molecules that might fit a target protein. Today, AI drug discovery companies like Isomorphic Labs and Insilico Medicine are using AlphaFold-guided molecular design to screen billions of virtual compounds in days, advancing AI-designed drugs into human clinical trials for cancer, fibrosis, and antibiotic-resistant superbugs."
+  },
+  {
+   "n": 12,
+   "title": "Biology Is Still Messy",
+   "text": "Of course, cracking the 3D shape of a protein doesn't automatically cure every disease. Biology is still messy. A molecule that binds cleanly to a protein on a computer screen can still trigger unexpected side effects inside a complex human liver, or struggle to cross the blood-brain barrier. AI dramatically accelerates the discovery phase—turning a multi-year treasure hunt into a precision engineering problem—but rigorous laboratory testing and human clinical trials remain irreplaceable."
+  },
+  {
+   "n": 13,
+   "title": "Writing the Code of Life",
+   "text": "For centuries, biology was an observational science—we could only study the molecules nature happened to give us. By cracking the folding code of proteins, artificial intelligence has turned biology into an engineering discipline. We are no longer just reading the code of life—we are finally learning how to write new chapters that can heal the human body."
+  }
+ ]
+}

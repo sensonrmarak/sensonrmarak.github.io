@@ -1,0 +1,683 @@
+1
+00:00:00,099 --> 00:00:02,589
+Inside every single cell of your body
+
+2
+00:00:02,599 --> 00:00:04,889
+millions of microscopic machines are
+
+3
+00:00:04,899 --> 00:00:07,198
+working right now to keep you alive
+
+4
+00:00:07,208 --> 00:00:09,736
+They carry oxygen in your blood digest
+
+5
+00:00:09,746 --> 00:00:12,298
+your food fight off deadly viruses and
+
+6
+00:00:12,308 --> 00:00:14,698
+fire signals across your brain These
+
+7
+00:00:14,708 --> 00:00:17,198
+machines are called proteins and for
+
+8
+00:00:17,208 --> 00:00:20,185
+fifty years biology’s greatest unsolved
+
+9
+00:00:20,195 --> 00:00:22,398
+mystery was figuring out what they actually
+
+10
+00:00:22,408 --> 00:00:25,070
+look like Until an artificial intelligence
+
+11
+00:00:25,080 --> 00:00:27,120
+system did in a few minutes what used
+
+12
+00:00:27,130 --> 00:00:30,717
+to take scientists an entire PhD.
+
+13
+00:00:30,493 --> 00:00:33,770
+Every protein starts out as a flat one-dimensional
+
+14
+00:00:33,780 --> 00:00:36,033
+string of chemical building blocks called
+
+15
+00:00:36,043 --> 00:00:38,420
+amino acids there are twenty different
+
+16
+00:00:38,430 --> 00:00:41,195
+kinds arranged like letters in a molecular
+
+17
+00:00:41,205 --> 00:00:43,466
+sentence Yet a flat ribbon of amino
+
+18
+00:00:43,476 --> 00:00:46,248
+acids can’t do anything on its own Within
+
+19
+00:00:46,258 --> 00:00:48,723
+fractions of a second physical forces
+
+20
+00:00:48,733 --> 00:00:51,410
+twist bend and snap that string into
+
+21
+00:00:51,420 --> 00:00:53,623
+an intricate three-dimensional origami
+
+22
+00:00:53,633 --> 00:00:57,069
+sculpture And in biology shape is everything
+
+23
+00:00:57,079 --> 00:00:59,407
+a protein’s 3D shape determines
+
+24
+00:00:59,417 --> 00:01:01,482
+what it can grab onto what chemical
+
+25
+00:01:01,492 --> 00:01:03,657
+reactions it triggers and what happens
+
+26
+00:01:03,667 --> 00:01:05,042
+when it breaks
+
+27
+00:01:04,926 --> 00:01:07,429
+For decades scientists knew the one-D
+
+28
+00:01:07,439 --> 00:01:10,366
+genetic sequence of millions of proteins
+
+29
+00:01:10,376 --> 00:01:12,666
+yet predicting their final 3D shape
+
+30
+00:01:12,676 --> 00:01:15,068
+was virtually impossible In nineteen
+
+31
+00:01:15,078 --> 00:01:18,168
+sixty-nine molecular biologist Cyrus
+
+32
+00:01:18,178 --> 00:01:20,380
+Levin-thahl calculated that a single
+
+33
+00:01:20,390 --> 00:01:22,455
+average protein could theoretically
+
+34
+00:01:22,465 --> 00:01:24,780
+fold into ten to the power of three
+
+35
+00:01:24,790 --> 00:01:26,889
+hundred different shapes If you tried
+
+36
+00:01:26,899 --> 00:01:29,264
+to check every possible configuration
+
+37
+00:01:29,274 --> 00:01:31,451
+one by one it would take longer than
+
+38
+00:01:31,461 --> 00:01:33,726
+the current age of the universe yet
+
+39
+00:01:33,736 --> 00:01:36,464
+inside your cells a protein finds its
+
+40
+00:01:36,474 --> 00:01:39,449
+exact functional shape in milliseconds
+
+41
+00:01:39,261 --> 00:01:41,901
+Without a reliable way to predict protein
+
+42
+00:01:41,911 --> 00:01:44,351
+shapes on a computer biologists had
+
+43
+00:01:44,361 --> 00:01:46,664
+to map them physically in a lab using
+
+44
+00:01:46,674 --> 00:01:49,651
+X-ray crystallography or cry-oh electron
+
+45
+00:01:49,661 --> 00:01:52,517
+microscopy Each protein was a grueling
+
+46
+00:01:52,527 --> 00:01:55,129
+puzzle often taking years of trial and
+
+47
+00:01:55,139 --> 00:01:57,629
+error and costing over a hundred thousand
+
+48
+00:01:57,639 --> 00:02:00,355
+dollars just to map a single molecule
+
+49
+00:02:00,365 --> 00:02:02,668
+By twenty twenty humanity had mapped
+
+50
+00:02:02,678 --> 00:02:04,855
+roughly one hundred and seventy thousand
+
+51
+00:02:04,865 --> 00:02:07,193
+proteins out of more than two hundred
+
+52
+00:02:07,203 --> 00:02:09,290
+million known to science
+
+53
+00:02:09,156 --> 00:02:11,534
+Every two years since nineteen ninety-four
+
+54
+00:02:11,544 --> 00:02:14,121
+computational biologists held a global
+
+55
+00:02:14,131 --> 00:02:16,646
+competition called CASP the Critical
+
+56
+00:02:16,656 --> 00:02:19,496
+Assessment of Protein Structure Prediction
+
+57
+00:02:19,506 --> 00:02:21,759
+to test who could predict newly discovered
+
+58
+00:02:21,769 --> 00:02:24,171
+protein shapes purely from their amino
+
+59
+00:02:24,181 --> 00:02:26,660
+acid sequence For twenty-four years
+
+60
+00:02:26,670 --> 00:02:28,760
+progress crawled forward at a snail's
+
+61
+00:02:28,770 --> 00:02:31,472
+pace rarely crossing an accuracy score
+
+62
+00:02:31,482 --> 00:02:33,893
+of forty out of one hundred Then in
+
+63
+00:02:33,903 --> 00:02:36,255
+twenty eighteen Google DeepMind entered
+
+64
+00:02:36,265 --> 00:02:38,980
+the competition with an AI system called
+
+65
+00:02:38,990 --> 00:02:41,928
+AlphaFold and everything changed
+
+66
+00:02:41,834 --> 00:02:43,774
+At CASP14 in November twenty
+
+67
+00:02:43,784 --> 00:02:47,121
+twenty DeepMind unveiled AlphaFold two
+
+68
+00:02:47,131 --> 00:02:50,121
+Powered by a spatial transformer architecture
+
+69
+00:02:50,131 --> 00:02:52,446
+a close cousin of the attention mechanism
+
+70
+00:02:52,456 --> 00:02:55,296
+behind modern language models AlphaFold
+
+71
+00:02:55,306 --> 00:02:57,346
+two didn't just treat a protein like
+
+72
+00:02:57,356 --> 00:03:00,104
+a line of text It reasoned about amino
+
+73
+00:03:00,114 --> 00:03:03,754
+acids as a 3D geometric graph iteratively
+
+74
+00:03:03,764 --> 00:03:06,254
+refining distances and angles between
+
+75
+00:03:06,264 --> 00:03:08,392
+atoms until the structure snapped into
+
+76
+00:03:08,402 --> 00:03:10,580
+place When the scores were announced
+
+77
+00:03:10,590 --> 00:03:13,180
+AlphaFold two hit a median score of
+
+78
+00:03:13,190 --> 00:03:15,818
+ninety-two point four matching the precision
+
+79
+00:03:15,828 --> 00:03:18,401
+of physical lab experiments Scientists
+
+80
+00:03:18,411 --> 00:03:20,476
+declared the fifty-year protein folding
+
+81
+00:03:20,486 --> 00:03:21,911
+problem solved
+
+82
+00:03:21,842 --> 00:03:23,445
+DeepMind didn't keep the breakthrough
+
+83
+00:03:23,455 --> 00:03:26,084
+locked behind closed doors Partnering
+
+84
+00:03:26,094 --> 00:03:28,859
+with the European Bioinformatics Institute
+
+85
+00:03:28,869 --> 00:03:31,146
+they released the AlphaFold Protein
+
+86
+00:03:31,156 --> 00:03:33,821
+Structure Database free and open to
+
+87
+00:03:33,831 --> 00:03:36,599
+every researcher on Earth Within months
+
+88
+00:03:36,609 --> 00:03:39,062
+AlphaFold predicted the 3D structures
+
+89
+00:03:39,072 --> 00:03:41,562
+of over two hundred million proteins
+
+90
+00:03:41,572 --> 00:03:44,287
+covering nearly every cataloged organism
+
+91
+00:03:44,297 --> 00:03:46,662
+from bacteria and malaria parasites
+
+92
+00:03:46,672 --> 00:03:49,105
+to crop plants and human cells What
+
+93
+00:03:49,115 --> 00:03:50,868
+would have taken hundreds of millions
+
+94
+00:03:50,878 --> 00:03:53,143
+of years of traditional lab work was
+
+95
+00:03:53,153 --> 00:03:55,528
+suddenly searchable in seconds
+
+96
+00:03:55,404 --> 00:03:57,844
+The scientific impact was so profound
+
+97
+00:03:57,854 --> 00:03:59,957
+that in October twenty twenty-four the
+
+98
+00:03:59,967 --> 00:04:02,769
+Royal Swedish Academy of Sciences awarded
+
+99
+00:04:02,779 --> 00:04:05,507
+the Nobel Prize in Chemistry to DeepMind’s
+
+100
+00:04:05,517 --> 00:04:07,769
+Demis Hassabis and John Jumper for
+
+101
+00:04:07,779 --> 00:04:10,594
+AlphaFold alongside David Baker for
+
+102
+00:04:10,604 --> 00:04:12,964
+computational protein design For the
+
+103
+00:04:12,974 --> 00:04:15,277
+first time in history a breakthrough
+
+104
+00:04:15,287 --> 00:04:17,602
+in artificial intelligence had unlocked
+
+105
+00:04:17,612 --> 00:04:19,927
+one of the deepest secrets of molecular
+
+106
+00:04:19,937 --> 00:04:21,162
+biology
+
+107
+00:04:20,994 --> 00:04:23,059
+Yet predicting a static protein shape
+
+108
+00:04:23,069 --> 00:04:25,646
+was only half the story Inside a living
+
+109
+00:04:25,656 --> 00:04:27,883
+cell proteins never work alone they
+
+110
+00:04:27,893 --> 00:04:31,658
+bind to DNA RNA enzymes and small
+
+111
+00:04:31,668 --> 00:04:34,000
+drug molecules In twenty twenty-four
+
+112
+00:04:34,010 --> 00:04:37,050
+DeepMind and Isomorphic Labs introduced
+
+113
+00:04:37,060 --> 00:04:40,150
+AlphaFold three built on a diffusion-based
+
+114
+00:04:40,160 --> 00:04:43,474
+architecture similar to AI image generators
+
+115
+00:04:43,484 --> 00:04:45,661
+Instead of just folding one protein
+
+116
+00:04:45,671 --> 00:04:48,199
+AlphaFold three predicts how entire
+
+117
+00:04:48,209 --> 00:04:50,749
+molecular complexes dock and interact
+
+118
+00:04:50,759 --> 00:04:53,286
+together with atomic accuracy letting
+
+119
+00:04:53,296 --> 00:04:55,699
+scientists watch how a medicine attaches
+
+120
+00:04:55,709 --> 00:04:58,099
+to a target receptor before synthesizing
+
+121
+00:04:58,109 --> 00:05:00,284
+a single drop in a lab
+
+122
+00:05:00,129 --> 00:05:02,707
+Even more radical is what comes next
+
+123
+00:05:02,717 --> 00:05:05,157
+if AI understands the rules of protein
+
+124
+00:05:05,167 --> 00:05:08,244
+folding can it invent entirely new proteins
+
+125
+00:05:08,254 --> 00:05:11,201
+that evolution never created Using generative
+
+126
+00:05:11,211 --> 00:05:14,214
+AI models like RFdiffusion and protein
+
+127
+00:05:14,224 --> 00:05:17,114
+M P N N researchers are now designing
+
+128
+00:05:17,124 --> 00:05:20,051
+custom de novo proteins from scratch
+
+129
+00:05:20,061 --> 00:05:22,439
+molecular traps engineered to neutralize
+
+130
+00:05:22,449 --> 00:05:24,901
+snake venoms enzymes designed to break
+
+131
+00:05:24,911 --> 00:05:27,326
+down ocean plastics and programmable
+
+132
+00:05:27,336 --> 00:05:29,476
+nanoparticles that deliver vaccines
+
+133
+00:05:29,486 --> 00:05:31,711
+directly to targeted cells
+
+134
+00:05:31,552 --> 00:05:34,067
+This is transforming how humanity discovers
+
+135
+00:05:34,077 --> 00:05:36,842
+medicine Historically developing a single
+
+136
+00:05:36,852 --> 00:05:39,667
+new drug took ten to fifteen years cost
+
+137
+00:05:39,677 --> 00:05:41,929
+over two billion dollars and failed
+
+138
+00:05:41,939 --> 00:05:43,967
+in clinical trials ninety percent of
+
+139
+00:05:43,977 --> 00:05:46,429
+the time largely because scientists
+
+140
+00:05:46,439 --> 00:05:48,504
+were searching blindly for molecules
+
+141
+00:05:48,514 --> 00:05:51,083
+that might fit a target protein Today
+
+142
+00:05:51,093 --> 00:05:53,883
+AI drug discovery companies like Isomorphic
+
+143
+00:05:53,893 --> 00:05:56,446
+Labs and In-silly-co Medicine are using
+
+144
+00:05:56,456 --> 00:05:58,933
+AlphaFold-guided molecular design to
+
+145
+00:05:58,943 --> 00:06:01,221
+screen billions of virtual compounds
+
+146
+00:06:01,231 --> 00:06:04,433
+in days advancing AI designed drugs
+
+147
+00:06:04,443 --> 00:06:06,983
+into human clinical trials for cancer
+
+148
+00:06:06,993 --> 00:06:10,481
+fibrosis and antibiotic-resistant superbugs
+
+149
+00:06:10,298 --> 00:06:12,426
+Of course cracking the 3D shape
+
+150
+00:06:12,436 --> 00:06:14,676
+of a protein doesn't automatically cure
+
+151
+00:06:14,686 --> 00:06:17,427
+every disease Biology is still messy
+
+152
+00:06:17,437 --> 00:06:20,227
+A molecule that binds cleanly to a protein
+
+153
+00:06:20,237 --> 00:06:22,514
+on a computer screen can still trigger
+
+154
+00:06:22,524 --> 00:06:25,352
+unexpected side effects inside a complex
+
+155
+00:06:25,362 --> 00:06:27,839
+human liver or struggle to cross the
+
+156
+00:06:27,849 --> 00:06:30,358
+blood-brain barrier AI dramatically
+
+157
+00:06:30,368 --> 00:06:32,908
+accelerates the discovery phase turning
+
+158
+00:06:32,918 --> 00:06:35,433
+a multi-year treasure hunt into a precision
+
+159
+00:06:35,443 --> 00:06:38,295
+engineering problem but rigorous laboratory
+
+160
+00:06:38,305 --> 00:06:40,920
+testing and human clinical trials remain
+
+161
+00:06:40,930 --> 00:06:42,493
+irreplaceable
+
+162
+00:06:42,251 --> 00:06:45,079
+For centuries biology was an observational
+
+163
+00:06:45,089 --> 00:06:47,691
+science we could only study the molecules
+
+164
+00:06:47,701 --> 00:06:50,036
+nature happened to give us By cracking
+
+165
+00:06:50,046 --> 00:06:52,711
+the folding code of proteins artificial
+
+166
+00:06:52,721 --> 00:06:54,961
+intelligence has turned biology into
+
+167
+00:06:54,971 --> 00:06:57,338
+an engineering discipline We are no
+
+168
+00:06:57,348 --> 00:06:59,600
+longer just reading the code of life
+
+169
+00:06:59,610 --> 00:07:01,463
+we are finally learning how to write
+
+170
+00:07:01,473 --> 00:07:03,600
+new chapters that can heal the human
+
+171
+00:07:03,610 --> 00:07:04,610
+body
