@@ -2,12 +2,12 @@
 0:30 From 1D String to 3D Shape
 1:04 Levinthal's Paradox
 1:39 The Lab Bottleneck
-2:09 The Protein Olympics (CASP)
+2:08 The Protein Olympics (CASP)
 2:41 AlphaFold 2 Solves It
 3:21 200 Million Proteins, Open to All
 3:55 The 2024 Nobel Prize
 4:20 AlphaFold 3: Molecules Together
-5:00 Designing New Proteins
+4:59 Designing New Proteins
 5:31 AI-Designed Medicines
-6:10 Biology Is Still Messy
-6:42 Writing the Code of Life
+6:09 Biology Is Still Messy
+6:41 Writing the Code of Life
