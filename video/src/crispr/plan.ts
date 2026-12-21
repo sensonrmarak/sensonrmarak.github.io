@@ -142,7 +142,7 @@ export const PLANS: Plan[] = [
   /* 9 · Alyssa */ {
     img: "scene_9_car_t_cell_therapy", focus: [0.5, 0.5], from: "right", p4: 27.6,
     heads: [
-      { at: 0, text: "2022: ALYSSA’S [[BASE-EDITED LEUKEMIA CURE]]" },
+      { at: 0, text: "2022: ALYSSA’S [[BASE-EDITED LEUKEMIA REMISSION]]" },
       { at: s9("thirteen"), text: "{{13 YEARS OLD}} · FIRST IN THE WORLD" },
       { at: s9("aggressive"), text: "AN [[INCURABLE]] T-CELL LEUKEMIA" },
       { at: s9("Scientists"), text: "[[3 PRECISE]] SINGLE-LETTER EDITS" },

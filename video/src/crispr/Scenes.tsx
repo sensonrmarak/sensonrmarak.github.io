@@ -201,7 +201,7 @@ export const Scene5: S = ({ dur }) => {
         <Pop at={k.swap}>{label("GENE EDITING · THEN vs NOW", INK, 24)}</Pop>
         <div style={{ display: "flex", gap: 24 }}>
           {colm(k.swap + 0.2, "OLD GENE EDITING", CORAL, [[k.oldY, big("YEARS", CORAL, 54), "PER EDIT"], [k.oldC, <Counter key="o" at={k.oldC} from={0} to={50000} prefix="$" suffix="+" size={54} color={CORAL} />, "TENS OF THOUSANDS"]])}
-          {colm(k.swap + 0.4, "CRISPR-CAS9", TEAL, [[k.newY, big("DAYS", TEAL, 54), "PER EDIT"], [k.newC, <span key="n" style={{ fontFamily: SANS, fontWeight: 900, fontSize: 54, color: TEAL }}>~$100</span>, "A SMARTPHONE-SIZED BILL"]])}
+          {colm(k.swap + 0.4, "CRISPR-CAS9", TEAL, [[k.newY, big("DAYS", TEAL, 54), "PER EDIT"], [k.newC, <span key="n" style={{ fontFamily: SANS, fontWeight: 900, fontSize: 54, color: TEAL }}>~$100</span>, "IN LAB MATERIALS"]])}
         </div>
       </div>
     )}
