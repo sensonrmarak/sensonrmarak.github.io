@@ -43,7 +43,7 @@ const s13 = (w: string, n = 0) => cue(13, w, n);
 
 export const PLANS: Plan[] = [
   /* 1 · the code of life */ {
-    dark: true, img: "scene_1_cellular_machines", focus: [0.5, 0.5], from: "bottom",
+    dark: false, img: "scene_1_cellular_machines", focus: [0.5, 0.5], from: "bottom",
     heads: [
       { at: 0, text: "MILLIONS OF {{MICROSCOPIC MACHINES}}" },
       { at: s1("These"), text: "THESE MACHINES ARE [[PROTEINS]]" },
@@ -73,7 +73,7 @@ export const PLANS: Plan[] = [
     sticker: { name: "amino_chain", label: "AMINO-ACID CHAIN" },
   },
   /* 3 · Levinthal's paradox */ {
-    dark: true, img: "scene_3_levinthal_paradox", focus: [0.5, 0.5], from: "right",
+    dark: false, img: "scene_3_levinthal_paradox", focus: [0.5, 0.5], from: "right",
     heads: [
       { at: 0, text: "SEQUENCE KNOWN · {{3D SHAPE UNKNOWN}}" },
       { at: s3("In"), text: "CYRUS LEVINTHAL · {{1969}}" },
@@ -119,7 +119,7 @@ export const PLANS: Plan[] = [
     sticker: { name: "deepmind_node", label: "DEEPMIND’S NEURAL NETWORK" },
   },
   /* 6 · AlphaFold 2 */ {
-    dark: true, img: "scene_6_alphafold2_graph", focus: [0.5, 0.5], from: "bottom",
+    dark: false, img: "scene_6_alphafold2_graph", focus: [0.5, 0.5], from: "bottom",
     heads: [
       { at: 0, text: "CASP14 · NOV 2020: [[ALPHAFOLD 2]]" },
       { at: s6("Powered"), text: "POWERED BY {{ATTENTION}}" },
@@ -138,7 +138,7 @@ export const PLANS: Plan[] = [
     callout: { label: "IT REASONS IN 3D", color: "#38BDF8" },
   },
   /* 7 · the open database */ {
-    dark: true, img: "scene_7_protein_universe", focus: [0.5, 0.5], from: "left",
+    dark: false, img: "scene_7_protein_universe", focus: [0.5, 0.5], from: "left",
     heads: [
       { at: 0, text: "NOT LOCKED {{BEHIND CLOSED DOORS}}" },
       { at: s7("Partnering"), text: "DEEPMIND + {{EMBL-EBI}}" },
@@ -172,7 +172,7 @@ export const PLANS: Plan[] = [
     callout: { label: "AI MEETS THE NOBEL PRIZE", color: "#F5C518" },
   },
   /* 9 · AlphaFold 3 */ {
-    dark: true, img: "scene_9_alphafold3_docking", focus: [0.53, 0.48], from: "bottom",
+    dark: false, img: "scene_9_alphafold3_docking", focus: [0.53, 0.48], from: "bottom",
     heads: [
       { at: 0, text: "A STATIC SHAPE IS {{HALF THE STORY}}" },
       { at: s9("Inside"), text: "PROTEINS [[NEVER WORK ALONE]]" },
@@ -207,7 +207,7 @@ export const PLANS: Plan[] = [
     callout: { label: "GENERATIVE AI FOR PROTEINS", color: "#6366F1" },
   },
   /* 11 · AI-designed medicines */ {
-    dark: true, img: "scene_11_ai_drug_pipeline", focus: [0.6, 0.68], from: "right",
+    dark: false, img: "scene_11_ai_drug_pipeline", focus: [0.6, 0.68], from: "right",
     heads: [
       { at: 0, text: "HOW HUMANITY {{DISCOVERS MEDICINE}}" },
       { at: s11("Historically"), text: "THE OLD WAY…" },
@@ -239,7 +239,7 @@ export const PLANS: Plan[] = [
     sticker: { name: "blood_brain_barrier", label: "BLOOD-BRAIN BARRIER" },
   },
   /* 13 · writing the code of life */ {
-    dark: true, img: "scene_13_writing_code_of_life", focus: [0.55, 0.4], from: "bottom",
+    dark: false, img: "scene_13_writing_code_of_life", focus: [0.55, 0.4], from: "bottom",
     heads: [
       { at: 0, text: "FOR CENTURIES: {{OBSERVING}} NATURE" },
       { at: s13("By"), text: "NOW: BIOLOGY AS [[ENGINEERING]]" },

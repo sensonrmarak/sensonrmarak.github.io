@@ -2,11 +2,10 @@ import React from "react";
 import { AbsoluteFill, Img, interpolate, spring, staticFile } from "remotion";
 import { ChannelLogo } from "../meghalaya/components";
 import { AnimatedProteinSVG } from "./AnimatedProteinSVG";
-import { Captions } from "./Captions";
 import { plateMotion } from "./Canvas";
 import { Kinetic } from "./HighlighterSweep";
 import { P2, P3, P4, PLANS } from "./plan";
-import { CYAN, GOLD, INK, PAPER, SANS, SLATE, STICKER, clamp01, ramp, useT } from "./theme";
+import { GOLD, INK, PAPER, SANS, STICKER, TEAL, clamp01, ramp, useT } from "./theme";
 
 /* ── stage geometry (1920×1080) ─────────────────────────────────────────────────────────────
  *  top band     y 40–140     kinetic headline (one line)
@@ -43,24 +42,25 @@ const Ring: React.FC<{ size: number; color: string; rot: number; style: React.CS
     </svg>
   );
 };
-export const LivingBackground: React.FC<{ dark: boolean }> = ({ dark }) => {
+/* one continuous cream blueprint for every scene: #E2DDD2 grid, faint drifting particles, slate-grey molecular line art */
+export const LivingBackground: React.FC<{ dark?: boolean }> = () => {
   const { f } = useT();
-  const line = dark ? "rgba(56,189,248,0.09)" : "rgba(80,70,50,0.07)", major = dark ? "rgba(56,189,248,0.17)" : "rgba(80,70,50,0.12)";
+  const line = "#E2DDD2", major = "#D6CFC0";
   const sx = (f * 0.6) % 300, sy = (f * 0.35) % 300; // grid scrolls every frame
-  const bokeh = dark ? ["#38BDF8", "#14B8A6", "#F5C518"] : ["#14B8A6", "#F5C518", "#F43F5E"];
-  const ringC = dark ? "rgba(56,189,248,0.35)" : "rgba(120,100,60,0.28)";
+  const bokeh = ["#0F766E", "#F5C518", "#64748B"];
+  const ringC = "rgba(71,85,105,0.30)";
   return (
-    <AbsoluteFill style={{ background: dark ? `radial-gradient(ellipse 80% 70% at 50% 45%, #15263A 0%, ${SLATE} 70%)` : PAPER, overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: PAPER, overflow: "hidden" }}>
       <AbsoluteFill style={{ backgroundImage: `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`, backgroundSize: "60px 60px", backgroundPosition: `${sx}px ${sy}px` }} />
       <AbsoluteFill style={{ backgroundImage: `linear-gradient(${major} 1.5px, transparent 1.5px), linear-gradient(90deg, ${major} 1.5px, transparent 1.5px)`, backgroundSize: "300px 300px", backgroundPosition: `${sx}px ${sy}px` }} />
       {BOKEH.map((b, i) => {
         const x = b.x + Math.sin(f / 60 * b.sp + b.ph) * b.amp, y = b.y + Math.cos(f / 75 * b.sp + b.ph) * b.amp * 0.7;
-        const c = bokeh[b.hue], o = (dark ? 0.16 : 0.12) + 0.08 * Math.sin(f / 40 + b.ph);
+        const c = bokeh[b.hue], o = 0.10 + 0.06 * Math.sin(f / 40 + b.ph);
         return <div key={i} style={{ position: "absolute", left: x - b.size / 2, top: y - b.size / 2, width: b.size, height: b.size, borderRadius: "50%", background: `radial-gradient(circle, ${c} 0%, ${c}00 70%)`, opacity: o, filter: "blur(2px)" }} />;
       })}
       <Ring size={300} color={ringC} rot={f * 0.25} style={{ right: -90, top: -90 }} />
       <Ring size={260} color={ringC} rot={-f * 0.2} style={{ left: -80, bottom: -80 }} />
-      <AbsoluteFill style={{ background: dark ? "radial-gradient(ellipse 90% 80% at 50% 50%, transparent 55%, rgba(0,0,0,0.55) 100%)" : "radial-gradient(ellipse 85% 80% at 50% 45%, transparent 60%, rgba(120,100,60,0.16) 100%)" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 80% at 50% 45%, transparent 62%, rgba(120,100,60,0.12) 100%)" }} />
     </AbsoluteFill>
   );
 };
@@ -103,7 +103,7 @@ export const Stage: React.FC<{ n: number; dur: number; builder: React.ReactNode;
   const badgeW = P.sticker ? 230 : 170;
   const ax = LANE_L + badgeW + 14, ay = SLOT_TOP + 40, ex = LANE_L + badgeW + 120, ey = 682;
   const arrowLen = 220, draw = ramp(t, P3 + 0.3, 0.6);
-  const accent = P.dark ? CYAN : "#0E7490";
+  const accent = TEAL;
 
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
@@ -164,7 +164,6 @@ export const Stage: React.FC<{ n: number; dur: number; builder: React.ReactNode;
       </div>
 
       {children}
-      <Captions scene={n} />
       <ChannelLogo hide={hideLogo} />
     </AbsoluteFill>
   );

@@ -69,7 +69,7 @@ export const ProgressBar: React.FC<{ at: number; frac: number; dur?: number; col
   return (
     <div style={{ width: "100%", height: 34, borderRadius: 17, background: dark ? "#22313F" : "#E4DDCB", overflow: "hidden", position: "relative" }}>
       <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${Math.max(0.6, (frac * p + stall) * 100)}%`, minWidth: 14 * p, background: color, borderRadius: 17 }} />
-      {p >= 1 && <div style={{ position: "absolute", left: 22, top: 0, bottom: 0, display: "flex", alignItems: "center", fontFamily: SANS, fontWeight: 800, fontSize: 18, letterSpacing: 3, color: dark ? "#9FB3C3" : "#6B7280" }}>STALLED…</div>}
+      {p >= 1 && <div style={{ position: "absolute", left: 22, top: 0, bottom: 0, display: "flex", alignItems: "center", fontFamily: SANS, fontWeight: 800, fontSize: 18, letterSpacing: 3, color: dark ? "#5B6670" : "#6B7280" }}>STALLED…</div>}
     </div>
   );
 };
@@ -135,9 +135,9 @@ export const ScoreBar: React.FC<{ at: number; value: number; width: number; heig
       <rect x={bx} y={y(v)} width={150} height={B - y(v)} fill={color} rx={6} />
       <rect x={bx - 8} y={y(v) - 8} width={166} height={B - y(v) + 8} fill="none" stroke={color} strokeOpacity={0.35} strokeWidth={6} rx={10} />
       <text x={width / 2} y={y(v) - 22} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={68} fill="#FFFFFF">{(Math.round(v * 10) / 10).toFixed(1)}</text>
-      <line x1={20} x2={width - 20} y1={B} y2={B} stroke="#9FB3C3" strokeWidth={3} />
-      <text x={width / 2} y={B + 36} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={22} letterSpacing={3} fill="#9FB3C3">CASP14 · MEDIAN GDT</text>
-      {t < at && <text x={width / 2} y={B - 20} textAnchor="middle" fontFamily={SANS} fontSize={20} fill="#9FB3C3">…</text>}
+      <line x1={20} x2={width - 20} y1={B} y2={B} stroke="#5B6670" strokeWidth={3} />
+      <text x={width / 2} y={B + 36} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={22} letterSpacing={3} fill="#5B6670">CASP14 · MEDIAN GDT</text>
+      {t < at && <text x={width / 2} y={B - 20} textAnchor="middle" fontFamily={SANS} fontSize={20} fill="#5B6670">…</text>}
     </svg>
   );
 };

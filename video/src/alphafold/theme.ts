@@ -3,13 +3,13 @@ import { spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { SANS, SERIF, clamp01, ramp } from "../meghalaya/long/theme"; // also loads the bundled Inter + Lora fonts
 export { SANS, SERIF, clamp01, ramp };
 
-/* Dual-canvas palette */
+/* Single cream blueprint palette (SLATE kept only for reference, no scene uses it) */
 export const SLATE = "#0E161E"; // dark lab slate (3D molecular scenes)
 export const PAPER = "#F3EFE4"; // warm tactile cream paper (editorial / data scenes)
 export const CARD = "#FBF9F3";
-export const INK = "#14202B";
-export const TEAL = "#14B8A6"; // bio-teal
-export const CYAN = "#38BDF8"; // AlphaFold cyan
+export const INK = "#18222F"; // deep charcoal
+export const TEAL = "#0F766E"; // bio-teal (deep, for cream paper)
+export const CYAN = "#0E7490"; // deep cyan, readable on cream
 export const GOLD = "#F5C518"; // Nobel gold
 export const CORAL = "#F43F5E"; // bottleneck coral
 export const EMERALD = "#10B981";

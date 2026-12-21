@@ -56,16 +56,16 @@ export const Scene3: S = ({ dur }) => {
   const { t } = useT(), k = T(3);
   const typed = SEQ.slice(0, Math.floor(clamp01((t - k.seq - 0.2) / 1.5) * SEQ.length));
   return <Stage n={3} dur={dur} builder={<>
-    <Card at={k.seq} dark accent={TEAL}>
+    <Card at={k.seq} accent={TEAL}>
       {label("1D SEQUENCE · KNOWN ✓", TEAL)}
-      <div style={{ fontFamily: "monospace", fontWeight: 700, fontSize: 32, color: "#E8F1F7", letterSpacing: 3, marginTop: 6, minHeight: 40 }}>{typed}<span style={{ opacity: Math.floor(t * 3) % 2 ? 1 : 0, color: TEAL }}>▌</span></div>
+      <div style={{ fontFamily: "monospace", fontWeight: 700, fontSize: 32, color: INK, letterSpacing: 3, marginTop: 6, minHeight: 40 }}>{typed}<span style={{ opacity: Math.floor(t * 3) % 2 ? 1 : 0, color: TEAL }}>▌</span></div>
     </Card>
-    <Card at={k.shape} dark accent={CORAL}>{label("3D SHAPE", CORAL)}{big("UNKNOWN  ?", "#F3EFE4", 44)}</Card>
-    <Card at={k.levinthal} dark accent={GOLD}>{label("1969 · CYRUS LEVINTHAL", GOLD)}{big("Levinthal’s paradox", "#F3EFE4", 40)}</Card>
-    <Card at={k.power} dark accent={GOLD}>
+    <Card at={k.shape} accent={CORAL}>{label("3D SHAPE", CORAL)}{big("UNKNOWN  ?", INK, 44)}</Card>
+    <Card at={k.levinthal} accent={GOLD}>{label("1969 · CYRUS LEVINTHAL", "#A16207")}{big("Levinthal’s paradox", INK, 40)}</Card>
+    <Card at={k.power} accent={GOLD}>
       <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
         <PowerCounter at={k.tick} to={300} size={104} />
-        <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 36, color: "#F3EFE4", lineHeight: 1.05 }}>POSSIBLE<br />SHAPES</div>
+        <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 36, color: INK, lineHeight: 1.05 }}>POSSIBLE<br />SHAPES</div>
       </div>
     </Card>
   </>} />;
@@ -123,10 +123,10 @@ export const Scene7: S = ({ dur }) => {
       <Pill at={k.free} text="FREE & OPEN" color={EMERALD} size={30} />
       <Pill at={k.everyone} text="EVERY RESEARCHER ON EARTH" color={TEAL} size={30} />
     </Wrap>
-    <Card at={k.counterCard} dark accent={GOLD} style={{ textAlign: "center", padding: "30px 28px" }}>
+    <Card at={k.counterCard} accent={GOLD} style={{ textAlign: "center", padding: "30px 28px" }}>
       {label("PROTEIN STRUCTURES PREDICTED", "#CFE3F0")}
       <Counter at={k.tick} from={170000} to={200000000} log size={92} color={GOLD} suffix="+" />
-      {label("WAS 170,000 MAPPED BY HAND", "#9FB3C3")}
+      {label("WAS 170,000 MAPPED BY HAND", "#5B6670")}
     </Card>
   </>} />;
 };
@@ -162,7 +162,7 @@ export const Scene9: S = ({ dur }) => {
       <Pill at={k.enzymes} text="ENZYMES" color="#6366F1" size={30} />
       <Pill at={k.drug} text="DRUG MOLECULES" color={GOLD} size={30} />
     </Wrap>
-    <Card at={k.af3} dark accent={CYAN}>{label("2024 · DEEPMIND + ISOMORPHIC LABS", CYAN)}{big("AlphaFold 3: molecules together", "#F3EFE4", 38)}</Card>
+    <Card at={k.af3} accent={CYAN}>{label("2024 · DEEPMIND + ISOMORPHIC LABS", CYAN)}{big("AlphaFold 3: molecules together", INK, 38)}</Card>
   </>} />;
 };
 
@@ -196,12 +196,12 @@ export const Scene10: S = ({ dur }) => {
 /* 11 · AI-designed medicines — the old pipeline's numbers tick up */
 export const Scene11: S = ({ dur }) => {
   const k = T(11);
-  const stat = (at: number, node: React.ReactNode, cap: string) => <Card at={at} dark accent={CORAL} style={{ padding: "16px 26px" }}>{label(cap, CORAL)}{node}</Card>;
+  const stat = (at: number, node: React.ReactNode, cap: string) => <Card at={at} accent={CORAL} style={{ padding: "16px 26px" }}>{label(cap, CORAL)}{node}</Card>;
   return <Stage n={11} dur={dur} builder={<>
-    {label("TRADITIONAL DRUG DISCOVERY", "#9FB3C3")}
-    {stat(k.years, <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 62, color: "#F3EFE4" }}>10–<Counter at={k.years} from={10} to={15} size={62} color="#F3EFE4" suffix=" YEARS" /></div>, "PER NEW DRUG")}
-    {stat(k.cost, <Counter at={k.cost} from={0} to={2000000000} prefix="$" suffix="+" size={62} color="#F3EFE4" />, "COST")}
-    {stat(k.fail, <Counter at={k.fail} from={0} to={90} suffix="%" size={62} color="#F3EFE4" />, "FAIL IN CLINICAL TRIALS")}
+    {label("TRADITIONAL DRUG DISCOVERY", "#5B6670")}
+    {stat(k.years, <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 62, color: INK }}>10–<Counter at={k.years} from={10} to={15} size={62} color={INK} suffix=" YEARS" /></div>, "PER NEW DRUG")}
+    {stat(k.cost, <Counter at={k.cost} from={0} to={2000000000} prefix="$" suffix="+" size={62} color={INK} />, "COST")}
+    {stat(k.fail, <Counter at={k.fail} from={0} to={90} suffix="%" size={62} color={INK} />, "FAIL IN CLINICAL TRIALS")}
     <Wrap><Pill at={k.blind} text="SEARCHING BLINDLY" color={CORAL} size={30} /></Wrap>
   </>} />;
 };
@@ -248,8 +248,8 @@ export const Scene13: S = ({ dur }) => {
       </Wrap>
     </>}>
       {t >= fadeAt && (
-        <div style={{ position: "absolute", left: 120, right: 120, top: 250, textAlign: "center", fontFamily: SERIF, fontWeight: 700, fontSize: 86, lineHeight: 1.18, color: "#F7F3E8", opacity: ramp(t, fadeAt, 0.6), transform: `translateY(${(1 - ramp(t, fadeAt, 0.6)) * 30}px)`, textShadow: "0 6px 30px rgba(0,0,0,0.6)", zIndex: 30 }}>
-          From Reading the Code of Life —<br /><span style={{ color: GOLD }}>to Writing It.</span>
+        <div style={{ position: "absolute", left: 120, right: 120, top: 250, textAlign: "center", fontFamily: SERIF, fontWeight: 700, fontSize: 86, lineHeight: 1.18, color: INK, opacity: ramp(t, fadeAt, 0.6), transform: `translateY(${(1 - ramp(t, fadeAt, 0.6)) * 30}px)`, zIndex: 30 }}>
+          From Reading the Code of Life —<br /><span style={{ color: TEAL, backgroundImage: `linear-gradient(transparent 60%, ${GOLD} 60%, ${GOLD} 92%, transparent 92%)`, backgroundRepeat: "no-repeat", backgroundSize: `${ramp(t, fadeAt + 0.4, 0.7) * 100}% 100%`, padding: "0 10px" }}>to Writing It.</span>
         </div>
       )}
       {t >= end && (
@@ -257,9 +257,9 @@ export const Scene13: S = ({ dur }) => {
           <div style={{ width: 150, height: 150, borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 0 5px #FFFFFF, 0 14px 30px rgba(0,0,0,0.4)" }}>
             <Img src={staticFile("bgmi/senson_logo_ink.png")} style={{ width: 138, height: 138 }} />
           </div>
-          <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 56, color: "#F7F3E8" }}>
+          <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 56, color: INK }}>
             LIKE <span style={{ color: GOLD, fontSize: 42 }}>&amp;</span> <span style={{ background: "#DC2626", color: "#FFF", padding: "0 18px", borderRadius: 10 }}>SUBSCRIBE</span>
-            <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 400, fontSize: 28, color: "#BFD3E0", marginTop: 4 }}>for more stories that move the world</div>
+            <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 400, fontSize: 28, color: "#5B6670", marginTop: 4 }}>for more stories that move the world</div>
           </div>
         </div>
       )}
