@@ -1,0 +1,80 @@
+{
+ "voice": "am_fenrir",
+ "speed": 0.95,
+ "spoken": {
+  "CRISPR-Cas9": "crisper Cas-nine",
+  "CRISPR-based": "crisper-based",
+  "CRISPR": "crisper",
+  "Cas9": "Cas-nine",
+  "Casgevy": "Cass-jevvy",
+  "DNA-cutting": "D N A cutting",
+  "DNA": "D N A",
+  "RNA": "R N A",
+  "A, T, C, and G": "eh, tee, see, and jee",
+  "2000s": "two-thousands",
+  "2012": "twenty twelve",
+  "2019": "twenty nineteen",
+  "2022": "twenty twenty-two",
+  "2023": "twenty twenty-three",
+  "Doudna": "Dowd-nuh",
+  "Charpentier": "Sharpon-tee-eh",
+  "David Liu": "David Lee-oo",
+  "T-cell": "T cell",
+  "GPS": "G P S",
+  "—": ", "
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "text": "Inside the nucleus of almost every cell in your body sits a microscopic instruction manual three billion letters long: your DNA. Written in an alphabet of just four chemical letters—A, T, C, and G—it dictates the color of your eyes, how your heart beats, and whether you are vulnerable to inherited diseases. For all of human history, a single typo in that genetic code meant a lifetime of suffering with no permanent cure. Until scientists borrowed an ancient microscopic weapon from bacteria—and turned it into molecular scissors capable of rewriting human DNA."
+  },
+  {
+   "n": 2,
+   "text": "To understand how gene editing works, you first have to see how fragile that four-letter code really is. Out of three billion DNA letters, changing just one single letter—turning an A into a T—can cause sickle cell disease, cystic fibrosis, or genetic blindness. For decades, doctors could only treat the symptoms of genetic disorders with lifelong medications or painful blood transfusions, because we had no way to reach inside a living cell and fix the broken gene at its source."
+  },
+  {
+   "n": 3,
+   "text": "Surprisingly, the breakthrough didn't come from human medicine—it came from studying ordinary yogurt bacteria. In the late 2000s, microbiologists noticed strange repeating sequences inside bacterial DNA called CRISPR. Whenever a virus attacked a bacterium and survived, the bacterium copied a snippet of the invader’s genetic code and stored it inside its own DNA like a molecular \"most wanted\" mugshot—so it could recognize and destroy that exact virus if it ever attacked again."
+  },
+  {
+   "n": 4,
+   "text": "In 2012, biochemists Jennifer Doudna and Emmanuelle Charpentier realized they could reprogram that bacterial defense system to edit any DNA on Earth. By pairing a custom-designed \"guide RNA\"—which acts like a molecular GPS searching through three billion letters—with a DNA-cutting enzyme called Cas9, scientists created a programmable pair of molecular scissors. Wherever the guide RNA finds its exact matching genetic address, Cas9 locks onto the double helix and snips both strands cleanly in half."
+  },
+  {
+   "n": 5,
+   "text": "Once Cas9 cuts the broken DNA, the cell’s own natural repair crew rushes in to stitch the strand back together. Scientists can use that repair window to either switch off a harmful gene or supply a healthy replacement template for the cell to copy. Suddenly, a gene-editing process that used to take years and cost tens of thousands of dollars could be programmed in a lab in just a few days for the price of a smartphone."
+  },
+  {
+   "n": 6,
+   "text": "In 2019, that laboratory breakthrough faced its ultimate human test in a Mississippi woman named Victoria Gray. Born with severe sickle cell disease—a painful condition where crescent-shaped red blood cells clog blood vessels and starve organs of oxygen—Victoria spent much of her life in hospital emergency rooms. Doctors extracted bone marrow stem cells from her body, used CRISPR-Cas9 to edit a genetic switch that reactivated healthy fetal hemoglobin, and infused the edited cells back into her bloodstream. Within months, her pain crises vanished—becoming one of the first people in history functionally cured of a genetic disease."
+  },
+  {
+   "n": 7,
+   "text": "By late 2023, regulators in the United Kingdom and the United States approved Casgevy—the world’s very first CRISPR-based medicine—marking a historic turning point in modern healthcare. Yet as revolutionary as CRISPR-Cas9 was, scientists quickly noticed a limitation: slicing through both strands of the DNA double helix is like using heavy scissors on a delicate manuscript. Sometimes the cell’s repair crew makes messy mistakes, inserting or deleting extra letters near the cut."
+  },
+  {
+   "n": 8,
+   "text": "To solve that problem, chemist David Liu and his team invented an even gentler upgrade called Base Editing. Instead of acting like molecular scissors that chop the entire DNA ladder in half, a base editor works like a microscopic pencil and eraser. By fusing a disabled, non-cutting Cas9 enzyme with a chemical converter protein, base editing glides along the DNA strand and chemically converts one single DNA letter directly into another—without ever breaking the double helix backbone."
+  },
+  {
+   "n": 9,
+   "text": "The real-world impact of base editing arrived in 2022 in London, when a thirteen-year-old girl named Alyssa became the first patient in the world to receive a base-edited cell therapy for an aggressive, incurable form of T-cell leukemia. Scientists made three precise single-letter edits to donor immune cells—allowing them to hunt down and destroy Alyssa's cancer without attacking each other or being wiped out by chemotherapy. Within twenty-eight days, her cancer went into complete remission."
+  },
+  {
+   "n": 10,
+   "text": "Building on base editing, researchers went one step further with Prime Editing—essentially a biological \"search-and-replace\" word processor for the genome. Prime editors can locate a faulty genetic sequence, write in an entirely new corrected stretch of DNA, and replace any of the four chemical letters with minimal collateral damage—giving doctors surgical control over almost ninety percent of known disease-causing human mutations."
+  },
+  {
+   "n": 11,
+   "text": "Today, clinical trials around the globe are testing CRISPR, base editing, and prime editing against an extraordinary range of conditions—from permanently lowering dangerously high cholesterol with a single injection, to restoring vision in children born with inherited blindness, and engineering drought-resistant crops that can survive extreme heatwaves."
+  },
+  {
+   "n": 12,
+   "text": "Yet rewriting the code of life comes with profound scientific and ethical challenges. Delivering gene editors safely into hard-to-reach organs like the brain or heart remains a major engineering hurdle, and first-generation CRISPR therapies can still cost over two million dollars per patient. At the same time, society must draw clear ethical boundaries between curing devastating diseases and altering heritable human embryos for non-medical traits."
+  },
+  {
+   "n": 13,
+   "text": "For billions of years, evolution wrote the genetic story of life through slow, random trial and error. With CRISPR, base editing, and prime editing, humanity has finally picked up the pen—transforming incurable genetic fate into a solvable engineering problem, one letter at a time."
+  }
+ ]
+}

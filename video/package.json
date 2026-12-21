@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render Main out/video.mp4"
+    "render": "remotion render Main out/video.mp4 --gl=angle",
+    "render:crispr": "remotion render src/index.ts CRISPR-Full out/crispr/raw.mp4 --gl=angle",
+    "preview:crispr": "remotion render src/index.ts CRISPR-Full out/crispr/preview_0-90.mp4 --frames=0-90 --concurrency=1 --gl=swangle"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
