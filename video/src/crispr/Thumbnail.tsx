@@ -24,7 +24,7 @@ export const CrisprThumbnail: React.FC = () => (
 
     {/* the problem: one broken letter */}
     <Photo src={IMG("scene_2_single_letter_typo")} x={56} y={462} w={300} h={190} z={2.1} fx={0.49} fy={0.52} rot={-5} border={8} />
-    <div style={{ position: "absolute", left: 92, top: 622, transform: "rotate(-5deg)", background: CORAL, color: "#FFFFFF", borderRadius: 999, padding: "4px 26px 8px", boxShadow: "0 0 0 6px #FFFFFF, 0 10px 20px rgba(0,0,0,0.3)", fontFamily: SANS, fontWeight: 900, fontSize: 44, whiteSpace: "nowrap" }}>1 TYPO</div>
+    <div style={{ position: "absolute", left: 48, top: 626, transform: "rotate(-5deg)", background: CORAL, color: "#FFFFFF", borderRadius: 999, padding: "4px 26px 8px", boxShadow: "0 0 0 6px #FFFFFF, 0 10px 20px rgba(0,0,0,0.3)", fontFamily: SANS, fontWeight: 900, fontSize: 40, whiteSpace: "nowrap" }}>BROKEN GENE</div>
 
     <svg width={1280} height={720} style={{ position: "absolute", inset: 0 }}>
       {[["#FFFFFF", 18], [INK, 9]].map(([c, w]) => (
