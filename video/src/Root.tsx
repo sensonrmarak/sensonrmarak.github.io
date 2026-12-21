@@ -31,6 +31,7 @@ import { staticFile, type CalculateMetadataFunction } from "remotion";
 import { VO_SRC, totalFromAudio } from "./meghalaya/kinetic/timing";
 import { AlphaFoldFull, AlphaFoldScene, AF_DEFAULT, AF_TL, afMetadata } from "./alphafold/Video";
 import { MeghalayaThumbnail } from "./meghalaya/kinetic/Thumbnail";
+import { AlphaFoldThumbnail } from "./alphafold/Thumbnail";
 
 /** the kinetic cut is exactly as long as its narration: measured voiceover.mp3 → last word → short end card */
 const kineticMetadata: CalculateMetadataFunction<Record<string, unknown>> = async () => {
@@ -84,6 +85,7 @@ export const RemotionRoot = () => (
   <Composition id="MonsoonStatics" component={MonsoonStatics} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ layer: "paper" }} />
   <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
     <Composition id="MeghalayaKinetic-Thumbnail" component={MeghalayaThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="AlphaFold-Thumbnail" component={AlphaFoldThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="AlphaFold-Full" component={AlphaFoldFull} defaultProps={AF_DEFAULT} calculateMetadata={afMetadata} durationInFrames={AF_TL.total} fps={30} width={1920} height={1080} />
     {AF_TL.dur.map((fr, i) => <Composition key={`af${i}`} id={`AlphaFold-S${i + 1}`} component={AlphaFoldScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}
     <Composition id="MeghalayaKinetic-Full" component={MeghalayaKineticFull} durationInFrames={kineticTotalFrames(30)} calculateMetadata={kineticMetadata} fps={30} width={1920} height={1080} />
