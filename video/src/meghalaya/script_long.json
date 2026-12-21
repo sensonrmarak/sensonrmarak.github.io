@@ -20,13 +20,14 @@
   "Rangthylliang": "Rang-thil-lee-ang",
   "Pynursla": "Pih-noors-lah",
   "Jaintia Hills": "Jyn-tee-ah Hills",
-  "escarpment": "es-carp-ment"
+  "escarpment": "es-carp-ment",
+  "Garo": "Gah-ro"
  },
  "scenes": [
   {
    "n": 1,
    "title": "The Hook",
-   "text": "Every modern bridge begins dying the exact day it’s finished. Steel rusts. Concrete cracks. Heavy monsoon rains wash foundations away. In most parts of the world, engineers can fight decay with regular maintenance and thick layers of paint. But in one corner of Northeast India, the climate doesn't just wear down modern infrastructure—it obliterates it. So, centuries ago, the indigenous Khasi and Jaintia communities of Meghalaya stopped fighting the rainforest—and started growing their bridges instead.",
+   "text": "Every modern bridge begins dying the exact day it’s finished. Steel rusts. Concrete cracks. Heavy monsoon rains wash foundations away. In most parts of the world, engineers can fight decay with regular maintenance and thick layers of paint. But in one corner of Northeast India, the climate doesn't just wear down modern infrastructure—it obliterates it. Meghalaya is home to three indigenous peoples: the Khasi, the Jaintia, and the Garo. And centuries ago, in the southern Khasi and Jaintia Hills, communities stopped fighting the rainforest, and started growing their bridges instead.",
    "speed": 0.92,
    "lead": 0.6,
    "tail": 0.8

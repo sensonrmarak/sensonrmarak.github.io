@@ -26,6 +26,15 @@ import { MG_SCENES, MeghalayaFull, mgTotalFrames } from "./meghalaya/Scenes";
 import { sceneDur as mgDur } from "./meghalaya/components";
 import { LONG_SCENES, MeghalayaLongFull, longTotalFrames, longDur } from "./meghalaya/Long";
 import { MeghalayaKineticFull, KineticBeatPreview, kineticTotalFrames, beatFrames } from "./meghalaya/kinetic/Full";
+import { getAudioDurationInSeconds } from "@remotion/media-utils";
+import { staticFile, type CalculateMetadataFunction } from "remotion";
+import { VO_SRC, totalFromAudio } from "./meghalaya/kinetic/timing";
+
+/** the kinetic cut is exactly as long as its narration: measured voiceover.mp3 → last word → short end card */
+const kineticMetadata: CalculateMetadataFunction<Record<string, unknown>> = async () => {
+  const seconds = await getAudioDurationInSeconds(staticFile(VO_SRC));
+  return { durationInFrames: Math.ceil(totalFromAudio(seconds) * 30) };
+};
 import * as N1 from "./ns/ActI";
 import * as N2 from "./ns/ActII";
 import * as N3 from "./ns/ActIII";
@@ -72,7 +81,7 @@ export const RemotionRoot = () => (
   <Composition id="UpscWbMonsoon" component={WbBranded} durationInFrames={brandedFrames(WB_FRAMES, WB_FPS)} fps={WB_FPS} width={3840} height={2160} />
   <Composition id="MonsoonStatics" component={MonsoonStatics} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{ layer: "paper" }} />
   <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
-    <Composition id="MeghalayaKinetic-Full" component={MeghalayaKineticFull} durationInFrames={kineticTotalFrames(30)} fps={30} width={1920} height={1080} />
+    <Composition id="MeghalayaKinetic-Full" component={MeghalayaKineticFull} durationInFrames={kineticTotalFrames(30)} calculateMetadata={kineticMetadata} fps={30} width={1920} height={1080} />
     {Array.from({ length: 28 }, (_, i) => <Composition key={`kb${i}`} id={`MeghalayaKinetic-B${i + 1}`} component={KineticBeatPreview} defaultProps={{ i }} durationInFrames={beatFrames(i, 30)} fps={30} width={1920} height={1080} />)}
     <Composition id="MeghalayaLong-Full" component={MeghalayaLongFull} durationInFrames={longTotalFrames(30)} fps={30} width={1920} height={1080} />
     {LONG_SCENES.map((C, i) => <Composition key={`ml${i}`} id={`MeghalayaLong-S${i + 1}`} component={C} durationInFrames={Math.round(longDur(i + 1) * 30)} fps={30} width={1920} height={1080} />)}

@@ -1,4 +1,5 @@
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { useBeatClock } from "./timing";
 export { CANVAS, CARD, EMERALD, INK, OCHRE, RUST, SAGE, SANS, SERIF, clamp01, lerp, ramp, outOf } from "../long/theme";
 
 /* Kinetic Vox paper-cutout motion constants */
@@ -8,10 +9,13 @@ export const WATER = "#3E8FB8";
 export const SNAP = { mass: 0.7, damping: 11, stiffness: 190 }; // die-cut sticker physics
 export const SOFT = { mass: 1, damping: 22, stiffness: 80 }; // smooth camera pans
 
+/** beat-local clock in the seconds the beat was authored in (the packed audio-first timeline is mapped back by the beat clock) */
 export const useT = () => {
-  const f = useCurrentFrame();
+  const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const t = f / fps;
+  const clock = useBeatClock();
+  const t = clock.toOld(frame / fps);
+  const f = t * fps;
   /** snappy spring starting at time `at` (s) */
   const sp = (at: number, cfg = SNAP) => (t < at ? 0 : spring({ frame: f - at * fps, fps, config: cfg }));
   return { f, t, fps, sp };

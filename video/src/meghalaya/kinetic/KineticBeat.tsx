@@ -3,26 +3,29 @@ import { AbsoluteFill } from "remotion";
 import { ChannelLogo } from "../components";
 import { Desk } from "./Desk";
 import type { Card } from "./KineticCard";
-import { clamp01, useT } from "./motion";
+import { clamp01 } from "./motion";
+import { useBeatClock } from "./timing";
+import { useCurrentFrame } from "remotion";
 
 export type Trans = "whip" | "whipL" | "slide" | "pop" | "none";
 export const TRANS_FRAMES = 12;
 
 /** one beat on the living desk (or full-bleed), with the desk parallaxing against the main card */
 export const KineticBeat: React.FC<{ children: React.ReactNode; card?: Card; hero?: boolean; seed?: number; hideLogo?: number }> = ({ children, card, hero, seed = 0, hideLogo }) => {
+  const clock = useBeatClock();
   const px = card ? (960 - card.v.x) * 0.12 : 0, py = card ? (540 - card.v.y) * 0.12 : 0;
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
       {!hero && <Desk px={px} py={py} seed={seed} />}
       {children}
-      <ChannelLogo hide={hideLogo} />
+      <ChannelLogo hide={hideLogo === undefined ? undefined : clock.toNew(hideLogo)} />
     </AbsoluteFill>
   );
 };
 
 /** 12-frame tactile paper transition applied to the incoming beat (the outgoing beat keeps rendering underneath) */
 export const TransitionIn: React.FC<{ kind: Trans; children: React.ReactNode }> = ({ kind, children }) => {
-  const { f } = useT();
+  const f = useCurrentFrame(); // transitions run on real frames, not the beat clock
   if (kind === "none" || f >= TRANS_FRAMES) return <AbsoluteFill>{children}</AbsoluteFill>;
   const x = clamp01(f / TRANS_FRAMES);
   const e = 1 - Math.pow(1 - x, 3);

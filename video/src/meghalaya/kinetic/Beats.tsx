@@ -7,13 +7,14 @@ import { HighlighterSweep, Kinetic } from "./HighlighterSweep";
 import { AnimatedCallout } from "./AnimatedCallout";
 import { InfoCard, InkStamp, Pill, StampBadge } from "./Badges";
 import {
-  CorrosionMeter, FloodWave, FlowPath, FootPress, LifespanBars, Magnifier, Odometer, RaceBars, Rings, StepList, TapeMeasure, TimelineBar,
+  FloodWave, FlowPath, FootPress, LifespanBars, Magnifier, Odometer, RaceBars, Rings, StepList, TapeMeasure, TimelineBar,
   VascularMerge, WaterLevel, WeightArrows, WindArrows,
 } from "./AnimatedChart";
-import { CARD, EMERALD, INK, OCHRE, RED, RUST, SAGE, SANS, SERIF, WATER, clamp01, ramp, useT } from "./motion";
+import { CARD, EMERALD, INK, OCHRE, RED, RUST, SAGE, SANS, SERIF, SOFT, WATER, clamp01, lerp, paperFloat, ramp, useT } from "./motion";
 
 /*
- * 28 kinetic beats. All times are beat-local seconds, cut to the narration word timings.
+ * 28 kinetic beats. All times are beat-local seconds on the original 9:30 slot timeline (BEAT_STARTS);
+ * timing.ts maps them onto the packed, audio-first timeline so each beat still lands on its words.
  *
  * Layout zones (no graphic sits on top of another, and no text sits on a picture card):
  *   TOP BAND      y 30–230   headlines (max two lines, one at a time)
@@ -79,6 +80,16 @@ const PinDrop: React.FC<{ at: number; x: number; y: number; lx: number; ly: numb
   );
 };
 
+/** paper region tag pinned onto a map plate (plate coordinates) */
+const RegionTag: React.FC<{ at: number; x: number; y: number; text: string }> = ({ at, x, y, text }) => {
+  const { t, sp } = useT();
+  if (t < at) return null;
+  const p = sp(at);
+  return (
+    <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) scale(${p}) rotate(-2deg)`, opacity: clamp01(p * 2), background: CARD, color: INK, fontFamily: SANS, fontWeight: 900, fontSize: 46, letterSpacing: 3, padding: "10px 26px", borderLeft: `10px solid ${EMERALD}`, boxShadow: "0 0 0 5px #FFFFFF, 0 12px 24px rgba(0,0,0,0.3)", whiteSpace: "nowrap" }}>{text}</div>
+  );
+};
+
 /* B1 · 0–20 · hero clip_1: the steel bridge fails */
 export const B1: React.FC = () => {
   const c = useCard([{ ...FULL, at: 0 }, { at: 0, z: 1.12, fy: 0.55, dur: 12 }, { at: 12.3, z: 1.42, fx: 0.5, fy: 0.78, soft: true }, { at: 16.8, z: 1.15, fy: 0.55, soft: true }], "none", { bleed: true, shake: 6 });
@@ -113,7 +124,8 @@ export const B2: React.FC = () => {
       <Kinetic at={2.2} x={HX} y={HY} lines={["ONE CORNER OF", "NORTHEAST {{INDIA}}"]} size={HS} out={9.3} />
       <InkStamp at={7.0} x={RCX} y={560} lines={["OBLITERATES", "IT"]} size={56} rot={-8} out={9.3} />
       <Kinetic at={10.0} x={PX} y={290} lines={["THE LIVING", "[[ROOT BRIDGES]]", "OF MEGHALAYA"]} size={80} serif rot={-1} stagger={0.1} />
-      <AnimatedCallout at={11.5} anchor={c.at(0.5, 0.45)} label={[PX + 10, 720]} text="Khasi & Jaintia communities" sub="CENTURIES-OLD ENGINEERING" size={28} />
+      <AnimatedCallout at={13.1} anchor={c.at(0.5, 0.45)} label={[PX + 10, 680]} text="Khasi · Jaintia · Garo" sub="MEGHALAYA’S THREE INDIGENOUS PEOPLES" size={30} out={15.7} />
+      <AnimatedCallout at={15.9} anchor={c.at(0.5, 0.72)} label={[PX + 10, 680]} text="Khasi & Jaintia Hills" sub="HOME OF THE LIVING ROOT BRIDGES" size={30} />
       <Kinetic at={17.5} x={HX} y={HY} lines={["GROWN, {{NOT BUILT.}}"]} size={HS} />
     </KineticBeat>
   );
@@ -126,6 +138,9 @@ export const B3: React.FC = () => {
   return (
     <KineticBeat card={c} seed={3}>
       <KineticCard card={c} src={P(2)}>
+        <RegionTag at={18.4} x={470} y={560} text="GARO HILLS" />
+        <RegionTag at={18.8} x={1010} y={300} text="KHASI HILLS" />
+        <RegionTag at={19.2} x={1500} y={600} text="JAINTIA HILLS" />
         <WindArrows at={17.8} paths={[[[700, 1080], [850, 900], [1000, 760]], [[1100, 1100], [1110, 900], [1060, 770]], [[1500, 1080], [1340, 900], [1140, 780]]]} />
       </KineticCard>
       <Kinetic at={4.8} x={HX} y={HY} lines={["WHY WAIT [[30 YEARS]]", "TO GROW A BRIDGE?"]} size={HS} out={8.6} />
@@ -149,7 +164,7 @@ export const B4: React.FC = () => {
         <AnimatedCallout at={1.0} anchor={c.at(0.5, 0.64)} label={[RC, 640]} text="Mawsynram" sub="WETTEST PLACE ON EARTH" color={WATER} />
         <AnimatedCallout at={1.6} anchor={c.at(0.57, 0.62)} label={[RC, 440]} text="Sohra (Cherrapunji)" color={WATER} />
       </Fade>
-      <Kinetic at={2.8} x={HX} y={HY} lines={["CLOUDS SLAM THE", "SOUTHERN {{ESCARPMENT}}"]} size={HS} out={6.8} />
+      <Kinetic at={2.8} x={HX} y={HY} lines={["CLOUDS SLAM THE SOUTHERN", "{{KHASI & JAINTIA HILLS}}"]} size={HS} out={6.8} />
       <Kinetic at={7.4} x={PX + 10} y={300} lines={["ANNUAL RAINFALL"]} size={34} strip={false} color={EMERALD} rot={0} />
       <Fade from={7.3}><div style={{ position: "absolute", left: PX, top: 355 }}><Odometer at={7.4} value={11871} size={104} suffix="MM / YR" dur={2.6} /></div></Fade>
       <RaceBars at={13.5} x={PX - 90} y={560} w={860} max={11871} rows={[{ label: "London", value: 600, color: SAGE }, { label: "Seattle", value: 950, color: SAGE }, { label: "Meghalaya", value: 11871, color: WATER }]} />
@@ -173,22 +188,85 @@ export const B5: React.FC = () => {
   );
 };
 
-/* B6 · 110–135 · pan to rusted cables + corrosion meter + RIGID STRUCTURES FAIL */
-export const B6: React.FC = () => {
-  const c = useCard([{ ...W, rot: 1.5, z: 1.65, fx: 0.86, fy: 0.3, at: 0 }, { at: 7.6, z: 1, fx: 0.5, fy: 0.5, soft: true }, { at: 16, ...SPL }], "none", { seed: 6 });
+/* B6 · 110–135 · steel & concrete decay. Strict flex split, nothing positioned on top of anything else:
+ *   TOP BAND   headlines, one at a time
+ *   LEFT 55%   rusted steel diorama card (pans across the cables, then settles)
+ *   RIGHT 40%  corrosion thermometer widget, then the RIGID STRUCTURES FAIL stamp beneath it */
+const DecayCard: React.FC = () => {
+  const { t, f, sp } = useT();
+  const enter = sp(0);
+  const pan = sp(7.6, SOFT);
+  const z = lerp(1.65, 1, pan), fx = lerp(0.86, 0.5, pan), fy = lerp(0.3, 0.5, pan);
+  const fl = paperFloat(f, 6, 0.8);
+  const w = 968, h = (w * 9) / 16, Wi = w * z, Hi = h * z;
+  const L = Math.min(0, Math.max(w - Wi, w / 2 - fx * Wi)), T = Math.min(0, Math.max(h - Hi, h / 2 - fy * Hi));
   return (
-    <KineticBeat card={c} seed={6}>
-      <KineticCard card={c} src={P(3)} fx={<RainStreaks n={60} opacity={0.3} />} />
-      <Fade out={7.4}><CorrosionMeter at={0.3} x={RCX} y={640} r={150} dur={4.5} label="CORROSION" /></Fade>
-      <Kinetic at={0.2} x={HX} y={HY} lines={["HUMIDITY → {{RUST}}"]} accent={RUST} size={HS} out={7.4} />
-      <Kinetic at={2.8} x={HX} y={HY + 90} lines={["WOODEN PLANKS → {{MUSH}}"]} accent={RUST} size={HS} out={7.4} />
-      <Kinetic at={5.6} x={RC} y={300} lines={["…IN A SINGLE", "[[MONSOON SEASON]]"]} size={36} out={7.4} />
-      <InkStamp at={10.1} x={790} y={140} lines={["RIGID STRUCTURES FAIL"]} size={70} rot={-3} out={15.6} />
-      <Kinetic at={14.7} x={RC} y={420} lines={["NATURE WILL", "{{TEAR IT DOWN}}"]} accent={RUST} size={44} out={15.8} />
-      <Kinetic at={16.3} x={PX + 20} y={400} lines={["SO WHAT", "CAN [[SURVIVE]]?"]} size={92} serif stagger={0.12} />
-    </KineticBeat>
+    <div style={{ position: "relative", width: w, height: h, overflow: "hidden", background: "#EDE7D8", transform: `rotate(${-1.2 + fl.rot}deg) translateY(${fl.y}px) scale(${lerp(0.9, 1, Math.min(1, enter))})`, opacity: clamp01(t * 6 + 0.4), boxShadow: "0 0 0 6px #FFFFFF, 0 16px 32px rgba(0,0,0,0.22), 0 34px 60px rgba(40,30,10,0.18)" }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `translate(${L}px, ${T}px) scale(${Wi / 1920})` }}>
+        <Img src={staticFile(P(3))} style={{ width: 1920, height: 1080, display: "block" }} />
+        <RainStreaks n={60} opacity={0.3} />
+      </div>
+      <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 40px rgba(60,40,10,0.12)" }} />
+    </div>
   );
 };
+
+/** corrosion thermometer: a dial that creeps from 0 to 100 % rust, laid out as a normal block (no absolute coordinates) */
+const CorrosionGauge: React.FC<{ at: number; dur: number }> = ({ at, dur }) => {
+  const { t, sp } = useT();
+  const pin = sp(at);
+  const p = ramp(t, at + 0.4, dur);
+  const r = 150, cx = 200, cy = 190;
+  const a = Math.PI * (1 - p), jitter = p > 0.97 ? Math.sin(t * 40) * 1.5 : 0;
+  const arc = (a0: number, a1: number) => `M${cx + Math.cos(a0) * r} ${cy - Math.sin(a0) * r} A${r} ${r} 0 0 1 ${cx + Math.cos(a1) * r} ${cy - Math.sin(a1) * r}`;
+  return (
+    <div style={{ width: "100%", boxSizing: "border-box", background: CARD, borderRadius: 18, padding: "22px 24px 18px", boxShadow: "0 0 0 6px #FFFFFF, 0 18px 36px rgba(0,0,0,0.25)", display: "flex", alignItems: "center", gap: 20, transform: `scale(${Math.min(1.04, pin)})`, opacity: clamp01(pin * 2) }}>
+      <svg width={400} height={210} viewBox="0 0 400 210" style={{ flex: "0 0 auto" }}>
+        <path d={arc(Math.PI, 0)} fill="none" stroke="#E2DCCB" strokeWidth={38} />
+        {p > 0.002 && <path d={arc(Math.PI, Math.PI * (1 - p))} fill="none" stroke={RUST} strokeWidth={38} />}
+        {Array.from({ length: 11 }, (_, i) => { const q = Math.PI * (1 - i / 10); return <line key={i} x1={cx + Math.cos(q) * (r - 30)} y1={cy - Math.sin(q) * (r - 30)} x2={cx + Math.cos(q) * (r - 48)} y2={cy - Math.sin(q) * (r - 48)} stroke={INK} strokeWidth={i % 5 ? 2 : 4} />; })}
+        <line x1={cx} y1={cy} x2={cx + Math.cos(a) * (r - 26)} y2={cy - Math.sin(a) * (r - 26) + jitter} stroke={INK} strokeWidth={8} strokeLinecap="round" />
+        <circle cx={cx} cy={cy} r={17} fill={INK} />
+      </svg>
+      <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
+        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 24, letterSpacing: 5, color: INK }}>CORROSION</div>
+        <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 84, lineHeight: 1, color: RUST }}>{Math.round(p * 100)}%</div>
+        <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontSize: 24, color: EMERALD }}>one monsoon season</div>
+      </div>
+    </div>
+  );
+};
+
+/** ink stamp that thumps down inside its own reserved slot */
+const FlowStamp: React.FC<{ at: number; lines: string[]; size?: number; rot?: number }> = ({ at, lines, size = 56, rot = -3 }) => {
+  const { t, sp } = useT();
+  const p = sp(at, { mass: 0.8, damping: 9, stiffness: 160 });
+  const o = t < at ? 0 : clamp01((t - at) * 7);
+  return (
+    <div style={{ border: `8px solid ${RUST}`, outline: `3px solid ${RUST}`, outlineOffset: 6, padding: "12px 30px", color: RUST, fontFamily: SANS, fontWeight: 900, textAlign: "center", background: "rgba(249,247,241,0.94)", whiteSpace: "nowrap", boxShadow: "0 12px 26px rgba(0,0,0,0.25)", opacity: o, transform: `rotate(${rot}deg) scale(${lerp(2.2, 1, Math.min(1.1, p))})` }}>
+      {lines.map((l, i) => <div key={i} style={{ fontSize: size, letterSpacing: 2, lineHeight: 1.1 }}>{l}</div>)}
+    </div>
+  );
+};
+
+export const B6: React.FC = () => (
+  <KineticBeat seed={6}>
+    <Kinetic at={0.2} x={HX} y={HY} lines={["HUMIDITY → {{RUST}}"]} accent={RUST} size={HS} out={5.4} />
+    <Kinetic at={2.8} x={HX} y={HY + 90} lines={["WOODEN PLANKS → {{MUSH}}"]} accent={RUST} size={HS} out={5.4} />
+    <Kinetic at={5.6} x={HX} y={HY} lines={["…IN A SINGLE [[MONSOON SEASON]]"]} size={HS} out={9.9} />
+    <Kinetic at={10.2} x={HX} y={HY} lines={["BUILD A {{RIGID}} STRUCTURE HERE…"]} accent={RUST} size={HS} out={14.4} />
+    <Kinetic at={14.6} x={HX} y={HY} lines={["…NATURE WILL {{TEAR IT DOWN}}"]} accent={RUST} size={HS} />
+    <div style={{ position: "absolute", left: 0, right: 0, top: 262, height: 620, boxSizing: "border-box", padding: "0 80px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 48 }}>
+      <div style={{ width: "55%", flex: "0 0 55%", display: "flex", justifyContent: "flex-start", alignItems: "center", position: "relative", zIndex: 1 }}>
+        <DecayCard />
+      </div>
+      <div style={{ width: "40%", flex: "0 0 40%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 44, position: "relative", zIndex: 2 }}>
+        <div style={{ width: "100%", position: "relative", zIndex: 2 }}><CorrosionGauge at={0.3} dur={4.5} /></div>
+        <div style={{ position: "relative", zIndex: 3 }}><FlowStamp at={10.1} lines={["RIGID STRUCTURES", "FAIL"]} size={50} /></div>
+      </div>
+    </div>
+  </KineticBeat>
+);
 
 /* B7 · 135–155 · hero clip_4: the rubber fig */
 export const B7: React.FC = () => {
@@ -205,7 +283,7 @@ export const B7: React.FC = () => {
       <Grade />
       <Kinetic at={4.1} x={110} y={90} lines={["THE ONLY MATERIAL STRONG", "ENOUGH TO {{SURVIVE}}…"]} size={56} out={9.3} />
       <Kinetic at={9.5} x={110} y={90} lines={["…WAS ALREADY [[GROWING]]", "ON THE RIVERBANKS"]} size={56} out={18.5} />
-      <InfoCard at={11.5} x={1140} y={600} w={680} from="right" kicker="Field guide · species" title={<i>Ficus elastica</i>} sub={<HighlighterSweep at={14.2}>Indian Rubber Fig</HighlighterSweep>} body="Native to the Khasi Hills riverbanks" />
+      <InfoCard at={11.5} x={1140} y={600} w={680} from="right" kicker="Field guide · species" title={<i>Ficus elastica</i>} sub={<HighlighterSweep at={14.2}>Indian Rubber Fig</HighlighterSweep>} body="Riverbanks of the Khasi & Jaintia Hills" />
     </KineticBeat>
   );
 };
@@ -213,7 +291,7 @@ export const B7: React.FC = () => {
 /* B8 · 155–175 · macro on the branches, emerald arrows down the aerial roots */
 const ROOT_X = [0.352, 0.4, 0.563, 0.61, 0.66];
 export const B8: React.FC = () => {
-  const c = useCard([{ ...FULL, z: 1.6, fx: 0.5, fy: 0.28, at: 0 }, { at: 9.7, z: 1.45, fy: 0.72, soft: true }, { at: 15, z: 1.0, fy: 0.5, soft: true }], "none", { bleed: true, shake: 2 });
+  const c = useCard([{ ...FULL, z: 1.6, fx: 0.5, fy: 0.28, at: 0 }, { at: 9.7, z: 1.45, fy: 0.72, soft: true }, { at: 12.9, z: 1.0, fy: 0.5, soft: true }], "none", { bleed: true, shake: 2 });
   return (
     <KineticBeat card={c} hero>
       <KineticCard card={c} src={P(4)} bleed clip="clip_4_ficus_sway.mp4" fx={<>
@@ -246,7 +324,7 @@ export const B9: React.FC = () => {
 
 /* B10 · 198–220 · zoom into the tube, glowing root path across the stream */
 export const B10: React.FC = () => {
-  const c = useCard([{ ...W, rot: -1, z: 1.5, fx: 0.45, fy: 0.56, at: 0 }, { at: 11, z: 1, fx: 0.5, fy: 0.5, soft: true }, { at: 15, ...SPL }], "none", { seed: 10 });
+  const c = useCard([{ ...W, rot: -1, z: 1.5, fx: 0.45, fy: 0.56, at: 0 }, { at: 11, z: 1, fx: 0.5, fy: 0.5, soft: true }, { at: 12.6, ...SPL }], "none", { seed: 10 });
   return (
     <KineticBeat card={c} seed={10}>
       <KineticCard card={c} src={P(5)}>
@@ -254,9 +332,9 @@ export const B10: React.FC = () => {
         <FlowPath at={6.5} pts={[px(0.69, 0.59), px(0.725, 0.72), px(0.8, 0.66), px(0.87, 0.6)]} dur={4} width={12} />
       </KineticCard>
       <Kinetic at={3.1} x={HX} y={HY} lines={["LAID ACROSS LIKE", "NATURAL {{PIPES}}"]} size={HS} out={10.8} />
-      <Kinetic at={6.5} x={RC} y={360} lines={["ROOTS THREADED", "{{THROUGH THE TUBE}}"]} size={38} out={14.6} />
+      <Kinetic at={6.5} x={RC} y={360} lines={["ROOTS THREADED", "{{THROUGH THE TUBE}}"]} size={38} out={12.3} />
       <Kinetic at={12.4} x={HX} y={HY} lines={["[[INCH BY INCH]] →", "THE OPPOSITE BANK"]} size={HS} />
-      <StepList x={PX} y={330} w={720} title="HOW A ROOT BRIDGE IS GUIDED" titleAt={15.2} items={[{ at: 15.5, text: "Lay a hollow palm trunk" }, { at: 16.0, text: "Thread young aerial roots" }, { at: 16.5, text: "Guide them across the river" }, { at: 17.0, text: "Anchor in the far bank" }]} />
+      <StepList x={PX} y={330} w={720} title="HOW A ROOT BRIDGE IS GUIDED" titleAt={12.9} items={[{ at: 13.2, text: "Lay a hollow palm trunk" }, { at: 13.6, text: "Thread young aerial roots" }, { at: 14.0, text: "Guide them across the river" }, { at: 14.4, text: "Anchor in the far bank" }]} />
     </KineticBeat>
   );
 };
@@ -272,7 +350,7 @@ export const B11: React.FC = () => {
         <Dapple />
       </>} />
       <Grade />
-      <Kinetic at={0.6} x={110} y={90} lines={["ONCE THE ROOTS REACH", "THE OTHER SIDE…"]} size={54} out={5.8} />
+      <Kinetic at={3.5} x={110} y={90} lines={["ONCE THE ROOTS REACH", "THE OTHER SIDE…"]} size={54} out={5.8} />
       <Kinetic at={6.1} x={110} y={90} lines={["ANCHORED DEEP", "INTO THE {{SOIL}}"]} size={60} out={10.8} />
       <InfoCard at={11.3} x={110} y={470} w={860} kicker="Definition" title="INOSCULATION" titleSize={74} sub={<>Nature’s <HighlighterSweep at={13.9}>Self-Grafting</HighlighterSweep></>} body={<><i>(noun)</i> · in-oss-kyoo-LAY-shun</>} />
     </KineticBeat>
@@ -281,18 +359,18 @@ export const B11: React.FC = () => {
 
 /* B12 · 242–265 · magnifiers on fusing roots + vascular merge */
 export const B12: React.FC = () => {
-  const c = useCard([{ ...W, rot: 2, at: 0 }, { at: 3.3, ...SPL }, { at: 12, z: 1.9, fx: 0.44, fy: 0.58, soft: true }, { at: 17.5, z: 1, soft: true }], "drop", { seed: 12 });
+  const c = useCard([{ ...W, rot: 2, at: 0 }, { at: 3.3, ...SPL }, { at: 7.0, z: 1.9, fx: 0.44, fy: 0.58, soft: true }], "drop", { seed: 12 });
   return (
     <KineticBeat card={c} seed={12}>
       <KineticCard card={c} src={P(6)} fx={<Glints rect={[0.3, 0.3, 0.8, 0.8]} n={10} />}>
-        <Magnifier at={0.5} x={845} y={626} r={120} out={11.5} />
-        <Magnifier at={0.8} x={1190} y={464} r={120} out={11.5} />
-        <Rings at={12} x={845} y={626} r={190} out={18} />
+        <Magnifier at={0.5} x={845} y={626} r={120} out={6.8} />
+        <Magnifier at={0.8} x={1190} y={464} r={120} out={6.8} />
+        <Rings at={7.0} x={845} y={626} r={190} />
       </KineticCard>
-      <Kinetic at={1.7} x={HX} y={HY} lines={["OUTER {{BARK}} WEARS AWAY"]} size={HS} out={11.6} />
+      <Kinetic at={1.7} x={HX} y={HY} lines={["OUTER {{BARK}} WEARS AWAY"]} size={HS} out={6.9} />
       <VascularMerge at={3.3} x={PX} y={300} w={750} h={380} />
       <Kinetic at={5.6} x={PX + 10} y={730} lines={["ONE CONTINUOUS", "[[LIVING ORGANISM]]"]} size={50} />
-      <Kinetic at={12} x={HX} y={HY} lines={["THE ROOTS {{FUSE}} — PERMANENTLY"]} size={HS} />
+      <Kinetic at={7.0} x={HX} y={HY} lines={["THE ROOTS {{FUSE}} — PERMANENTLY"]} size={HS} />
     </KineticBeat>
   );
 };
@@ -346,15 +424,15 @@ export const B15: React.FC = () => {
   );
 };
 export const B16: React.FC = () => {
-  const c = useCard([{ ...PANEL, fx: 0.61, at: 0 }, { at: 8, fx: 0.83, soft: true }, { at: 15, ...W, y: 580 }], "none", { seed: 15 });
+  const c = useCard([{ ...PANEL, fx: 0.61, at: 0 }, { at: 8, fx: 0.83, soft: true }, { at: 13.6, ...W, y: 580 }], "none", { seed: 15 });
   return (
     <KineticBeat card={c} seed={15}>
       <KineticCard card={c} src={P(8)} />
       <TimelineBar x0={330} x1={1560} y={1005} stops={STAGES(22)} start={-22} />
       <Kinetic at={2.6} x={HX} y={HY} lines={["THE PLANTER [[RARELY WALKS IT]]"]} size={50} out={8.5} />
-      <Kinetic at={8.8} x={HX} y={HY} lines={["A DELIBERATE, {{PATIENT}} ACT"]} size={50} out={14.6} />
-      <Kinetic at={14.8} x={HX} y={HY} lines={["BUILT FOR {{CHILDREN}} & GRANDCHILDREN"]} size={50} />
-      <StampBadge at={15.4} x={RCX} y={520} ring="BUILT FOR THE NEXT GENERATION • " center={["FOR", "GRAND-", "CHILDREN"]} d={340} />
+      <Kinetic at={8.8} x={HX} y={HY} lines={["A DELIBERATE, {{PATIENT}} ACT"]} size={50} out={13.3} />
+      <Kinetic at={13.4} x={HX} y={HY} lines={["BUILT FOR {{CHILDREN}} & GRANDCHILDREN"]} size={50} />
+      <StampBadge at={13.9} x={RCX} y={520} ring="BUILT FOR THE NEXT GENERATION • " center={["FOR", "GRAND-", "CHILDREN"]} d={340} />
     </KineticBeat>
   );
 };
@@ -447,14 +525,13 @@ export const B21: React.FC = () => {
 
 /* B22 · 440–460 · LONGEST LIVING ROOT BRIDGE stamp, then field atlas */
 export const B22: React.FC = () => {
-  const c = useCard([{ ...W, rot: -1, z: 1.4, at: 0 }, { at: 8, ...SPL, z: 1 }], "none", { seed: 22 });
+  const c = useCard([{ ...W, rot: -1, z: 1.4, at: 0 }, { at: 5.2, z: 1.05, soft: true }], "none", { seed: 22 });
   return (
     <KineticBeat card={c} seed={22}>
       <KineticCard card={c} src={P(11)} fx={<><LiveRegion src={P(11)} id="b22r" rect={[0.45, 0.65, 0.8, 0.92]} speed={55} /><Mist y={0.3} opacity={0.3} /></>} />
-      <Kinetic at={1.0} x={HX} y={HY} lines={["HIGH ABOVE A", "[[ROARING CANYON]]"]} size={HS} out={7.7} />
-      <StampBadge at={4.1} x={RCX} y={540} ring="LONGEST LIVING ROOT BRIDGE ON EARTH • " center={["RANGTHILLIANG", "PYNURSLA"]} d={400} out={7.8} />
-      <Kinetic at={8.0} x={HX} y={HY} lines={["THE {{LONGEST}} KNOWN ON EARTH"]} size={HS} />
-      <StepList x={PX} y={330} w={720} title="FIELD ATLAS · MEGHALAYA" titleAt={8.3} items={[{ at: 8.7, text: "100+ living root bridges" }, { at: 9.2, text: "70+ villages connected" }, { at: 9.7, text: "50+ m longest span" }, { at: 10.2, text: "500+ year lifespan" }]} />
+      <Kinetic at={1.0} x={HX} y={HY} lines={["HIGH ABOVE A", "[[ROARING CANYON]]"]} size={HS} out={5.2} />
+      <StampBadge at={4.1} x={RCX} y={540} ring="LONGEST LIVING ROOT BRIDGE ON EARTH • " center={["RANGTHILLIANG", "PYNURSLA"]} d={400} />
+      <Kinetic at={5.4} x={HX} y={HY} lines={["THE {{LONGEST}} KNOWN ON EARTH"]} size={HS} />
     </KineticBeat>
   );
 };
@@ -465,8 +542,6 @@ export const B23: React.FC = () => {
   return (
     <KineticBeat card={c} seed={23}>
       <KineticCard card={c} src={P(12)} fx={<Pollen n={16} seed={23} opacity={0.5} />} />
-      <Pill at={0.8} x={RCX} y={420} big="100+" small="BRIDGES" size={46} out={5.2} />
-      <Pill at={1.6} x={RCX} y={540} big="70+" small="VILLAGES" size={46} out={5.2} />
       <Kinetic at={5.6} x={HX} y={HY} lines={["NEVER TRULY", "[[“FINISHED”]]"]} size={HS} out={8.8} />
       <Kinetic at={9.0} x={HX} y={HY} lines={["LIVING {{PARTNERSHIPS}}"]} size={HS} />
       <AnimatedCallout at={12.6} anchor={c.at(0.45, 0.42)} label={[RC, 400]} text="Local stewards" sub="GENERATION AFTER GENERATION" size={28} />
@@ -477,7 +552,7 @@ export const B23: React.FC = () => {
 
 /* B24 · 478–495 · maintenance pointers */
 export const B24: React.FC = () => {
-  const c = useCard([{ ...W, rot: -1, z: 1.45, fx: 0.58, fy: 0.62, at: 0 }, { at: 10, z: 1, fx: 0.5, fy: 0.5, soft: true }], "none", { seed: 24 });
+  const c = useCard([{ ...W, rot: -1, z: 1.45, fx: 0.58, fy: 0.62, at: 0 }, { at: 8.6, z: 1, fx: 0.5, fy: 0.5, soft: true }], "none", { seed: 24 });
   return (
     <KineticBeat card={c} seed={24}>
       <KineticCard card={c} src={P(12)} />
