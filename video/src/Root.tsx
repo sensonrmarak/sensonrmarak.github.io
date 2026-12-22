@@ -1,3 +1,4 @@
+import { TD_DEFAULT, TD_TL, TardigradeFilm, TardigradeSound, tdMetadata } from "./tardigrade/Video";
 import React from "react";
 import { Composition } from "remotion";
 import { Main } from "./Main";
@@ -97,6 +98,8 @@ export const RemotionRoot = () => (
     <Composition id="AlphaFold-Full" component={AlphaFoldFull} defaultProps={AF_DEFAULT} calculateMetadata={afMetadata} durationInFrames={AF_TL.total} fps={30} width={1920} height={1080} />
     {AF_TL.dur.map((fr, i) => <Composition key={`af${i}`} id={`AlphaFold-S${i + 1}`} component={AlphaFoldScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}
     <Composition id="MainComposition" component={ArchiveFilm} defaultProps={SW_DEFAULT} calculateMetadata={archiveMetadata} durationInFrames={SW_TL.total} fps={30} width={1920} height={1080} />
+    <Composition id="Tardigrades" component={TardigradeFilm} defaultProps={TD_DEFAULT} calculateMetadata={tdMetadata} durationInFrames={TD_TL.total} fps={30} width={1920} height={1080} />
+    <Composition id="Tardigrades-Sound" component={TardigradeSound} defaultProps={TD_DEFAULT} calculateMetadata={tdMetadata} durationInFrames={TD_TL.total} fps={30} width={320} height={180} />
     <Composition id="Stepwells-Sound" component={SoundOnly} defaultProps={SW_DEFAULT} calculateMetadata={archiveMetadata} durationInFrames={SW_TL.total} fps={30} width={320} height={180} />
     <Composition id="Stepwells-3D" component={Stepwell3DFull} defaultProps={W3_DEFAULT} calculateMetadata={w3Metadata} durationInFrames={W3_TL.total} fps={30} width={1920} height={1080} />
     {W3_TL.dur.map((fr, i) => <Composition key={`w3${i}`} id={`W3-S${i + 1}`} component={Stepwell3DScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}

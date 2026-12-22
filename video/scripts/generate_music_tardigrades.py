@@ -89,5 +89,5 @@ def geiger():
 if __name__ == "__main__":
     import sys
     D = "public/audio/tardigrades/"
-    if "sfx" not in sys.argv: save(D + "bg_music.mp3", music(), -19, True)
-    for f, l in ((droplet, -18), (glass_freeze, -19), (space_hum, -20), (geiger, -22), (paper_slide, -16)): save(D + f"sfx/{'print_slide' if f is paper_slide else f.__name__}.wav", f(), l)
+    if "sfx" not in sys.argv: save(D + "bg_music.mp3", music(), -21, True)
+    for f, l in ((droplet, -18), (glass_freeze, -19), (space_hum, -24), (geiger, -22), (paper_slide, -16)): save(D + f"sfx/{'print_slide' if f is paper_slide else f.__name__}.wav", f(), l)

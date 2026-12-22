@@ -1,0 +1,89 @@
+import React from "react";
+import { AbsoluteFill, Easing, Img, staticFile, useCurrentFrame } from "remotion";
+import { SANS, SERIF, clamp01, lerp, rnd, useSceneDur, useT } from "../stepwell/theme";
+
+/* Tardigrade film: photographs as prints on a microscopist's blueprint desk (layout engine shared in spirit with the stepwells film). */
+export { SANS, SERIF, clamp01, lerp, useT };
+export const PAPER = "#F3EFE4", GRID = "#E2DDD2", INK = "#18222F", MOSS = "#0F766E", OCEAN = "#0277B5", GOLD = "#F5C518", CORAL = "#DC2626", CARD = "#FCFAF4", MUTED = "#5F6872", SAND = "#E3C9A0", LINE = "rgba(24,34,47,0.28)";
+const EZ = Easing.bezier(0.22, 1, 0.36, 1);
+/** eased 0→1 (exponential ease-out) starting at `at` seconds */
+export const E = (t: number, at: number, d = 0.9) => EZ(clamp01((t - at) / d));
+export const LAND = { mass: 0.75, damping: 13, stiffness: 160 };
+export const STG = 0.3; // stagger between neighbouring elements
+const ST = (n: string) => staticFile(`tardigrades/sticker_${n}.png`);
+
+/* ── one continuous desk behind all scenes ── */
+const Corner: React.FC<{ size: number; rot: number; style: React.CSSProperties }> = ({ size, rot, style }) => <svg viewBox="-100 -100 200 200" width={size} height={size} style={{ position: "absolute", opacity: 0.32, ...style }}><g transform={`rotate(${rot})`} fill="none" stroke={MOSS} strokeWidth={0.8}><circle r={96} /><circle r={91} strokeDasharray="1 4" /><circle r={62} /><circle r={34} strokeDasharray="6 4" /><circle r={12} /><path d="M-96 0H96M0 -96V96" />{Array.from({ length: 41 }, (_, i) => { const v = -80 + i * 4, l = i % 5 ? 2 : 5; return <path key={i} d={`M${v} ${-l}V${l}M${-l} ${v}H${l}`} />; })}{Array.from({ length: 72 }, (_, i) => <path key={i} transform={`rotate(${i * 5})`} d={`M0 -96V${i % 6 ? -92 : -86}`} />)}</g></svg>;
+export const Desk: React.FC<{ total: number }> = ({ total }) => {
+  const f = useCurrentFrame(), t = f / 30, d = (f / total) * 144; // 12 px of drift per scene
+  return <AbsoluteFill style={{ background: PAPER, overflow: "hidden" }}>
+    <AbsoluteFill style={{ backgroundImage: `linear-gradient(${GRID} 1px, transparent 1px), linear-gradient(90deg, ${GRID} 1px, transparent 1px)`, backgroundSize: "48px 48px", backgroundPosition: `${d}px ${d * 0.6}px` }} />
+    <AbsoluteFill style={{ backgroundImage: "linear-gradient(#D3CCBD 1.3px, transparent 1.3px), linear-gradient(90deg, #D3CCBD 1.3px, transparent 1.3px)", backgroundSize: "240px 240px", backgroundPosition: `${d}px ${d * 0.6}px` }} />
+    <Corner size={420} rot={t * 1.4} style={{ right: -130, top: -130 }} /><Corner size={360} rot={-t * 1.1} style={{ left: -120, bottom: -120 }} />
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 75% at 50% 48%, transparent 60%, rgba(120,90,50,0.13) 100%)" }} />
+  </AbsoluteFill>;
+};
+/** hairline frame, crosshairs and 20 slow water droplets, above everything */
+export const DeskTop: React.FC = () => { const t = useCurrentFrame() / 30; return <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+  {Array.from({ length: 20 }, (_, i) => { const r = 4 + rnd(i, 5) * 9, x = rnd(i, 1) * 1920 + Math.sin(t * (0.1 + rnd(i, 2) * 0.12) + i) * 60, y = ((rnd(i, 3) * 1160 - t * (3 + rnd(i, 4) * 5) + 11600) % 1160) - 40; return <g key={i} opacity={0.2 + 0.14 * Math.sin(t * 0.5 + i)}><circle cx={x} cy={y} r={r} fill="#8CC6DE" fillOpacity={0.5} stroke="#4C9CC0" strokeWidth={1} /><circle cx={x - r * 0.35} cy={y - r * 0.35} r={r * 0.25} fill="#FFF" /></g>; })}
+  <rect x={20} y={20} width={1880} height={1040} fill="none" stroke={INK} strokeOpacity={0.5} strokeWidth={1.5} /><rect x={27} y={27} width={1866} height={1026} fill="none" stroke={INK} strokeOpacity={0.3} strokeWidth={1} />
+  {[[20, 20], [960, 20], [1900, 20], [20, 540], [1900, 540], [20, 1060], [960, 1060], [1900, 1060]].map(([x, y], i) => <path key={i} d={`M${x - 13} ${y}h26M${x} ${y - 13}v26`} stroke={INK} strokeWidth={2} />)}</svg>; };
+
+/* ── headline: words rise in, then a golden brush wipes across the [bracketed] phrase ── */
+export type H = { at: number; k: string; text: string };
+const Head: React.FC<{ h: H; out?: number }> = ({ h, out }) => {
+  const { t } = useT(), o = out === undefined ? 1 : 1 - E(t, out - 0.35, 0.35); if (t < h.at || o <= 0) return null; let n = 0;
+  return <div style={{ position: "absolute", left: 80, top: 58, fontFamily: SANS, opacity: o, whiteSpace: "nowrap" }}>
+    <div style={{ fontWeight: 700, fontSize: 21, letterSpacing: 5, color: MOSS, opacity: E(t, h.at, 0.6) }}>{h.k}</div>
+    <div style={{ fontWeight: 900, fontSize: 57, lineHeight: 1.2, letterSpacing: -0.5, color: INK, marginTop: 4 }}>{h.text.split(/(\[.*?\])/).filter(Boolean).map((s, i) => { const hi = s[0] === "[", w = s.replace(/[[\]]/g, ""), words = w.split(" ").map((x, j, a) => { const p = E(t, h.at + 0.1 + n++ * 0.07, 0.7); return <span key={j} style={{ display: "inline-block", whiteSpace: "pre", opacity: p, transform: `translateY(${(1 - p) * 34}px)` }}>{x + (j < a.length - 1 ? " " : "")}</span>; }); return hi ? <span key={i} style={{ position: "relative", display: "inline-block", padding: "0 12px", margin: "0 -4px" }}><span style={{ position: "absolute", inset: "9% 0 4%", background: GOLD, borderRadius: "5px 14px 7px 12px", transform: "skewX(-5deg)", clipPath: `inset(0 ${(1 - E(t, h.at + 0.55, 1.1)) * 100}% 0 0)` }} /><span style={{ position: "relative" }}>{words}</span></span> : <span key={i}>{words}</span>; })}</div>
+  </div>;
+};
+
+/* ── the archival print ── */
+export type Shot = [at: number, u: number, v: number, zoom: number];
+export type Ptr = { at: number; out?: number; y: number; u: number; v: number; c?: string; x?: number };
+export type Pt = (u: number, v: number) => [number, number];
+export const COL = 704;
+export const Scene: React.FC<{ n: number; dur: number; ratio: number; split: number; merge?: number; shots: Shot[]; heads: H[]; ptrs?: Ptr[]; out?: number; filter?: string; cap?: number; wide?: { w: number; h: number; cy: number }; inner?: React.ReactNode; over?: (pt: Pt, s: number) => React.ReactNode; children?: React.ReactNode }> = ({ n, ratio, split, merge, shots, heads, ptrs = [], out, filter, cap = 1.45, wide = { w: 1180, h: 750, cy: 578 }, inner, over, children }) => {
+  const { t, sp } = useT(), dur = useSceneDur(), p = E(t, split, 1.3) * (merge === undefined ? 1 : 1 - E(t, merge, 1.4));
+  const fr = lerp(ratio, Math.min(ratio, cap), p), fit = (w: number, h: number) => Math.min(w, h * fr), W = lerp(fit(wide.w, wide.h), fit(880, 690), p), HH = W / fr, left = lerp(1760, 968, p), cx = 80 + left / 2, cy = lerp(wide.cy, 578, p);
+  const cam = shots.slice(1).reduce<number[]>((a, s) => { const k = E(t, s[0], 2.2); return a.map((v, i) => lerp(v, s[i + 1], k)); }, shots[0].slice(1)); const z = cam[2] * (1 + 0.1 * clamp01(t / dur)), vis = (W - 16) / ((HH - 16) * ratio * z) /* share of the photo's width in view */, ox = Math.min(Math.max(0, 1 - vis), Math.max(0, cam[0] - vis / 2)), oy = Math.min(1 - 1 / z, Math.max(0, cam[1] - 0.5 / z));
+  const land = sp(0.05, LAND), fade = out === undefined ? 1 : 1 - E(t, out, 0.8), bob = Math.sin(t * 0.5) * 2.5, ih = HH - 16, iw = ih * ratio /* photo covers the frame */, fw = W - 16, y = cy + (1 - land) * 560 + bob, rot = lerp(-0.7, -0.35, p) + (1 - land) * 5;
+  const pt: Pt = (u, v) => [cx - fw / 2 + (u - ox) * z * iw, y - ih / 2 + (v - oy) * z * ih];
+  /** labels are pinned to the print's frame, never to the moving picture, so a camera move cannot push one off the photograph */
+  const pin: Pt = (u, v) => [cx + (u - 0.5) * fw, y + (v - 0.5) * ih];
+  return <AbsoluteFill>
+    <div style={{ opacity: fade }}>
+      {/* flex row: print on the left, engineering column on the right; the column slides in as the print makes room */}
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, overflow: "hidden", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 48, padding: "0 80px" }}>
+        <div style={{ width: left, height: 1080, flex: "0 0 auto", position: "relative" }}>
+          <div style={{ position: "absolute", left: left / 2 - W / 2, top: y - HH / 2, width: W, height: HH, boxSizing: "border-box", border: "8px solid #FFFFFF", borderRadius: 10, overflow: "hidden", boxShadow: "0 24px 60px rgba(24,34,47,0.24), 0 3px 8px rgba(24,34,47,0.18)", transform: `rotate(${rot}deg)`, opacity: clamp01(land * 3), background: "#FFF" }}>
+            <Img src={staticFile(`tardigrades/scene_${n}.jpg`)} style={{ position: "absolute", width: iw * z, height: ih * z, left: -ox * z * iw, top: -oy * z * ih, filter }} />
+            {inner && <div style={{ position: "absolute", width: iw * z, height: ih * z, left: -ox * z * iw, top: -oy * z * ih }}>{inner}</div>}
+            <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 0 1px rgba(24,34,47,0.35), inset 0 0 60px rgba(24,34,47,0.18)" }} />
+          </div>
+        </div>
+        <div style={{ width: COL, height: 710, flex: "0 0 auto", position: "relative", marginTop: 20, opacity: clamp01(p * 1.4 - 0.1) }}>{children}</div>
+      </div>
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible" }}>{ptrs.map((q, i) => { const o = q.out === undefined ? 1 : 1 - E(t, q.out, 0.4); if (t < q.at || o <= 0) return null; const [x1, y1] = pt(q.u, q.v), x0 = q.x ?? 1134, k = E(t, q.at, 0.9), d = E(t, q.at + 0.65, 0.5), pu = (t - q.at - 0.8) % 1.8, c = q.c ?? INK, path = `M${x0} ${q.y} H${x0 - 46} L${x1} ${y1}`;
+        return <g key={i} opacity={o} fill="none"><path d={path} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k} stroke="#FFF" strokeWidth={8} strokeLinejoin="round" opacity={0.85} /><path d={path} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k} stroke={c} strokeWidth={3.5} strokeLinejoin="round" />{d > 0 && <><circle cx={x1} cy={y1} r={11 * d} fill={c} stroke="#FFF" strokeWidth={4} />{pu > 0 && <circle cx={x1} cy={y1} r={11 + E(pu, 0, 1.5) * 34} stroke={c} strokeWidth={3} opacity={1 - clamp01(pu / 1.4)} />}</>}</g>; })}</svg>
+      {over?.(pin, z)}
+      {heads.map((h, i) => <Head key={i} h={h} out={heads[i + 1]?.at} />)}
+    </div>
+  </AbsoluteFill>;
+};
+/* ── label pinned to a point of the photograph ── */
+export const Tag: React.FC<{ at: number; out?: number; p: [number, number]; c?: string; dark?: boolean; children: React.ReactNode }> = ({ at, out, p, c = MOSS, children }) => { const { t, sp } = useT(), o = out === undefined ? 1 : 1 - E(t, out, 0.4); if (t < at || o <= 0) return null; const s = sp(at, LAND); return <div style={{ position: "absolute", left: p[0], top: p[1], transform: `translate(-50%,-50%) scale(${0.7 + 0.3 * s})`, opacity: o * clamp01(s * 2), background: CARD, borderLeft: `8px solid ${c}`, padding: "12px 22px", fontFamily: SANS, fontWeight: 800, fontSize: 31, color: INK, whiteSpace: "nowrap", boxShadow: "0 12px 28px rgba(24,34,47,0.3)" }}>{children}</div>; };
+/* ── right column ── */
+/** a set of stacked panels shown between `at` and `out` */
+export const Page: React.FC<{ at: number; out?: number; children: React.ReactNode; gap?: number }> = ({ at, out, children, gap = 22 }) => { const { t } = useT(), o = out === undefined ? 1 : 1 - E(t, out - 0.4, 0.4); if (t < at - 0.05 || o <= 0) return null; return <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap, opacity: o, transform: `translateY(${(1 - o) * -16}px)` }}>{children}</div>; };
+export const Box: React.FC<{ at: number; k?: string; c?: string; style?: React.CSSProperties; children: React.ReactNode }> = ({ at, k, c, style, children }) => { const { t } = useT(), p = E(t, at, 0.9); return <div style={{ boxSizing: "border-box", width: "100%", background: CARD, border: `1.5px solid ${LINE}`, borderTop: c ? `6px solid ${c}` : `1.5px solid ${LINE}`, padding: "18px 24px", boxShadow: "0 16px 38px rgba(24,34,47,0.13)", opacity: p, transform: `translateX(${(1 - p) * 46}px)`, fontFamily: SANS, color: INK, ...style }}>{k && <div style={{ fontWeight: 700, fontSize: 19, letterSpacing: 3, color: MUTED, marginBottom: 8, whiteSpace: "nowrap" }}>{k}</div>}{children}</div>; };
+export const Stat: React.FC<{ at: number; k: string; v: React.ReactNode; sub?: React.ReactNode; c?: string; size?: number; icon?: React.ReactNode }> = ({ at, k, v, sub, c = OCEAN, size = 44, icon }) => { const { t } = useT(), p = E(t, at, 0.9), q = E(t, at + 0.25, 0.8); return <div style={{ boxSizing: "border-box", width: "100%", display: "flex", alignItems: "center", gap: 22, background: CARD, border: `1.5px solid ${LINE}`, padding: "16px 24px 18px 32px", position: "relative", boxShadow: "0 16px 38px rgba(24,34,47,0.13)", opacity: p, transform: `translateX(${(1 - p) * 46}px)`, fontFamily: SANS }}>
+  <div style={{ position: "absolute", left: 0, top: 0, width: 9, height: `${q * 100}%`, background: c }} />{icon}
+  <div style={{ minWidth: 0 }}><div style={{ fontWeight: 700, fontSize: 19, letterSpacing: 3, color: MUTED, whiteSpace: "nowrap" }}>{k}</div><div style={{ fontWeight: 900, fontSize: size, lineHeight: 1.12, color: c, fontVariantNumeric: "tabular-nums", opacity: q }}>{v}</div>{sub && <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 26, color: INK, marginTop: 3 }}>{sub}</div>}</div></div>; };
+export const Count: React.FC<{ at: number; from?: number; to: number; d?: number; pre?: string; suf?: string }> = ({ at, from = 0, to, d = 1.8, pre = "", suf = "" }) => { const { t } = useT(); return <>{pre}{Math.round(lerp(from, to, E(t, at, d))).toLocaleString("en-US").replace("-", "−")}{suf}</>; };
+/** a stroke that draws itself */
+export const Draw: React.FC<{ d: string; at: number; dur?: number; c?: string; w?: number; o?: number }> = ({ d, at, dur = 1.2, c = INK, w = 3, o = 1 }) => { const { t } = useT(); return t < at ? null : <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - E(t, at, dur)} opacity={o} />; };
+export const Arrow: React.FC<{ x: number; y: number; len: number; at: number; c: string; w?: number; ang?: number; pulse?: number }> = ({ x, y, len, at, c, w = 13, ang = 0, pulse = 0 }) => { const { t } = useT(), p = E(t, at, 0.8); if (p <= 0) return null; const L = len * p, s = Math.sin(t * 2.4 + pulse) * 4; return <g transform={`translate(${x} ${y}) rotate(${ang}) translate(${s} 0)`} fill={c}><rect x={0} y={-w / 2} width={Math.max(0, L - w * 1.7)} height={w} rx={2} /><path d={`M${L} 0 L${L - w * 2} ${-w * 1.35} V${w * 1.35}Z`} /></g>; };
+export const T: React.FC<{ x: number; y: number; s?: number; c?: string; a?: "start" | "middle" | "end"; w?: number; o?: number; children: React.ReactNode }> = ({ x, y, s = 22, c = INK, a = "start", w = 700, o = 1, children }) => <text x={x} y={y} fontFamily={SANS} fontSize={s} fontWeight={w} fill={c} textAnchor={a} opacity={o}>{children}</text>;
+export const Sticker: React.FC<{ n: string; at: number; h: number; rot?: number; children?: React.ReactNode }> = ({ n, at, h, rot = -4, children }) => { const { t, sp } = useT(), s = sp(at, LAND); return <div style={{ position: "relative", flex: "0 0 auto", height: h, transform: `scale(${s}) rotate(${rot + (1 - s) * -14 + Math.sin(t * 0.9) * 0.8}deg)`, opacity: clamp01(s * 3) }}><Img src={ST(n)} style={{ height: h, display: "block", filter: "drop-shadow(0 12px 16px rgba(24,34,47,0.32))" }} />{children}</div>; };

@@ -6,6 +6,8 @@
     "render": "remotion render Main out/video.mp4 --gl=angle",
     "render:stepwells-3d": "remotion render src/index.ts Stepwells-3D out/stepwells_3d.mp4 --gl=angle",
     "preview:stepwells-3d": "remotion render src/index.ts Stepwells-3D out/stepwells_3d_0-90.mp4 --frames=0-90 --gl=angle",
+    "render:tardigrades": "remotion render src/index.ts Tardigrades out/tardigrades.mp4",
+    "music:tardigrades": "python3 scripts/generate_music_tardigrades.py",
     "render:stepwells": "remotion render src/index.ts MainComposition out/stepwells_archive.mp4",
     "music:stepwells": "python3 scripts/generate_music.py",
     "render:stepwells-sound": "remotion render src/index.ts Stepwells-Sound out/stepwells_sound.wav --codec=wav",
