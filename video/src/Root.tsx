@@ -35,6 +35,7 @@ import { AlphaFoldThumbnail } from "./alphafold/Thumbnail";
 import { Stepwell3DFull, Stepwell3DScene, W3_DEFAULT, W3_TL, w3Metadata } from "./three/Video3D";
 import { StepwellFull, StepwellScene, SW_DEFAULT, SW_TL, swMetadata } from "./stepwell/Video";
 import { CrisprThumbnail } from "./crispr/Thumbnail";
+import { SoundOnly } from "./archive/Sound";
 import { ArchiveFilm, archiveMetadata } from "./archive/Video";
 import { StepwellThumbnail } from "./three/Thumbnail";
 import { CrisprFull, CrisprScene, CR_DEFAULT, CR_TL, crMetadata } from "./crispr/Video";
@@ -95,6 +96,7 @@ export const RemotionRoot = () => (
     <Composition id="AlphaFold-Full" component={AlphaFoldFull} defaultProps={AF_DEFAULT} calculateMetadata={afMetadata} durationInFrames={AF_TL.total} fps={30} width={1920} height={1080} />
     {AF_TL.dur.map((fr, i) => <Composition key={`af${i}`} id={`AlphaFold-S${i + 1}`} component={AlphaFoldScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}
     <Composition id="MainComposition" component={ArchiveFilm} defaultProps={SW_DEFAULT} calculateMetadata={archiveMetadata} durationInFrames={SW_TL.total} fps={30} width={1920} height={1080} />
+    <Composition id="Stepwells-Sound" component={SoundOnly} defaultProps={SW_DEFAULT} calculateMetadata={archiveMetadata} durationInFrames={SW_TL.total} fps={30} width={320} height={180} />
     <Composition id="Stepwells-3D" component={Stepwell3DFull} defaultProps={W3_DEFAULT} calculateMetadata={w3Metadata} durationInFrames={W3_TL.total} fps={30} width={1920} height={1080} />
     {W3_TL.dur.map((fr, i) => <Composition key={`w3${i}`} id={`W3-S${i + 1}`} component={Stepwell3DScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}
     <Composition id="Stepwells-Paper" component={StepwellFull} defaultProps={SW_DEFAULT} calculateMetadata={swMetadata} durationInFrames={SW_TL.total} fps={30} width={1920} height={1080} />

@@ -7,6 +7,8 @@
     "render:stepwells-3d": "remotion render src/index.ts Stepwells-3D out/stepwells_3d.mp4 --gl=angle",
     "preview:stepwells-3d": "remotion render src/index.ts Stepwells-3D out/stepwells_3d_0-90.mp4 --frames=0-90 --gl=angle",
     "render:stepwells": "remotion render src/index.ts MainComposition out/stepwells_archive.mp4",
+    "music:stepwells": "python3 scripts/generate_music.py",
+    "render:stepwells-sound": "remotion render src/index.ts Stepwells-Sound out/stepwells_sound.wav --codec=wav",
     "render:stepwells-paper": "remotion render src/index.ts Stepwells-Paper out/stepwells.mp4 --gl=angle",
     "render:crispr": "remotion render src/index.ts CRISPR-Full out/crispr/raw.mp4 --gl=angle",
     "preview:crispr": "remotion render src/index.ts CRISPR-Full out/crispr/preview_0-90.mp4 --frames=0-90 --concurrency=1 --gl=swangle"
