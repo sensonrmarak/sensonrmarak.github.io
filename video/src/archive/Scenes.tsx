@@ -19,13 +19,31 @@ const Flip: React.FC<{ at: number; flip: number; floors: number; temple?: boolea
     <T x={16} y={g - 16} s={21} c={MUTED}>GROUND LEVEL</T></Svg>;
 };
 
-const S1: S = ({ dur }) => { const { t } = useT(), k = CUES[1], tc = lerp(24, 45, E(t, k.soar + 0.3, 2.6));
+/** climate chart in two separate rows: heat on top, rain below, so the line never crosses the bars or its own label */
+const HIGHS = [24, 27, 33, 39, 45, 41, 35, 33, 34, 35, 30, 25], RAIN = [2, 2, 2, 3, 5, 48, 100, 92, 42, 6, 3, 2];
+const DesertYear: React.FC<{ at: number; peak: number }> = ({ at, peak }) => {
+  const { t } = useT(), cx = (u: number) => 31 + u * 54, ty = (c: number) => 56 + (45 - c) * 3.5, sl = (i: number) => { if (i <= 0 || i >= 11) return 0; const l = HIGHS[i] - HIGHS[i - 1], r = HIGHS[i + 1] - HIGHS[i]; return l * r <= 0 ? 0 : (2 * l * r) / (l + r); };
+  const temp = (u: number) => { const i = Math.min(10, Math.floor(u)), x = u - i, x2 = x * x, x3 = x2 * x; return (2 * x3 - 3 * x2 + 1) * HIGHS[i] + (x3 - 2 * x2 + x) * sl(i) + (3 * x2 - 2 * x3) * HIGHS[i + 1] + (x3 - x2) * sl(i + 1); };
+  const d0 = 3.6, p = clamp01((t - (peak - d0 * 0.41)) / d0), u = 11 * p * p * (3 - 2 * p), hit = E(t, peak + 0.05, 0.7), band = E(t, at + 0.35, 0.9), pu = (t - peak - 0.2) % 1.8; /* the tracer reaches May on the word "heat" */
+  let d = `M${cx(0)} ${ty(HIGHS[0])}`; for (let v = 0.1; v < u; v += 0.1) d += ` L${cx(v)} ${ty(temp(v))}`; d += ` L${cx(u)} ${ty(temp(u))}`;
+  return <Svg h={320}>
+    <g opacity={band}><rect x={cx(5) - 25} y={150} width={(4 * 54 - 4) * band} height={132} fill={TEAL} opacity={0.1} /><T x={cx(6.5)} y={172} s={19} c={TEAL} a="middle" w={800}>MONSOON</T></g>
+    <T x={14} y={24} s={19} c={CORAL} w={800} o={E(t, at + 0.5, 0.7)}>DAYTIME HEAT</T><T x={14} y={172} s={19} c={TEAL} w={800} o={E(t, at + 0.1, 0.7)}>RAINFALL</T>
+    {MON.map((m, i) => { const q = E(t, at + 0.15 + i * 0.07, 0.9); return <g key={i}><rect x={cx(i) - 17} y={282 - RAIN[i] * q} width={34} height={RAIN[i] * q} fill={TEAL} /><T x={cx(i)} y={310} s={20} a="middle" c={i === 4 && hit > 0.5 ? CORAL : MUTED} w={i === 4 && hit > 0.5 ? 900 : 700}>{m}</T></g>; })}
+    <path d="M0 282H656" stroke={INK} strokeWidth={2.5} />
+    {p > 0 && <path d={d} fill="none" stroke={CORAL} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />}
+    {p > 0 && p < 1 && <circle cx={cx(u)} cy={ty(temp(u))} r={8} fill={CORAL} stroke="#FFF" strokeWidth={3} />}
+    {hit > 0 && <g><path d={`M${cx(4)} ${ty(45) + 16} V${lerp(ty(45) + 16, 280, hit)}`} stroke={CORAL} strokeWidth={2} strokeDasharray="5 7" opacity={0.55} />{pu > 0 && <circle cx={cx(4)} cy={ty(45)} r={11 + E(pu, 0, 1.5) * 9} fill="none" stroke={CORAL} strokeWidth={3} opacity={1 - clamp01(pu / 1.4)} />}<circle cx={cx(4)} cy={ty(45)} r={11 * hit} fill={CORAL} stroke="#FFF" strokeWidth={4} /><g opacity={hit} transform={`translate(0 ${(1 - hit) * 12})`}><T x={cx(4)} y={30} s={30} c={CORAL} w={900} a="middle">45°C+</T></g></g>}
+  </Svg>;
+};
+
+const S1: S = ({ dur }) => { const { t } = useT(), k = CUES[1], hp = clamp01((t - k.heat + 1.5) / 1.5), tc = lerp(24, 45, hp * hp * (3 - 2 * hp));
   return <Scene n={1} dur={dur} ratio={1.483} split={k.soar - 0.5} heads={[{ at: 0.35, k: "WESTERN INDIA", text: "INDIA’S [INVERTED TEMPLES] (VAVS & BAOLIS)" }]}
     shots={[[0, 0.5, 0.5, 1.02], [k.soar - 0.5, 0.45, 0.42, 1.18], [k.inst, 0.6, 0.6, 1.12], [k.frac - 0.3, 0.7, 0.52, 1.55], [k.seis - 0.1, 0.3, 0.32, 1.6], [k.prec - 0.1, 0.56, 0.8, 1.5], [k.extra, 0.5, 0.5, 1.02]]}
     ptrs={[{ at: k.frac + 0.3, out: k.seis - 0.1, y: 300, u: 0.7, v: 0.52, c: TERRA }, { at: k.seis + 0.3, out: k.prec - 0.1, y: 555, u: 0.3, v: 0.3, c: CORAL }, { at: k.prec + 0.3, out: k.extra + 0.2, y: 800, u: 0.56, v: 0.82, c: TEAL }]}
     over={(pt) => <Tag at={k.rain} out={k.soar - 0.7} p={pt(0.5, 0.86)} c={TEAL}>MONSOON: JUST A FEW WEEKS A YEAR</Tag>}>
     <Page at={k.soar - 0.3} out={k.inst - 0.1}>
-      <Box at={k.soar - 0.2} k="A YEAR IN THE DESERT (SCHEMATIC)"><Svg h={290}>{MON.map((m, i) => { const r = [2, 2, 2, 3, 6, 70, 150, 135, 62, 8, 3, 2][i], p = E(t, k.soar + i * 0.07, 0.9), x = 14 + i * 54; return <g key={i}><rect x={x} y={250 - r * p} width={34} height={r * p} fill={TEAL} opacity={0.85} /><T x={x + 17} y={280} s={20} a="middle" c={MUTED}>{m}</T></g>; })}<Draw d="M31 150 C120 120 180 60 247 34 C300 20 330 110 400 118 C470 124 520 112 625 152" at={k.soar + 0.7} dur={2.2} c={CORAL} w={6} /><path d="M0 250H656" stroke={INK} strokeWidth={2.5} />{t > k.heat && <g opacity={E(t, k.heat, 0.6)}><circle cx={250} cy={33} r={10} fill={CORAL} stroke="#FFF" strokeWidth={4} /><T x={272} y={40} s={24} c={CORAL} w={900}>45°C+</T></g>}</Svg></Box>
+      <Box at={k.soar - 0.2} k="A YEAR IN THE DESERT (SCHEMATIC)"><DesertYear at={k.soar} peak={k.heat} /></Box>
       <Stat at={k.soar + 0.3} k="SUMMER PEAK" v={`${Math.round(tc)}°C${tc > 44.5 ? "+" : ""}`} c={CORAL} size={82} />
       <Stat at={k.build} k="THE OBVIOUS ANSWER" v={<span style={{ position: "relative" }}>Walls to block the desert<span style={{ position: "absolute", left: 0, top: "52%", height: 5, background: CORAL, width: `${E(t, k.build + 0.9, 0.7) * 100}%` }} /></span>} c={INK} size={36} />
     </Page>
