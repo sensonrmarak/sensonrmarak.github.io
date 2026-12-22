@@ -1,66 +1,69 @@
-# The Living Root Bridges of Meghalaya (6:36 kinetic cut): YouTube upload kit
+# YouTube metadata: Living Root Bridges of Meghalaya (6:36)
 
-## Title options
-1. **They Grow Bridges Instead of Building Them | The Living Root Bridges of Meghalaya** (recommended)
-2. The Bridges That Get Stronger Every Time You Walk on Them
-3. Bio-Engineering That Outlasts Steel: Inside Meghalaya's Living Root Bridges
+Video: `living_root_bridges_kinetic_6m36_1080p30.mp4`
+
+## Title (recommended)
+Why Meghalaya Grows Its Bridges | Living Root Bridges
+
+## Alternative titles
+- This Bridge Takes 30 Years to Grow and Lasts for Centuries
+- The Bridges That Heal Themselves: Meghalaya's Root Bridges
+- Why Steel Fails Where These Living Bridges Survive
 
 ## Description
-Every modern bridge begins dying the day it's finished. In Meghalaya, "the abode of clouds" and one of the wettest places on Earth, steel rusts, concrete is undercut by flash floods and wood rots in a single monsoon. Meghalaya is home to three indigenous peoples: the Khasi, the Jaintia and the Garo. Centuries ago, in the southern Khasi and Jaintia Hills, communities stopped fighting the rainforest and started growing their bridges from the living roots of the Indian rubber fig (Ficus elastica).
+Living root bridges are grown, not built. In Meghalaya, one of the wettest places on Earth, villagers guide the roots of living trees across rivers until they can carry 50 people.
 
-In this documentary:
-• why 11,000+ mm of rain a year defeats steel and concrete
-• the betel-nut "kwai" scaffolding that guides roots across rivers
-• inosculation: how separate roots weld into one living organism
-• thigmomorphogenesis: why footsteps make the bridge stronger
-• the 15–30-year wait, and why a mature bridge can outlast concrete by centuries
-• the Double-Decker at Nongriat and the 50-metre Rangthylliang span
-• the stewards who look after the bridges, the UNESCO push, and the architects learning from them
+More than 11,000 mm of rain falls here in a year. Steel rusts, floods undercut concrete and wooden planks rot. So centuries ago, communities in the southern Khasi and Jaintia Hills began growing their bridges from the Indian rubber fig tree (Ficus elastica). In Khasi they are called Jingkieng Jri.
+
+In this video:
+• Why steel and concrete struggle in Meghalaya's gorges
+• How hollow betel nut trunks guide the roots across a river
+• Inosculation: how separate roots join into one living structure
+• Why a bridge needs 15 to 30 years before anyone can cross it
+• The Double-Decker Root Bridge at Nongriat
+• The Rangthylliang bridge, over 50 meters long
+• India's 2026 nomination of the bridges for UNESCO World Heritage status
 
 CHAPTERS
-0:00 The Hook: Khasi, Jaintia, and Garo Country
-0:37 The Wettest Place on Earth
-1:10 Why Steel and Concrete Fail Here
-1:41 Meet the Ficus Elastica
-2:09 The Betel Nut Scaffolding
-2:40 Inosculation
-3:05 Thigmomorphogenesis
-3:33 The 30-Year Timeline
-4:00 Concrete vs. Roots
-4:28 Self-Healing & the Double-Decker
-4:55 The Rangthylliang Mega-Span
-5:17 Community Stewardship
-5:36 The UNESCO Milestone
-5:54 Modern Architects Copying Meghalaya
-6:13 Designing With Nature
+0:00 Bridges that are grown, not built
+0:37 The wettest place on Earth
+1:10 Why steel and concrete fail here
+1:41 The tree that makes it possible
+2:09 How to guide a root across a river
+2:40 How roots join together
+3:05 Do footsteps make it stronger?
+3:33 The 30-year wait
+4:00 Concrete vs. living roots
+4:28 The Double-Decker Root Bridge
+4:55 The longest living root bridge
+5:17 Who looks after the bridges
+5:36 The UNESCO nomination
+5:54 What architects are learning
+6:13 Building with nature
 
-If this story moved you, like the video and subscribe for more stories about people, nature and ideas that last.
+Would you plant a bridge you might never cross? Tell me in the comments.
+Subscribe for more stories about history, science and engineering.
 
-#LivingRootBridges #Meghalaya #Biomimicry #Documentary #NortheastIndia
+Note: the pictures are AI-generated illustrations and the narration uses a synthetic voice. Ages, load limits and lifespans are widely quoted estimates.
 
-## Tags (comma-separated)
-living root bridges, meghalaya, jingkieng jri, double decker root bridge, nongriat, umshiang, rangthylliang bridge, pynursla, cherrapunji, mawsynram, wettest place on earth, khasi, jaintia, garo, khasi hills, jaintia hills, garo hills, ficus elastica, rubber fig, inosculation, thigmomorphogenesis, baubotanik, bio engineering, biomimicry, living architecture, sustainable infrastructure, northeast india, unesco world heritage, documentary
+#LivingRootBridges #Meghalaya #Khasi
 
-## Settings
-- Category: Education
-- Audience: No, it's not made for kids
-- Captions: upload `living_root_bridges_long.srt`
-- Altered or synthetic content: **Yes** (AI-generated imagery and an AI narrator voice)
-
-## End screen and cards
-- End screen over the final Like & Subscribe card: Subscribe + "Best for viewer"
-- Card at the thigmomorphogenesis chapter (4:25) → the short 3-minute cut, or your Punch documentary
-- Card at the Baubotanik chapter (8:40) → a playlist of science and nature documentaries
+## Tags
+living root bridges, living root bridge, meghalaya, meghalaya root bridge, jingkieng jri, double decker root bridge, nongriat, rangthylliang, pynursla, cherrapunji, mawsynram, wettest place on earth, khasi, jaintia, khasi hills, ficus elastica, rubber fig tree, inosculation, living architecture, biomimicry, northeast india, unesco world heritage india, indigenous knowledge, documentary
 
 ## Pinned comment
-Would you wait 30 years for a bridge you might never cross? 🌱 Tell me which surprised you more: roots that weld themselves together, or a bridge that gets stronger every time someone walks on it.
+It takes 15 to 30 years before anyone can cross a new root bridge. Would you start one for your grandchildren? 🌱
 
-## Thumbnail idea
-The double-decker bridge with a big yellow "STRONGER EVERY YEAR" and a small cracked concrete cutout labelled "50 yrs" in the corner.
+## Upload settings
+- Category: Education
+- Language: English
+- Audience: Not made for kids
+- Altered or synthetic content: Yes
+- Captions: living_root_bridges_kinetic.srt
+- Thumbnail: living_root_bridges_thumbnail.png
+- End screen: last 5 seconds (from 6:31). Keep elements at the sides so they do not cover the closing line or Like & Subscribe
 
-## Fact-check before publishing
-- "2026 UNESCO nomination": the Jingkieng Jri landscape has been on India's Tentative List since 2022. Check that a formal 2026 submission happened before stating it as fact.
-- "11,871 mm" is Mawsynram's commonly cited annual average; Seattle (≈950 mm) and London (≈600 mm) are approximate averages.
-- Thigmomorphogenesis is real plant biology, but the claim that footsteps specifically strengthen root bridges is a plausible hypothesis rather than a measured result.
-- "100+ bridges / 70+ villages", "500+ years", "50+ people" and Rangthylliang "50+ m / longest known" are widely quoted estimates.
-- Baubotanik (living plant-steel structures, University of Stuttgart) is real; how directly it studies Meghalaya's bridges is a general claim.
+## Fact notes
+- UNESCO: India handed over the nomination on 29 January 2026. It is a nomination, not yet a listing, so do not write "UNESCO World Heritage Site".
+- Rangthylliang: sources give about 50 to 53 m and call it the longest known.
+- Footsteps strengthening the bridge is a reasonable idea from plant biology, not a measured result. The chapter title is a question for that reason.
