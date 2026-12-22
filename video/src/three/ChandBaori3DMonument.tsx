@@ -27,11 +27,11 @@ const build = () => {
   const f: Parameters<typeof people>[0] = []; for (let i = 0; i < 34; i++) { const k = Math.floor(rnd(i, 1) * 11), w = hw(k), v = (rnd(i, 2) - 0.5) * 1.7 * w, q = i % 3; f.push({ p: q === 0 ? [v, -k * H, -w - 0.75] : [(q === 1 ? -1 : 1) * (w + 0.75), -k * H, v], ry: rnd(i, 4) * 6, pot: i % 2 === 0, h: 1.4 }); } g.add(people(f, 8));
   return { g, u };
 };
-export const ChandBaori3DMonument: React.FC<{ path?: Key[] }> = ({ path }) => {
+export const ChandBaori3DMonument: React.FC<{ path?: Key[]; fov?: number; light?: number; children?: React.ReactNode }> = ({ path, fov = 50, light = 1, children }) => {
   const frame = useCurrentFrame(), { width, height, fps } = useVideoConfig(), dur = useSceneDur(), t = frame / fps, { g, u } = useMemo(build, []), wy = -N * H + 1.4, SUN: V3 = [-30, 42, 28];
   u.uWaterY.value = wy; u.uTime.value = t; u.uDeep.value = -30; u.uCaustic.value = 1;
   const { pos, look } = fly(path ?? [[0, [0, -24, 9], [0, -14, -18]], [dur, [26, 26, 40], [0, -12, -4]]], t), deep = clamp01((-pos[1] - 6) / 16);
-  return <Stage3D width={width} height={height} pos={pos} look={look} fov={50} staticShadow exposure={0.74 + deep * 0.5} sun={SUN} sunI={5} sunC="#FFE4BF" target={[0, -12, 0]} span={46} hemi={["#C9DDF0", "#A8703F", 1.5]} fog={["#E6CDAA", 90, 360]}>
+  return <Stage3D width={width} height={height} pos={pos} look={look} fov={fov} staticShadow exposure={(0.74 + deep * 0.5) * light} sun={SUN} sunI={5} sunC="#FFE4BF" target={[0, -12, 0]} span={46} hemi={["#C9DDF0", "#A8703F", 1.5]} fog={["#E6CDAA", 90, 360]}>
     <Sky sun={SUN} /><primitive object={g} /><pointLight position={[0, wy + 3, 0]} intensity={40} distance={20} color="#19C9C0" />
-    <Pool y={wy} w={2 * hw(N - 1) + 0.4} d={2 * hw(N - 1) + 0.4} t={t} sun={SUN} color="#067F74" res={0.4} /><Dust t={t} box={[[-16, -28, -16], [16, 0, 16]]} n={300} size={0.09} opacity={0.45} /></Stage3D>;
+    <Pool y={wy} w={2 * hw(N - 1) + 0.4} d={2 * hw(N - 1) + 0.4} t={t} sun={SUN} color="#067F74" res={0.4} /><Dust t={t} box={[[-16, -28, -16], [16, 0, 16]]} n={300} size={0.09} opacity={0.45} />{children}</Stage3D>;
 };

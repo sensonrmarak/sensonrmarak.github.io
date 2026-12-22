@@ -35,6 +35,7 @@ import { AlphaFoldThumbnail } from "./alphafold/Thumbnail";
 import { Stepwell3DFull, Stepwell3DScene, W3_DEFAULT, W3_TL, w3Metadata } from "./three/Video3D";
 import { StepwellFull, StepwellScene, SW_DEFAULT, SW_TL, swMetadata } from "./stepwell/Video";
 import { CrisprThumbnail } from "./crispr/Thumbnail";
+import { StepwellThumbnail } from "./three/Thumbnail";
 import { CrisprFull, CrisprScene, CR_DEFAULT, CR_TL, crMetadata } from "./crispr/Video";
 
 /** the kinetic cut is exactly as long as its narration: measured voiceover.mp3 → last word → short end card */
@@ -96,6 +97,7 @@ export const RemotionRoot = () => (
     {W3_TL.dur.map((fr, i) => <Composition key={`w3${i}`} id={`W3-S${i + 1}`} component={Stepwell3DScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}
     <Composition id="Stepwells-Paper" component={StepwellFull} defaultProps={SW_DEFAULT} calculateMetadata={swMetadata} durationInFrames={SW_TL.total} fps={30} width={1920} height={1080} />
     {SW_TL.dur.map((fr, i) => <Composition key={`sw${i}`} id={`Stepwell-S${i + 1}`} component={StepwellScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}
+    <Composition id="Stepwells-Thumbnail" component={StepwellThumbnail} defaultProps={{ v: 1, text: true }} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="CRISPR-Thumbnail" component={CrisprThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="CRISPR-Full" component={CrisprFull} defaultProps={CR_DEFAULT} calculateMetadata={crMetadata} durationInFrames={CR_TL.total} fps={30} width={1920} height={1080} />
     {CR_TL.dur.map((fr, i) => <Composition key={`cr${i}`} id={`CRISPR-S${i + 1}`} component={CrisprScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}
