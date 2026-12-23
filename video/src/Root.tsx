@@ -14,6 +14,7 @@ import { MonsoonStatics } from "./monsoon/Statics";
 import { SeasonsLesson, SEASONS_FRAMES, SEASONS_FPS } from "./seasons2/SeasonsLesson";
 import { SeasonsStatics } from "./seasons2/Statics";
 import { PunchThumbnail } from "./punch/Thumbnail";
+import { WorldModelsThumbnail } from "./worldmodels/Thumbnail";
 import { ThumbSeasons, ThumbMonsoon } from "./thumbs/Thumbs";
 import { WbLesson, WbAePreview, WB_FRAMES, WB_FPS } from "./wb/WbLesson";
 import { Scene01 as Astra10S01 } from "./astra10/Scene01";
@@ -97,6 +98,7 @@ export const RemotionRoot = () => (
   <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
     <Composition id="MeghalayaKinetic-Thumbnail" component={MeghalayaThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Punch-Thumbnail" component={PunchThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="WorldModels-Thumbnail" component={WorldModelsThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="AlphaFold-Thumbnail" component={AlphaFoldThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="AlphaFold-Full" component={AlphaFoldFull} defaultProps={AF_DEFAULT} calculateMetadata={afMetadata} durationInFrames={AF_TL.total} fps={30} width={1920} height={1080} />
     {AF_TL.dur.map((fr, i) => <Composition key={`af${i}`} id={`AlphaFold-S${i + 1}`} component={AlphaFoldScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}
