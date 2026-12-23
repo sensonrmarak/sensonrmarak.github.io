@@ -34,7 +34,7 @@ const SoundMix: React.FC<WMProps> = ({ secs }) => { const tl = swTimeline(secs),
 export const WorldModelsSound: React.FC<WMProps> = (p) => <AbsoluteFill><SoundMix {...p} /></AbsoluteFill>;
 
 const Dissolve: React.FC<{ len: number; first: boolean; last: boolean; children: React.ReactNode }> = ({ len, first, last, children }) => {
-  const f = useCurrentFrame(), i = first ? 1 : E(f / 30, 0, X / 30), o = last ? 0 : E(f / 30, len / 30, X / 30), a = first ? 1 : Math.min(1, f / X), b = last ? 0 : Math.max(0, (f - len) / X);
+  const f = useCurrentFrame(), i = first ? 1 : E(f / 30, 0, X / 30), o = last ? 0 : E(f / 30, len / 30, X / 30), a = first || f >= 6 ? 1 : 0, b = last ? 0 : Math.min(1, Math.max(0, (f - len) / 6)); /* the old scene clears in 6 frames, then the new card whips in fully opaque */
   return <AbsoluteFill style={{ opacity: a * (1 - b), transform: `translateX(${(1 - i) * 30 - o * 30}px) scale(${0.98 + 0.02 * i})` }}>{children}</AbsoluteFill>;
 };
 const Fade: React.FC<{ total: number }> = ({ total }) => <AbsoluteFill style={{ background: "#000", opacity: interpolate(useCurrentFrame(), [total - 16, total - 2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />;
