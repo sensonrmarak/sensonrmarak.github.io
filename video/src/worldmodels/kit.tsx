@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, staticFile, useCurrentFrame } from "remotion";
 import { CameraMotionBlur } from "@remotion/motion-blur";
+import { PANEL } from "./panels";
 import { SANS, SERIF, clamp01, lerp, rnd, useSceneDur, useT } from "../stepwell/theme";
 
 /* World Models film: archival prints on a cream engineering desk; same layout engine as the tardigrades film, with real sub-frame motion blur on the fast entrances. */
@@ -52,11 +53,14 @@ export type Pt = (u: number, v: number) => [number, number];
 export const COL = 704;
 /** the print whips in from the side and settles; its shadow follows a few frames behind */
 const Card: React.FC<{ side: number; rot: number; pose: string; box: React.CSSProperties; children: React.ReactNode }> = ({ side, rot, pose, box, children }) => { const { sp } = useT(), land = sp(0.2, LAND), sh = sp(0.3, LAND); return <AbsoluteFill><div style={{ position: "absolute", ...box, boxSizing: "border-box", border: "8px solid #FFFFFF", borderRadius: 12, overflow: "hidden", background: "#FFF", boxShadow: `0 ${24 * sh}px ${60 * sh}px rgba(24,34,47,${0.24 * Math.min(1, sh)}), 0 3px 8px rgba(24,34,47,0.18)`, transform: `translateX(${(1 - land) * 1500 * side}px) ${pose} rotate(${rot + (1 - land) * 6 * side}deg)` }}>{children}</div></AbsoluteFill>; };
-export const Scene: React.FC<{ n: number; dur: number; ratio: number; split: number; merge?: number; shots: Shot[]; heads: H[]; ptrs?: Ptr[]; out?: number; filter?: string; marks?: boolean; wide?: { w: number; h: number; cy: number }; inner?: React.ReactNode; over?: (pin: (u?: number) => [number, number], s: number) => React.ReactNode; children?: React.ReactNode }> = ({ n, ratio, split, merge, shots, heads, ptrs = [], out, filter, marks, wide = { w: 1120, h: 690, cy: 552 }, inner, over, children }) => {
+export const Scene: React.FC<{ n: number; dur: number; ratio: number; split: number; merge?: number; shots: Shot[]; heads: H[]; ptrs?: Ptr[]; out?: number; filter?: string; marks?: boolean; panels?: [at: number, panel: string][]; wide?: { w: number; h: number; cy: number }; inner?: React.ReactNode; over?: (pin: (u?: number) => [number, number], s: number) => React.ReactNode; children?: React.ReactNode }> = ({ n, ratio: whole, split, merge, shots, heads, ptrs = [], out, filter, marks, panels, wide = { w: 1120, h: 690, cy: 552 }, inner, over, children }) => {
   const { t } = useT(), dur = useSceneDur(), p = E(t, split, 1.3) * (merge === undefined ? 1 : 1 - E(t, merge, 1.4));
   /* the picture is ALWAYS shown whole: the frame has the picture's own shape and never zooms into it. Attention moves by tilting the whole print and, with `marks`, by a gold frame around one complete panel or object. */
-  const fit = (w: number, h: number) => Math.min(w, (h - 16) * ratio + 16), W = lerp(fit(wide.w, wide.h), fit(880, 690), p), HH = (W - 16) / ratio + 16, left = lerp(1760, 968, p), side = n % 2 ? -1 : 1, cx = 80 + left / 2, cy = lerp(wide.cy, 578, p);
-  const lit = shots.slice(1).reduce<number[]>((a, s) => { const k = E(t, s[0], 1.5); return a.map((v, i) => lerp(v, s[i + 1], k)); }, shots[0].slice(1)), mid = (a: number, b: number) => (clamp01(a) + clamp01(b)) / 2 - 0.5, tx = mid(lit[0], lit[2]) * 15, ty = mid(lit[1], lit[3]) * -11, grow = 1 + 0.03 * clamp01(t / dur);
+  /* with `panels`, exactly one panel is on screen; the print turns over like a card and shows the next one */
+  const pi = panels ? panels.reduce((a, q, i) => (t >= q[0] ? i : a), 0) : 0, src = panels ? `panel_${panels[pi][1]}` : `scene_${n}`, ratio = panels ? PANEL[panels[pi][1]] : whole, toNext = panels?.[pi + 1] ? panels[pi + 1][0] - t : 9, since = panels && pi > 0 ? t - panels[pi][0] : 9;
+  const flip = toNext < 0.2 ? 90 * Math.pow(1 - toNext / 0.2, 2) : since < 0.45 ? -90 * Math.pow(1 - since / 0.45, 3) : 0, tall = panels ? 734 : 690;
+  const fit = (w: number, h: number) => Math.min(w, (h - 16) * ratio + 16), W = lerp(fit(wide.w, wide.h), fit(880, tall), p), HH = (W - 16) / ratio + 16, left = lerp(1760, 968, p), side = n % 2 ? -1 : 1, cx = 80 + left / 2, cy = lerp(wide.cy, 578, p);
+  const lit = shots.slice(1).reduce<number[]>((a, s) => { const k = E(t, s[0], 1.5); return a.map((v, i) => lerp(v, s[i + 1], k)); }, shots[0].slice(1)), mid = (a: number, b: number) => (clamp01(a) + clamp01(b)) / 2 - 0.5, tx = panels ? Math.sin(t * 0.55) * 5 : mid(lit[0], lit[2]) * 15, ty = mid(lit[1], lit[3]) * -11, grow = 1 + 0.03 * clamp01(t / dur);
   const fade = out === undefined ? 1 : 1 - E(t, out, 0.8), bob = Math.sin((t * 30) / 14) * 2 /* the hover from the brief, kept small so labels stay readable */, ih = HH - 16, fw = W - 16, y = cy + bob, rot = lerp(-0.7, -0.35, p);
   const pt: Pt = (u, v) => [cx + (u - 0.5) * fw, y + (v - 0.5) * ih];
   /** labels sit in the clear paper just below the print, never on the picture; u = position along its width */
@@ -66,8 +70,8 @@ export const Scene: React.FC<{ n: number; dur: number; ratio: number; split: num
       {/* flex row: print on the left, engineering column on the right; the column slides in as the print makes room */}
       <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, overflow: "hidden", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 48, padding: "0 80px" }}>
         <div style={{ width: left, height: 1080, flex: "0 0 auto", position: "relative" }}>
-          <Blur on={t < 0.6}><Card side={side} rot={rot} pose={`perspective(1800px) rotateY(${tx}deg) rotateX(${ty}deg) scale(${grow})`} box={{ left: left / 2 - W / 2, top: y - HH / 2, width: W, height: HH }}>
-            <Img src={staticFile(`worldmodels/scene_${n}.jpg`)} style={{ position: "absolute", width: "100%", height: "100%", left: 0, top: 0, filter }} />
+          <Blur on={t < 0.6}><Card side={side} rot={rot} pose={`perspective(1800px) rotateY(${tx + flip}deg) rotateX(${ty}deg) scale(${grow * (1 - Math.abs(flip) / 900)})`} box={{ left: left / 2 - W / 2, top: y - HH / 2, width: W, height: HH }}>
+            <Img src={staticFile(`worldmodels/${src}.jpg`)} style={{ position: "absolute", width: "100%", height: "100%", left: 0, top: 0, filter }} />
             {inner && <div style={{ position: "absolute", inset: 0 }}>{inner}</div>}
             {marks && <svg width={fw} height={ih} style={{ position: "absolute", inset: 0 }}>{shots.map((q, i) => { const nx = shots[i + 1]?.[0], k = E(t, q[0] + 0.15, 0.9), o = nx === undefined ? 1 : 1 - E(t, nx - 0.15, 0.35); if (q[1] < 0 && q[3] > 1 || k <= 0 || o <= 0) return null;
               const x0 = Math.max(7, q[1] * fw), y0 = Math.max(7, q[2] * ih), x1 = Math.min(fw - 7, q[3] * fw), y1 = Math.min(ih - 7, q[4] * ih), b = { x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 8, fill: "none", pathLength: 1, strokeDasharray: 1, strokeDashoffset: 1 - k }; return <g key={i} opacity={o}><rect {...b} stroke="#18222F" strokeOpacity={0.35} strokeWidth={11} /><rect {...b} stroke={GOLD} strokeWidth={6} /></g>; })}</svg>}
