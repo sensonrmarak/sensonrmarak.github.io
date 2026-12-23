@@ -44,14 +44,14 @@ export type Shot = [at: number, u: number, v: number, zoom: number];
 export type Ptr = { at: number; out?: number; y: number; u: number; v: number; c?: string; x?: number };
 export type Pt = (u: number, v: number) => [number, number];
 export const COL = 704;
-export const Scene: React.FC<{ n: number; dur: number; ratio: number; split: number; merge?: number; shots: Shot[]; heads: H[]; ptrs?: Ptr[]; out?: number; filter?: string; cap?: number; wide?: { w: number; h: number; cy: number }; inner?: React.ReactNode; over?: (pt: Pt, s: number) => React.ReactNode; children?: React.ReactNode }> = ({ n, ratio, split, merge, shots, heads, ptrs = [], out, filter, cap = 1.45, wide = { w: 1180, h: 750, cy: 578 }, inner, over, children }) => {
+export const Scene: React.FC<{ n: number; dur: number; ratio: number; split: number; merge?: number; shots: Shot[]; heads: H[]; ptrs?: Ptr[]; out?: number; filter?: string; cap?: number; wide?: { w: number; h: number; cy: number }; inner?: React.ReactNode; over?: (pin: (u?: number) => [number, number], s: number) => React.ReactNode; children?: React.ReactNode }> = ({ n, ratio, split, merge, shots, heads, ptrs = [], out, filter, cap = 1.45, wide = { w: 1120, h: 690, cy: 552 }, inner, over, children }) => {
   const { t, sp } = useT(), dur = useSceneDur(), p = E(t, split, 1.3) * (merge === undefined ? 1 : 1 - E(t, merge, 1.4));
   const fr = lerp(ratio, Math.min(ratio, cap), p), fit = (w: number, h: number) => Math.min(w, h * fr), W = lerp(fit(wide.w, wide.h), fit(880, 690), p), HH = W / fr, left = lerp(1760, 968, p), cx = 80 + left / 2, cy = lerp(wide.cy, 578, p);
   const cam = shots.slice(1).reduce<number[]>((a, s) => { const k = E(t, s[0], 2.2); return a.map((v, i) => lerp(v, s[i + 1], k)); }, shots[0].slice(1)); const z = cam[2] * (1 + 0.1 * clamp01(t / dur)), vis = (W - 16) / ((HH - 16) * ratio * z) /* share of the photo's width in view */, ox = Math.min(Math.max(0, 1 - vis), Math.max(0, cam[0] - vis / 2)), oy = Math.min(1 - 1 / z, Math.max(0, cam[1] - 0.5 / z));
   const land = sp(0.05, LAND), fade = out === undefined ? 1 : 1 - E(t, out, 0.8), bob = Math.sin(t * 0.5) * 2.5, ih = HH - 16, iw = ih * ratio /* photo covers the frame */, fw = W - 16, y = cy + (1 - land) * 560 + bob, rot = lerp(-0.7, -0.35, p) + (1 - land) * 5;
   const pt: Pt = (u, v) => [cx - fw / 2 + (u - ox) * z * iw, y - ih / 2 + (v - oy) * z * ih];
-  /** labels are pinned to the print's frame, never to the moving picture, so a camera move cannot push one off the photograph */
-  const pin: Pt = (u, v) => [cx + (u - 0.5) * fw, y + (v - 0.5) * ih];
+  /** labels sit in the clear paper just below the print, never on the picture; u = position along its width */
+  const pin = (u = 0.5): [number, number] => [cx + (u - 0.5) * fw, y + HH / 2 + 58];
   return <AbsoluteFill>
     <div style={{ opacity: fade }}>
       {/* flex row: print on the left, engineering column on the right; the column slides in as the print makes room */}
