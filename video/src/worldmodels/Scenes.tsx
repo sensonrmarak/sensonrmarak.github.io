@@ -46,7 +46,7 @@ const S1: S = ({ dur }) => { const { t } = useT(), c = (w: string, n = 0) => cue
       <Box at={b + 0.2} k="WHERE WILL EVERY PIECE LAND?"><Svg h={330}><path d="M20 104H236" stroke={INK} strokeWidth={10} /><path d="M52 104V306M206 104V306" stroke={INK} strokeWidth={7} /><path d="M10 306H646" stroke={INK} strokeWidth={4} />
         <Draw d="M200 72Q295 72 390 270" at={tip} dur={1.6} c={TEAL} w={5} />
         {hit <= 0 ? <g transform={`translate(${t < tip ? 176 + 24 * E(t, b + 0.4, 2.6) : px} ${t < tip ? 72 : py}) rotate(${u * 130})`}><Mug /></g> : Array.from({ length: 9 }, (_, i) => { const x = 390 + (i - 4) * 27 * E(t, tip + 1.15, 0.9), y = 296 - Math.sin(Math.PI * hit) * (50 + (i * 37) % 60); return <path key={i} transform={`translate(${x} ${y}) rotate(${i * 70 + hit * 200})`} d={`M-11 -7L${8 + (i % 3) * 3} -9L3 10Z`} fill="#FFF" stroke={INK} strokeWidth={3} />; })}
-        <T x={452} y={214} s={24} w={800} c={TEAL} o={E(t, tip + 1)}>REAL PHYSICS</T>
+        <T x={452} y={214} s={24} w={800} c={TEAL} o={E(t, tip + 2.2)}>REAL PHYSICS</T>
         {bad > 0 && <g><path d="M200 72Q300 160 380 90T560 66" fill="none" stroke={CORAL} strokeWidth={5} strokeDasharray="4 12" strokeLinecap="round" opacity={bad} /><g transform={`translate(${lerp(200, 560, bad)} ${72 + Math.sin(bad * 9) * 22}) rotate(${-bad * 200})`} opacity={0.9}><Mug c={CORAL} /></g></g>}
       </Svg></Box>
       <Stat at={c("hallucinates") - 0.1} k="A TEXT-ONLY AI OFTEN GUESSES" v="Impossible physics" c={CORAL} size={46} /></Page>
