@@ -46,28 +46,31 @@ const Head: React.FC<{ h: H; out?: number }> = ({ h, out }) => {
 };
 
 /* ── the archival print ── */
-export type Shot = [at: number, u: number, v: number, zoom: number];
+export type Shot = number[] /* time, then the area being talked about: left, top, right, bottom (0-1) */;
 export type Ptr = { at: number; out?: number; y: number; u: number; v: number; c?: string; x?: number };
 export type Pt = (u: number, v: number) => [number, number];
 export const COL = 704;
 /** the print whips in from the side and settles; its shadow follows a few frames behind */
-const Card: React.FC<{ side: number; rot: number; box: React.CSSProperties; children: React.ReactNode }> = ({ side, rot, box, children }) => { const { sp } = useT(), land = sp(0.2, LAND), sh = sp(0.3, LAND); return <AbsoluteFill><div style={{ position: "absolute", ...box, boxSizing: "border-box", border: "8px solid #FFFFFF", borderRadius: 12, overflow: "hidden", background: "#FFF", boxShadow: `0 ${24 * sh}px ${60 * sh}px rgba(24,34,47,${0.24 * Math.min(1, sh)}), 0 3px 8px rgba(24,34,47,0.18)`, transform: `translateX(${(1 - land) * 1500 * side}px) rotate(${rot + (1 - land) * 6 * side}deg)` }}>{children}</div></AbsoluteFill>; };
-export const Scene: React.FC<{ n: number; dur: number; ratio: number; split: number; merge?: number; shots: Shot[]; heads: H[]; ptrs?: Ptr[]; out?: number; filter?: string; cap?: number; wide?: { w: number; h: number; cy: number }; inner?: React.ReactNode; over?: (pin: (u?: number) => [number, number], s: number) => React.ReactNode; children?: React.ReactNode }> = ({ n, ratio, split, merge, shots, heads, ptrs = [], out, filter, cap = 1.45, wide = { w: 1120, h: 690, cy: 552 }, inner, over, children }) => {
+const Card: React.FC<{ side: number; rot: number; pose: string; box: React.CSSProperties; children: React.ReactNode }> = ({ side, rot, pose, box, children }) => { const { sp } = useT(), land = sp(0.2, LAND), sh = sp(0.3, LAND); return <AbsoluteFill><div style={{ position: "absolute", ...box, boxSizing: "border-box", border: "8px solid #FFFFFF", borderRadius: 12, overflow: "hidden", background: "#FFF", boxShadow: `0 ${24 * sh}px ${60 * sh}px rgba(24,34,47,${0.24 * Math.min(1, sh)}), 0 3px 8px rgba(24,34,47,0.18)`, transform: `translateX(${(1 - land) * 1500 * side}px) ${pose} rotate(${rot + (1 - land) * 6 * side}deg)` }}>{children}</div></AbsoluteFill>; };
+export const Scene: React.FC<{ n: number; dur: number; ratio: number; split: number; merge?: number; shots: Shot[]; heads: H[]; ptrs?: Ptr[]; out?: number; filter?: string; marks?: boolean; wide?: { w: number; h: number; cy: number }; inner?: React.ReactNode; over?: (pin: (u?: number) => [number, number], s: number) => React.ReactNode; children?: React.ReactNode }> = ({ n, ratio, split, merge, shots, heads, ptrs = [], out, filter, marks, wide = { w: 1120, h: 690, cy: 552 }, inner, over, children }) => {
   const { t } = useT(), dur = useSceneDur(), p = E(t, split, 1.3) * (merge === undefined ? 1 : 1 - E(t, merge, 1.4));
-  const fr = lerp(ratio, Math.min(ratio, cap), p), fit = (w: number, h: number) => Math.min(w, h * fr), W = lerp(fit(wide.w, wide.h), fit(880, 690), p), HH = W / fr, left = lerp(1760, 968, p), side = n % 2 ? -1 : 1, cx = 80 + left / 2, cy = lerp(wide.cy, 578, p);
-  const cam = shots.slice(1).reduce<number[]>((a, s) => { const k = E(t, s[0], 2.2); return a.map((v, i) => lerp(v, s[i + 1], k)); }, shots[0].slice(1)); const z = cam[2] * (1 + 0.1 * clamp01(t / dur)), vis = (W - 16) / ((HH - 16) * ratio * z) /* share of the photo's width in view */, ox = Math.min(Math.max(0, 1 - vis), Math.max(0, cam[0] - vis / 2)), oy = Math.min(1 - 1 / z, Math.max(0, cam[1] - 0.5 / z));
-  const fade = out === undefined ? 1 : 1 - E(t, out, 0.8), bob = Math.sin((t * 30) / 14) * 2 /* the hover from the brief, kept small so labels stay readable */, ih = HH - 16, iw = ih * ratio /* photo covers the frame */, fw = W - 16, y = cy + bob, rot = lerp(-0.7, -0.35, p);
-  const pt: Pt = (u, v) => [cx - fw / 2 + (u - ox) * z * iw, y - ih / 2 + (v - oy) * z * ih];
+  /* the picture is ALWAYS shown whole: the frame has the picture's own shape and never zooms into it. Attention moves by tilting the whole print and, with `marks`, by a gold frame around one complete panel or object. */
+  const fit = (w: number, h: number) => Math.min(w, (h - 16) * ratio + 16), W = lerp(fit(wide.w, wide.h), fit(880, 690), p), HH = (W - 16) / ratio + 16, left = lerp(1760, 968, p), side = n % 2 ? -1 : 1, cx = 80 + left / 2, cy = lerp(wide.cy, 578, p);
+  const lit = shots.slice(1).reduce<number[]>((a, s) => { const k = E(t, s[0], 1.5); return a.map((v, i) => lerp(v, s[i + 1], k)); }, shots[0].slice(1)), mid = (a: number, b: number) => (clamp01(a) + clamp01(b)) / 2 - 0.5, tx = mid(lit[0], lit[2]) * 15, ty = mid(lit[1], lit[3]) * -11, grow = 1 + 0.03 * clamp01(t / dur);
+  const fade = out === undefined ? 1 : 1 - E(t, out, 0.8), bob = Math.sin((t * 30) / 14) * 2 /* the hover from the brief, kept small so labels stay readable */, ih = HH - 16, fw = W - 16, y = cy + bob, rot = lerp(-0.7, -0.35, p);
+  const pt: Pt = (u, v) => [cx + (u - 0.5) * fw, y + (v - 0.5) * ih];
   /** labels sit in the clear paper just below the print, never on the picture; u = position along its width */
-  const pin = (u = 0.5): [number, number] => [cx + (u - 0.5) * fw, y + HH / 2 + 58];
+  const pin = (u = 0.5): [number, number] => [cx + (u - 0.5) * fw, y + (HH / 2) * grow + 58];
   return <AbsoluteFill>
     <div style={{ opacity: fade }}>
       {/* flex row: print on the left, engineering column on the right; the column slides in as the print makes room */}
       <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, overflow: "hidden", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 48, padding: "0 80px" }}>
         <div style={{ width: left, height: 1080, flex: "0 0 auto", position: "relative" }}>
-          <Blur on={t < 0.6}><Card side={side} rot={rot} box={{ left: left / 2 - W / 2, top: y - HH / 2, width: W, height: HH }}>
-            <Img src={staticFile(`worldmodels/scene_${n}.jpg`)} style={{ position: "absolute", width: iw * z, height: ih * z, left: -ox * z * iw, top: -oy * z * ih, filter }} />
-            {inner && <div style={{ position: "absolute", width: iw * z, height: ih * z, left: -ox * z * iw, top: -oy * z * ih }}>{inner}</div>}
+          <Blur on={t < 0.6}><Card side={side} rot={rot} pose={`perspective(1800px) rotateY(${tx}deg) rotateX(${ty}deg) scale(${grow})`} box={{ left: left / 2 - W / 2, top: y - HH / 2, width: W, height: HH }}>
+            <Img src={staticFile(`worldmodels/scene_${n}.jpg`)} style={{ position: "absolute", width: "100%", height: "100%", left: 0, top: 0, filter }} />
+            {inner && <div style={{ position: "absolute", inset: 0 }}>{inner}</div>}
+            {marks && <svg width={fw} height={ih} style={{ position: "absolute", inset: 0 }}>{shots.map((q, i) => { const nx = shots[i + 1]?.[0], k = E(t, q[0] + 0.15, 0.9), o = nx === undefined ? 1 : 1 - E(t, nx - 0.15, 0.35); if (q[1] < 0 && q[3] > 1 || k <= 0 || o <= 0) return null;
+              const x0 = Math.max(7, q[1] * fw), y0 = Math.max(7, q[2] * ih), x1 = Math.min(fw - 7, q[3] * fw), y1 = Math.min(ih - 7, q[4] * ih), b = { x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 8, fill: "none", pathLength: 1, strokeDasharray: 1, strokeDashoffset: 1 - k }; return <g key={i} opacity={o}><rect {...b} stroke="#18222F" strokeOpacity={0.35} strokeWidth={11} /><rect {...b} stroke={GOLD} strokeWidth={6} /></g>; })}</svg>}
             <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 0 1px rgba(24,34,47,0.35), inset 0 0 60px rgba(24,34,47,0.18)" }} />
           </Card></Blur>
         </div>
@@ -75,7 +78,7 @@ export const Scene: React.FC<{ n: number; dur: number; ratio: number; split: num
       </div>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible" }}>{ptrs.map((q, i) => { const o = q.out === undefined ? 1 : 1 - E(t, q.out, 0.4); if (t < q.at || o <= 0) return null; const [x1, y1] = pt(q.u, q.v), x0 = q.x ?? 1134, k = E(t, q.at, 0.9), d = E(t, q.at + 0.65, 0.5), pu = (t - q.at - 0.8) % 1.8, c = q.c ?? INK, path = `M${x0} ${q.y} H${x0 - 46} L${x1} ${y1}`;
         return <g key={i} opacity={o} fill="none"><path d={path} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k} stroke="#FFF" strokeWidth={8} strokeLinejoin="round" opacity={0.85} /><path d={path} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k} stroke={c} strokeWidth={3.5} strokeLinejoin="round" />{d > 0 && <><circle cx={x1} cy={y1} r={11 * d} fill={c} stroke="#FFF" strokeWidth={4} />{pu > 0 && <circle cx={x1} cy={y1} r={11 + E(pu, 0, 1.5) * 34} stroke={c} strokeWidth={3} opacity={1 - clamp01(pu / 1.4)} />}</>}</g>; })}</svg>
-      {over?.(pin, z)}
+      {over?.(pin, 1)}
       {heads.map((h, i) => <Head key={i} h={h} out={heads[i + 1]?.at} />)}
     </div>
   </AbsoluteFill>;
