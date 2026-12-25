@@ -1,0 +1,469 @@
+1
+00:00:00,092 --> 00:00:03,185
+Today’s large language
+models can write symphonies,
+
+2
+00:00:03,205 --> 00:00:07,839
+pass medical board exams, and
+debug complex software in seconds.
+
+3
+00:00:07,859 --> 00:00:13,077
+Yet if you show a text-based AI a video
+of a coffee mug tipping off a table
+
+4
+00:00:13,097 --> 00:00:17,939
+and ask it to predict the exact physical
+trajectory of every shattering piece,
+
+5
+00:00:17,959 --> 00:00:20,824
+it often hallucinates impossible physics.
+
+6
+00:00:20,844 --> 00:00:24,987
+That is because language models only
+understand the world through flat,
+
+7
+00:00:25,007 --> 00:00:29,599
+one-dimensional strings of text—and to
+build machines that can truly operate
+
+8
+00:00:29,619 --> 00:00:33,724
+in our physical reality, AI
+researchers are now building something
+
+9
+00:00:33,744 --> 00:00:39,201
+fundamentally different: a mental simulator
+of 3D physics called a World Model.
+
+10
+00:00:39,221 --> 00:00:42,264
+Every second you are awake,
+your brain runs a silent,
+
+11
+00:00:42,284 --> 00:00:43,844
+effortless physics engine.
+
+12
+00:00:43,864 --> 00:00:46,069
+When someone tosses you a set of keys,
+
+13
+00:00:46,089 --> 00:00:49,944
+you don't solve differential
+calculus equations on a chalkboard—
+
+14
+00:00:49,964 --> 00:00:52,681
+your brain instinctively predicts gravity,
+
+15
+00:00:52,701 --> 00:00:56,094
+air resistance, and momentum
+before your hand even moves
+
+16
+00:00:56,114 --> 00:00:57,022
+to catch them.
+
+17
+00:00:57,042 --> 00:01:01,497
+Cognitive scientists have studied this
+internal mental simulation since the
+
+18
+00:01:01,517 --> 00:01:06,937
+1940s—and until recently, artificial
+intelligence didn't have one.
+
+19
+00:01:06,957 --> 00:01:11,750
+Early AI video generators tried to
+simulate the world by predicting the next
+
+20
+00:01:11,770 --> 00:01:13,940
+frame of video pixel by pixel.
+
+21
+00:01:13,960 --> 00:01:16,315
+At first glance, the
+clips looked stunning—
+
+22
+00:01:16,335 --> 00:01:20,378
+until a person walked behind a
+tree and vanished into thin air,
+
+23
+00:01:20,398 --> 00:01:24,139
+or a glass of water floated
+sideways through a solid wall.
+
+24
+00:01:24,159 --> 00:01:28,389
+Predicting surface pixels is like
+painting an illusion without knowing what
+
+25
+00:01:28,409 --> 00:01:32,101
+lies underneath: without
+understanding object permanence,
+
+26
+00:01:32,121 --> 00:01:34,701
+three-dimensional depth,
+and cause-and-effect,
+
+27
+00:01:34,721 --> 00:01:38,112
+AI breaks the moment
+reality gets unpredictable.
+
+28
+00:01:38,132 --> 00:01:40,887
+To solve this, pioneers like Yann LeCun,
+
+29
+00:01:40,907 --> 00:01:44,612
+then at Meta, shifted away
+from raw pixels toward JEPA—
+
+30
+00:01:44,632 --> 00:01:47,645
+short for Joint Embedding
+Predictive Architecture.
+
+31
+00:01:47,665 --> 00:01:51,983
+Instead of wasting computing power
+trying to predict every unpredictable
+
+32
+00:01:52,003 --> 00:01:55,458
+pixel, like individual
+leaves rustling in the wind,
+
+33
+00:01:55,478 --> 00:02:00,190
+models like V-JEPA compress video
+into abstract spatial concepts.
+
+34
+00:02:00,210 --> 00:02:04,240
+By predicting how objects behave
+in latent representation space,
+
+35
+00:02:04,260 --> 00:02:09,402
+the AI learns intuitive physics—
+knowing that a solid table cannot pass
+
+36
+00:02:09,422 --> 00:02:13,315
+through a wall, and that hidden
+objects still exist even when blocked
+
+37
+00:02:13,335 --> 00:02:14,307
+from view.
+
+38
+00:02:14,327 --> 00:02:19,645
+Meanwhile, in December 2024,
+Google DeepMind unveiled Genie 2—
+
+39
+00:02:19,665 --> 00:02:24,195
+a foundation world model capable of
+turning a single static photograph
+
+40
+00:02:24,215 --> 00:02:26,508
+or hand-drawn sketch into a playable,
+
+41
+00:02:26,528 --> 00:02:28,765
+interactive 3D environment.
+
+42
+00:02:28,785 --> 00:02:31,127
+By training on massive amounts of video,
+
+43
+00:02:31,147 --> 00:02:34,790
+Genie 2 learned the hidden rules
+of action and consequence—
+
+44
+00:02:34,810 --> 00:02:37,515
+simulating how water
+ripples when stepped in,
+
+45
+00:02:37,535 --> 00:02:41,315
+how smoke rises, how gravity
+pulls objects downward,
+
+46
+00:02:41,335 --> 00:02:44,965
+and how a 3D room remains
+consistent even when you look away
+
+47
+00:02:44,985 --> 00:02:46,122
+and turn back.
+
+48
+00:02:46,142 --> 00:02:50,522
+At the same time, AI pioneer
+Fei-Fei Li founded World Labs
+
+49
+00:02:50,542 --> 00:02:54,597
+to build Large World Models
+focused on spatial intelligence—
+
+50
+00:02:54,617 --> 00:02:57,047
+the ability to perceive, reconstruct,
+
+51
+00:02:57,067 --> 00:02:59,472
+and reason about 3D space.
+
+52
+00:02:59,492 --> 00:03:02,609
+Unlike flat 2D images trapped on a screen,
+
+53
+00:03:02,629 --> 00:03:06,034
+spatial AI infers full 3D geometry,
+
+54
+00:03:06,054 --> 00:03:10,159
+distances, and physical affordances
+from ordinary camera views—
+
+55
+00:03:10,179 --> 00:03:13,947
+allowing a machine to map a cluttered
+room and understand how gently
+
+56
+00:03:13,967 --> 00:03:17,835
+to grip a fragile eggshell
+versus a heavy cast-iron kettle.
+
+57
+00:03:17,855 --> 00:03:20,627
+Why does this matter so much
+for the physical world?
+
+58
+00:03:20,647 --> 00:03:25,090
+Because training humanoid robots
+in real life is painfully slow,
+
+59
+00:03:25,110 --> 00:03:30,515
+expensive, and risky—a robot learning
+to fold laundry or navigate icy stairs
+
+60
+00:03:30,535 --> 00:03:34,051
+might damage itself thousands
+of times before succeeding.
+
+61
+00:03:34,071 --> 00:03:38,951
+With platforms like NVIDIA Cosmos—world
+foundation models trained on twenty
+
+62
+00:03:38,971 --> 00:03:41,476
+million hours of human, industrial,
+
+63
+00:03:41,496 --> 00:03:46,126
+robotics and driving data—engineers
+can generate physics-aware synthetic
+
+64
+00:03:46,146 --> 00:03:49,976
+training environments, compressing
+years of physical trial-and-error
+
+65
+00:03:49,996 --> 00:03:53,903
+into hours before transferring
+those skills to real machines.
+
+66
+00:03:53,923 --> 00:03:57,335
+World models are also
+transforming autonomous vehicles.
+
+67
+00:03:57,355 --> 00:04:00,973
+Instead of simply reacting to what
+cameras and LiDAR see right now,
+
+68
+00:04:00,993 --> 00:04:05,535
+a self-driving car powered by a world
+model continuously simulates dozens
+
+69
+00:04:05,555 --> 00:04:08,435
+of "what-if" futures every
+fraction of a second—
+
+70
+00:04:08,455 --> 00:04:11,185
+predicting how a pedestrian
+might step off a curb,
+
+71
+00:04:11,205 --> 00:04:13,535
+how a truck ahead will
+brake on wet asphalt,
+
+72
+00:04:13,555 --> 00:04:17,180
+or where blind-spot traffic will
+move three seconds into the future.
+
+73
+00:04:17,200 --> 00:04:22,030
+Beyond robotics and cars, physics-informed
+world models are accelerating
+
+74
+00:04:22,050 --> 00:04:23,653
+scientific discovery.
+
+75
+00:04:23,673 --> 00:04:27,953
+Researchers are building neural simulators
+that model aerodynamic airflow over
+
+76
+00:04:27,973 --> 00:04:31,691
+aircraft wings, forecast extreme
+weather patterns thousands
+
+77
+00:04:31,711 --> 00:04:35,128
+of times faster than traditional
+numerical supercomputers,
+
+78
+00:04:35,148 --> 00:04:39,503
+and simulate how new battery materials
+or fusion plasma behave under extreme
+
+79
+00:04:39,523 --> 00:04:44,463
+heat—turning slow physical lab experiments
+into rapid digital exploration.
+
+80
+00:04:44,483 --> 00:04:49,269
+Yet teaching AI the laws of physics
+still faces major engineering hurdles.
+
+81
+00:04:49,289 --> 00:04:54,606
+Representing 3D space and time requires
+orders of magnitude more computing
+
+82
+00:04:54,626 --> 00:04:58,038
+power than processing flat 1D text tokens.
+
+83
+00:04:58,058 --> 00:05:02,763
+Worse, over longer time horizons,
+generative world models can still suffer
+
+84
+00:05:02,783 --> 00:05:08,438
+from temporal drift—where tiny errors
+in momentum or object geometry compound
+
+85
+00:05:08,458 --> 00:05:12,838
+over tens of seconds until a simulated
+environment gradually warps away
+
+86
+00:05:12,858 --> 00:05:13,951
+from reality.
+
+87
+00:05:13,971 --> 00:05:18,063
+The next frontier in artificial
+intelligence is uniting the high-level
+
+88
+00:05:18,083 --> 00:05:21,676
+reasoning of large language models
+with the physical intuition
+
+89
+00:05:21,696 --> 00:05:23,395
+of spatial world models.
+
+90
+00:05:23,415 --> 00:05:27,757
+When an AI can both understand human
+instructions in plain language
+
+91
+00:05:27,777 --> 00:05:32,582
+and accurately simulate the 3D physical
+consequences of every movement before
+
+92
+00:05:32,602 --> 00:05:37,470
+acting, machines will finally step out
+of chat windows and become reliable
+
+93
+00:05:37,490 --> 00:05:39,694
+physical partners in the real world.
+
+94
+00:05:39,714 --> 00:05:44,969
+For the past decade, AI amazed humanity
+by mastering the statistical patterns
+
+95
+00:05:44,989 --> 00:05:46,234
+of human language.
+
+96
+00:05:46,254 --> 00:05:48,847
+By learning the hidden geometry of space,
+
+97
+00:05:48,867 --> 00:05:53,534
+time, and physics, world models are
+giving machines something far deeper—
+
+98
+00:05:53,554 --> 00:05:56,059
+not just the ability to
+talk about our world,
+
+99
+00:05:56,079 --> 00:05:58,654
+but to truly understand how it works.

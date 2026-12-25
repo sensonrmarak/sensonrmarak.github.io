@@ -1,0 +1,12 @@
+0:00 Why language AI struggles with physics
+0:39 Your brain is a physics engine
+1:07 Why pixels aren't physics
+1:38 V-JEPA: predicting concepts, not pixels
+2:14 Genie 2: one image, a playable world
+2:46 Fei-Fei Li and spatial intelligence
+3:18 NVIDIA Cosmos: training robots in simulation
+3:54 Self-driving cars and "what-if" futures
+4:17 Simulators for scientific discovery
+4:44 The hard part: compute and drift
+5:14 Fusing language with spatial action
+5:40 From words to worlds
