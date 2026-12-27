@@ -1,3 +1,5 @@
+import { ThoriumThumbnail } from "./thorium/Thumbnail";
+import { TH_DEFAULT, TH_TL, ThoriumFilm, ThoriumSound, thMetadata } from "./thorium/Video";
 import { MantisCover, MantisThumbnail } from "./mantis/Thumbnail";
 import { MS_DEFAULT, MS_TOTAL, MantisShrimpShort, MantisSound, msMetadata } from "./mantis/Short";
 import { HummingbirdCover, HummingbirdThumbnail } from "./hummingbird/Thumbnail";
@@ -102,6 +104,7 @@ export const RemotionRoot = () => (
   <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
     <Composition id="MeghalayaKinetic-Thumbnail" component={MeghalayaThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Punch-Thumbnail" component={PunchThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="Thorium-Thumbnail" component={ThoriumThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="WorldModels-Thumbnail" component={WorldModelsThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="AlphaFold-Thumbnail" component={AlphaFoldThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="AlphaFold-Full" component={AlphaFoldFull} defaultProps={AF_DEFAULT} calculateMetadata={afMetadata} durationInFrames={AF_TL.total} fps={30} width={1920} height={1080} />
@@ -109,6 +112,8 @@ export const RemotionRoot = () => (
     <Composition id="MainComposition" component={ArchiveFilm} defaultProps={SW_DEFAULT} calculateMetadata={archiveMetadata} durationInFrames={SW_TL.total} fps={30} width={1920} height={1080} />
     <Composition id="Tardigrades" component={TardigradeFilm} defaultProps={TD_DEFAULT} calculateMetadata={tdMetadata} durationInFrames={TD_TL.total} fps={30} width={1920} height={1080} />
     <Composition id="Tardigrades-Sound" component={TardigradeSound} defaultProps={TD_DEFAULT} calculateMetadata={tdMetadata} durationInFrames={TD_TL.total} fps={30} width={320} height={180} />
+    <Composition id="Thorium" component={ThoriumFilm} defaultProps={TH_DEFAULT} calculateMetadata={thMetadata} durationInFrames={TH_TL.total} fps={30} width={1920} height={1080} />
+    <Composition id="Thorium-Sound" component={ThoriumSound} defaultProps={TH_DEFAULT} calculateMetadata={thMetadata} durationInFrames={TH_TL.total} fps={30} width={320} height={180} />
     <Composition id="WorldModels" component={WorldModelsFilm} defaultProps={WM_DEFAULT} calculateMetadata={wmMetadata} durationInFrames={WM_TL.total} fps={30} width={1920} height={1080} />
     <Composition id="WorldModels-Sound" component={WorldModelsSound} defaultProps={WM_DEFAULT} calculateMetadata={wmMetadata} durationInFrames={WM_TL.total} fps={30} width={320} height={180} />
     <Composition id="Stepwells-Sound" component={SoundOnly} defaultProps={SW_DEFAULT} calculateMetadata={archiveMetadata} durationInFrames={SW_TL.total} fps={30} width={320} height={180} />

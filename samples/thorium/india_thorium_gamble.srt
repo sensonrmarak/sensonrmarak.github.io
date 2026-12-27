@@ -1,0 +1,458 @@
+1
+00:00:00,091 --> 00:00:04,896
+Every time you ask an artificial
+intelligence model a complex question,
+
+2
+00:00:04,916 --> 00:00:09,721
+massive data centers packed with tens
+of thousands of chips consume enormous
+
+3
+00:00:09,741 --> 00:00:11,344
+surges of electricity.
+
+4
+00:00:11,364 --> 00:00:15,369
+By the end of this decade, global
+AI data centers are projected
+
+5
+00:00:15,389 --> 00:00:19,619
+to consume as much power as
+an entire mid-sized country—
+
+6
+00:00:19,639 --> 00:00:22,117
+pushing fragile power grids to the brink.
+
+7
+00:00:22,137 --> 00:00:26,680
+Yet along the sunlit beaches of southern
+and eastern India lies a dense,
+
+8
+00:00:26,700 --> 00:00:31,067
+dark mineral sand containing a silvery
+metal that could generate centuries
+
+9
+00:00:31,087 --> 00:00:34,042
+of clean, carbon-free baseload power:
+
+10
+00:00:34,062 --> 00:00:34,975
+thorium.
+
+11
+00:00:34,995 --> 00:00:39,950
+Unlike uranium—which is scarce inside
+India and must be heavily imported—
+
+12
+00:00:39,970 --> 00:00:43,825
+India holds one of the largest
+reserves of thorium on Earth,
+
+13
+00:00:43,845 --> 00:00:47,646
+by some estimates up to one-quarter
+of the world’s known supply.
+
+14
+00:00:47,666 --> 00:00:51,883
+It is locked inside heavy monazite
+sands stretching along the coastlines
+
+15
+00:00:51,903 --> 00:00:54,746
+of Kerala, Tamil Nadu, Andhra Pradesh,
+
+16
+00:00:54,766 --> 00:00:55,636
+and Odisha.
+
+17
+00:00:55,656 --> 00:01:00,849
+Bred into fuel, a single fistful of
+thorium could yield roughly forty times
+
+18
+00:01:00,869 --> 00:01:04,349
+more energy than uranium
+does in today’s reactors—
+
+19
+00:01:04,369 --> 00:01:07,404
+and millions of times
+more energy than coal.
+
+20
+00:01:07,424 --> 00:01:10,873
+There is just one catch: thorium
+is not fissile on its own.
+
+21
+00:01:10,893 --> 00:01:15,736
+If you load raw thorium-232 into
+a conventional nuclear reactor,
+
+22
+00:01:15,756 --> 00:01:19,698
+nothing happens—it cannot
+sustain a nuclear chain reaction
+
+23
+00:01:19,718 --> 00:01:20,769
+by itself.
+
+24
+00:01:20,789 --> 00:01:24,544
+Instead, thorium is what nuclear
+physicists call fertile:
+
+25
+00:01:24,564 --> 00:01:27,781
+when bombarded with neutrons
+inside a reactor core,
+
+26
+00:01:27,801 --> 00:01:32,369
+thorium absorbs a neutron and
+transmutes into uranium-233,
+
+27
+00:01:32,389 --> 00:01:35,719
+an extraordinary nuclear fuel
+that releases massive heat
+
+28
+00:01:35,739 --> 00:01:40,336
+with a fraction of the long-lived
+radioactive waste of traditional reactors.
+
+29
+00:01:40,356 --> 00:01:43,836
+In the 1950s, the father of
+India’s nuclear program,
+
+30
+00:01:43,856 --> 00:01:44,587
+Dr.
+
+31
+00:01:44,607 --> 00:01:46,874
+Homi Bhabha, designed an audacious,
+
+32
+00:01:46,894 --> 00:01:51,062
+closed-loop three-stage nuclear
+strategy specifically engineered
+
+33
+00:01:51,082 --> 00:01:56,334
+to unlock India’s coastal thorium
+without relying on foreign fuel imports.
+
+34
+00:01:56,354 --> 00:01:58,546
+Rather than building one type of reactor,
+
+35
+00:01:58,566 --> 00:02:02,459
+Bhabha envisioned a multi-decade
+relay race where the waste fuel
+
+36
+00:02:02,479 --> 00:02:06,259
+from Stage One becomes the
+starting fuel for Stage Two—
+
+37
+00:02:06,279 --> 00:02:10,199
+which in turn breeds the fuel
+needed to ignite Stage Three.
+
+38
+00:02:10,219 --> 00:02:15,961
+Stage One uses India’s modest reserves
+of natural uranium inside Pressurized
+
+39
+00:02:15,981 --> 00:02:19,861
+Heavy Water Reactors—like
+those operating at Kakrapar,
+
+40
+00:02:19,881 --> 00:02:21,504
+Rawatbhata, and Kaiga.
+
+41
+00:02:21,524 --> 00:02:25,129
+As these reactors generate
+electricity for India’s grid,
+
+42
+00:02:25,149 --> 00:02:29,854
+their nuclear reactions naturally
+convert unburned uranium-238
+
+43
+00:02:29,874 --> 00:02:34,979
+into plutonium-239—a potent fissile
+fuel carefully separated during
+
+44
+00:02:34,999 --> 00:02:38,017
+reprocessing to power
+the next leap forward.
+
+45
+00:02:38,037 --> 00:02:42,004
+Stage Two is the critical
+bridge: Fast Breeder Reactors,
+
+46
+00:02:42,024 --> 00:02:46,942
+spearheaded by India’s 500-megawatt
+Prototype Fast Breeder Reactor at
+
+47
+00:02:46,962 --> 00:02:50,892
+Kalpakkam in Tamil Nadu, which
+achieved its first chain reaction
+
+48
+00:02:50,912 --> 00:02:52,773
+in April 2026.
+
+49
+00:02:52,793 --> 00:02:57,661
+Its plutonium core is surrounded
+by a blanket of uranium-238,
+
+50
+00:02:57,681 --> 00:03:01,747
+so it is designed to produce more
+fissile fuel than it consumes.
+
+51
+00:03:01,767 --> 00:03:06,359
+Later breeders are planned to
+swap in blankets of thorium-232—
+
+52
+00:03:06,379 --> 00:03:09,797
+generating electricity while
+transmuting coastal thorium
+
+53
+00:03:09,817 --> 00:03:12,669
+into precious uranium-233.
+
+54
+00:03:12,689 --> 00:03:17,781
+Once enough uranium-233 is
+bred, India enters Stage Three:
+
+55
+00:03:17,801 --> 00:03:21,929
+Advanced Heavy Water Reactors
+and molten-salt thorium systems.
+
+56
+00:03:21,949 --> 00:03:27,416
+Fueled by a self-sustaining cycle
+of thorium-232 and uranium-233,
+
+57
+00:03:27,436 --> 00:03:31,717
+Stage Three reactors could run for
+centuries on domestic beach sand—
+
+58
+00:03:31,737 --> 00:03:35,754
+operating at lower pressures,
+producing dramatically less long-lived
+
+59
+00:03:35,774 --> 00:03:38,929
+transuranic waste, and leaving
+a fuel that is harder,
+
+60
+00:03:38,949 --> 00:03:41,711
+though not impossible,
+to misuse for weapons.
+
+61
+00:03:41,731 --> 00:03:45,512
+Beyond abundance, thorium offers
+compelling safety advantages.
+
+62
+00:03:45,532 --> 00:03:48,875
+In liquid-fuel designs
+like Molten Salt Reactors,
+
+63
+00:03:48,895 --> 00:03:53,687
+thorium fuel is dissolved directly
+in hot fluoride salt at atmospheric
+
+64
+00:03:53,707 --> 00:03:58,147
+pressure—meaning there is no high-pressure
+steam dome that could explode.
+
+65
+00:03:58,167 --> 00:04:02,060
+If the reactor ever overheats, a
+frozen salt plug at the bottom
+
+66
+00:04:02,080 --> 00:04:05,647
+of the core melts automatically,
+draining the liquid fuel
+
+67
+00:04:05,667 --> 00:04:10,085
+into an underground dump tank where it
+cools and solidifies safely without
+
+68
+00:04:10,105 --> 00:04:11,535
+human intervention.
+
+69
+00:04:11,555 --> 00:04:15,970
+Why does this matter so urgently in
+the age of artificial intelligence?
+
+70
+00:04:15,990 --> 00:04:18,245
+Solar and wind power are essential,
+
+71
+00:04:18,265 --> 00:04:21,307
+yet AI superclusters require massive,
+
+72
+00:04:21,327 --> 00:04:25,807
+uninterrupted twenty-four-seven gigawatt
+power that never drops when clouds
+
+73
+00:04:25,827 --> 00:04:28,258
+pass or the wind stops blowing.
+
+74
+00:04:28,278 --> 00:04:33,033
+Compact, next-generation thorium and
+small modular reactors placed near
+
+75
+00:04:33,053 --> 00:04:37,995
+industrial corridors could supply
+relentless zero-carbon baseload electricity
+
+76
+00:04:38,015 --> 00:04:42,176
+for AI compute without choking
+the atmosphere in coal smoke.
+
+77
+00:04:42,196 --> 00:04:46,319
+If thorium is so promising, why
+isn’t it already powering the world?
+
+78
+00:04:46,339 --> 00:04:50,985
+Because breeding nuclear fuel is an
+unforgiving engineering marathon.
+
+79
+00:04:51,005 --> 00:04:56,335
+Handling highly radioactive uranium-233
+requires remote-controlled robotic
+
+80
+00:04:56,355 --> 00:05:00,960
+reprocessing, liquid sodium cooling
+in fast breeders demands extreme
+
+81
+00:05:00,980 --> 00:05:05,360
+metallurgical precision, and global
+investment focused overwhelmingly on
+
+82
+00:05:05,380 --> 00:05:07,897
+uranium reactors during the Cold War—
+
+83
+00:05:07,917 --> 00:05:11,833
+leaving thorium decades behind
+in commercial supply chains.
+
+84
+00:05:11,853 --> 00:05:16,821
+Today, however, the AI energy crunch
+has reignited a global thorium race.
+
+85
+00:05:16,841 --> 00:05:21,270
+Alongside India’s steady progress toward
+commercial fast-breeder operation
+
+86
+00:05:21,290 --> 00:05:24,045
+and Advanced Heavy Water Reactor designs,
+
+87
+00:05:24,065 --> 00:05:27,795
+researchers in China, Europe,
+and the United States are racing
+
+88
+00:05:27,815 --> 00:05:31,195
+to test experimental
+molten-salt thorium reactors—
+
+89
+00:05:31,215 --> 00:05:35,646
+turning a once-sidelined Cold War concept
+into one of clean energy’s hottest
+
+90
+00:05:35,666 --> 00:05:36,819
+frontiers.
+
+91
+00:05:36,839 --> 00:05:41,819
+Seventy years after Homi Bhabha sketched
+his three-stage blueprint on paper,
+
+92
+00:05:41,839 --> 00:05:46,094
+the world’s hunger for clean, limitless
+electricity has finally caught up
+
+93
+00:05:46,114 --> 00:05:47,030
+to his vision.
+
+94
+00:05:47,050 --> 00:05:50,805
+If India and the world can master
+the engineering of thorium,
+
+95
+00:05:50,825 --> 00:05:55,105
+the fuel that powers the future of
+artificial intelligence might not come
+
+96
+00:05:55,125 --> 00:05:59,300
+from deep oil wells—it could
+be sitting right on the shore.
