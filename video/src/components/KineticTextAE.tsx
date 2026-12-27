@@ -60,8 +60,11 @@ export const KineticTextAE: React.FC<{
                   position: 'absolute',
                   left: 0,
                   top: 0,
+                  // zero-size box: every letter pivots on its own middle, so the ring turns truly about its centre
                   width: 0,
+                  height: 0,
                   display: 'flex',
+                  alignItems: 'center',
                   justifyContent: 'center',
                   whiteSpace: 'pre',
                   fontSize: fontSize * 0.65,
