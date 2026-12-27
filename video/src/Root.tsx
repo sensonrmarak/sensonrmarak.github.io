@@ -1,3 +1,4 @@
+import { HB_DEFAULT, HB_TOTAL, HummingbirdShort, HummingbirdSound, hbMetadata } from "./hummingbird/Short";
 import { WM_DEFAULT, WM_TL, WorldModelsFilm, WorldModelsSound, wmMetadata } from "./worldmodels/Video";
 import { TD_DEFAULT, TD_TL, TardigradeFilm, TardigradeSound, tdMetadata } from "./tardigrade/Video";
 import React from "react";
@@ -110,6 +111,8 @@ export const RemotionRoot = () => (
     <Composition id="Stepwells-Sound" component={SoundOnly} defaultProps={SW_DEFAULT} calculateMetadata={archiveMetadata} durationInFrames={SW_TL.total} fps={30} width={320} height={180} />
     <Composition id="Stepwells-3D" component={Stepwell3DFull} defaultProps={W3_DEFAULT} calculateMetadata={w3Metadata} durationInFrames={W3_TL.total} fps={30} width={1920} height={1080} />
     {W3_TL.dur.map((fr, i) => <Composition key={`w3${i}`} id={`W3-S${i + 1}`} component={Stepwell3DScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}
+    <Composition id="HummingbirdShort" component={HummingbirdShort} defaultProps={HB_DEFAULT} calculateMetadata={hbMetadata} durationInFrames={HB_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="HummingbirdSound" component={HummingbirdSound} defaultProps={HB_DEFAULT} calculateMetadata={hbMetadata} durationInFrames={HB_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="Stepwells-Paper" component={StepwellFull} defaultProps={SW_DEFAULT} calculateMetadata={swMetadata} durationInFrames={SW_TL.total} fps={30} width={1920} height={1080} />
     {SW_TL.dur.map((fr, i) => <Composition key={`sw${i}`} id={`Stepwell-S${i + 1}`} component={StepwellScene} defaultProps={{ i }} durationInFrames={fr} fps={30} width={1920} height={1080} />)}
     <Composition id="Stepwells-Photo-Thumbnail" component={ArchiveThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
