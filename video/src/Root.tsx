@@ -1,4 +1,5 @@
-import { ThoriumThumbnailSimple, ThoriumThumbnailVox } from "./thorium/ThumbnailVox";
+import { T2_DEFAULT, T2_TL, Thorium2Film, Thorium2Sound, t2Metadata } from "./thorium2/Video";
+import { ThoriumThumbnailSimple, Thorium2Thumbnail, ThoriumThumbnailVox } from "./thorium/ThumbnailVox";
 import { ThoriumThumbnail } from "./thorium/Thumbnail";
 import { TH_DEFAULT, TH_TL, ThoriumFilm, ThoriumSound, thMetadata } from "./thorium/Video";
 import { MantisCover, MantisThumbnail } from "./mantis/Thumbnail";
@@ -105,7 +106,10 @@ export const RemotionRoot = () => (
   <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
     <Composition id="MeghalayaKinetic-Thumbnail" component={MeghalayaThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Punch-Thumbnail" component={PunchThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="Thorium2" component={Thorium2Film} defaultProps={T2_DEFAULT} calculateMetadata={t2Metadata} durationInFrames={T2_TL.total} fps={30} width={1920} height={1080} />
+    <Composition id="Thorium2-Sound" component={Thorium2Sound} defaultProps={T2_DEFAULT} calculateMetadata={t2Metadata} durationInFrames={T2_TL.total} fps={30} width={320} height={180} />
     <Composition id="Thorium-Thumbnail-Simple" component={ThoriumThumbnailSimple} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="Thorium2-Thumbnail" component={Thorium2Thumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Thorium-Thumbnail-Vox" component={ThoriumThumbnailVox} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Thorium-Thumbnail" component={ThoriumThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="WorldModels-Thumbnail" component={WorldModelsThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />

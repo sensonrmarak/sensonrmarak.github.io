@@ -78,3 +78,15 @@ export const ThoriumThumbnailSimple: React.FC = () => <AbsoluteFill style={{ bac
   <Img src={staticFile("thorium/sticker_tile.png")} style={{ position: "absolute", left: 412, top: 286, width: 356, transform: "rotate(4deg)", filter: "drop-shadow(0 14px 12px rgba(30,20,10,0.45))" }} />
   <Logo s={88} r={32} t={30} />
 </AbsoluteFill>;
+/** Second film: one question, one arrow, two objects. */
+export const Thorium2Thumbnail: React.FC = () => <AbsoluteFill style={{ background: "#F3EFE4", overflow: "hidden" }}>
+  <Paper orbits={false}>
+    <g filter="url(#rough)" fill={GOLD}><path d="M84 262C330 246 560 250 776 243L780 291C560 296 320 292 80 306Z" /></g>
+    <T x={436} y={150} s={118} ls={-1}>CAN SAND</T><T x={436} y={284} s={146} ls={-2}>POWER AI?</T>
+    <circle cx={985} cy={400} r={300} fill="url(#halo)" opacity={0.9} />
+    <g fill="none" stroke={TEAL} strokeLinecap="round" strokeLinejoin="round" strokeWidth={22}><path d="M512 510C592 436 680 420 772 440" /><path d="M722 388L782 443L716 486" /></g>
+  </Paper>
+  <Img src={staticFile("thorium/sticker_sand.png")} style={{ position: "absolute", left: 78, top: 346, width: 400, transform: "rotate(-4deg)", filter: "contrast(1.08) brightness(1.08) drop-shadow(0 14px 12px rgba(30,20,10,0.45))" }} />
+  <Img src={staticFile("thorium/sticker_server.png")} style={{ position: "absolute", left: 815, top: 150, height: 520, transform: "rotate(3deg)", filter: "drop-shadow(0 18px 16px rgba(30,20,10,0.5))" }} />
+  <Logo s={88} r={32} t={30} />
+</AbsoluteFill>;
