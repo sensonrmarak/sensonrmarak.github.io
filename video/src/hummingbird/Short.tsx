@@ -10,23 +10,23 @@ import W3 from "../../public/audio/hummingbird/beat_3_words.json";
 import W4 from "../../public/audio/hummingbird/beat_4_words.json";
 
 /* "The Only Bird That Flies Backward": vertical Short, 1080x1920. Three zones that never touch: headline (from 120), picture card (900 wide), telemetry (ends 240 above the bottom edge, 150 px clear of the Shorts buttons on the right). */
-const FPS = 30, PAPER = "#F3EFE4", GRID = "#E2DDD2", INK = "#18222F", GOLD = "#F5C518", CORAL = "#DC2626", EMER = "#047857", TEAL = "#0F766E", CYAN = "#0891B2", AMBER = "#B7791F", MUTED = "#56606B";
-const A = (f: string) => staticFile(`audio/hummingbird/${f}`), P = (f: string) => staticFile(`hummingbird/${f}`);
-const EZ = Easing.bezier(0.16, 1, 0.3, 1), E = (t: number, at: number, d = 0.7) => EZ(clamp01((t - at) / d));
-const SNAP = { mass: 0.65, damping: 11, stiffness: 210 }, sp = (t: number, at: number) => spring({ frame: (t - at) * FPS, fps: FPS, config: SNAP });
+export const FPS = 30, PAPER = "#F3EFE4", GRID = "#E2DDD2", INK = "#18222F", GOLD = "#F5C518", CORAL = "#DC2626", EMER = "#047857", TEAL = "#0F766E", CYAN = "#0891B2", AMBER = "#B7791F", MUTED = "#56606B";
+const A = (f: string) => staticFile(`audio/hummingbird/${f}`), P = (f: string) => staticFile(f.includes("/") ? f : `hummingbird/${f}`);
+export const EZ = Easing.bezier(0.16, 1, 0.3, 1), E = (t: number, at: number, d = 0.7) => EZ(clamp01((t - at) / d));
+export const SNAP = { mass: 0.65, damping: 11, stiffness: 210 }, sp = (t: number, at: number) => spring({ frame: (t - at) * FPS, fps: FPS, config: SNAP });
 /** when a word is spoken, in seconds from the start of its beat */
 const cue = (n: number, w: string, nth = 0) => { const k = [W1, W2, W3, W4][n - 1].words.filter((x) => x.w.toLowerCase().startsWith(w))[nth]; if (!k) throw new Error(`not spoken in beat ${n}: ${w}`); return Math.max(0, k.s - 0.1); };
 
 /* ── timeline: the four voice clips back to back, then 15 frames of fade ── */
 export type HBProps = { secs: number[] };
 export const HB_DEFAULT: HBProps = { secs: [8.436, 15.859, 14.914, 6.884] };
-const timeline = (secs: number[]) => { const at = secs.map((_, i) => secs.slice(0, i).reduce((a, b) => a + b, 0)), sum = secs.reduce((a, b) => a + b, 0); return { from: at.map((s) => Math.round(s * FPS)), total: Math.ceil(sum * FPS) + 15 }; };
+export const timeline = (secs: number[]) => { const at = secs.map((_, i) => secs.slice(0, i).reduce((a, b) => a + b, 0)), sum = secs.reduce((a, b) => a + b, 0); return { from: at.map((s) => Math.round(s * FPS)), total: Math.ceil(sum * FPS) + 15 }; };
 export const HB_TOTAL = timeline(HB_DEFAULT.secs).total;
 export const hbMetadata: CalculateMetadataFunction<HBProps> = async () => { const secs = await Promise.all([1, 2, 3, 4].map((n) => getAudioDurationInSeconds(A(`beat_${n}.mp3`)))); return { durationInFrames: timeline(secs).total, props: { secs } }; };
-const useT = () => useCurrentFrame() / FPS;
+export const useT = () => useCurrentFrame() / FPS;
 
 /* ── sound ── */
-const smooth = (x: number) => { const c = clamp01(x); return c * c * (3 - 2 * c); };
+export const smooth = (x: number) => { const c = clamp01(x); return c * c * (3 - 2 * c); };
 const FX: [f: string, beat: number, at: number, vol: number][] = [["whip", 1, 0, 0.2], ["stamp", 1, 1.35, 0.17], ["flutter", 1, cue(1, "except") - 0.55, 0.2], ["whip", 2, 0, 0.18], ["whip", 2, cue(2, "that") - 0.1, 0.17], ["flutter", 2, cue(2, "shoot") - 0.5, 0.2],
   ["whip", 3, 0, 0.18], ["heart", 3, cue(3, "races"), 0.15], ["whip", 3, cue(3, "at", 1) - 0.1, 0.16], ["powerdown", 3, cue(3, "drops"), 0.18], ["whip", 4, 0, 0.18], ["stamp", 4, cue(4, "engineered"), 0.15]];
 const Sound: React.FC<HBProps> = ({ secs }) => { const { from, total } = timeline(secs), end = total / FPS;
@@ -38,31 +38,31 @@ export const HummingbirdSound: React.FC<HBProps> = (p) => <AbsoluteFill><Sound {
 
 /* ── desk ── */
 const Compass: React.FC<{ rot: number; style: React.CSSProperties }> = ({ rot, style }) => <svg viewBox="-100 -100 200 200" width={400} height={400} style={{ position: "absolute", opacity: 0.3, ...style }}><g fill="none" stroke={TEAL} strokeWidth={0.9} transform={`rotate(${rot})`}><circle r={96} /><circle r={84} strokeDasharray="1 4" /><circle r={52} />{Array.from({ length: 24 }, (_, i) => <path key={i} d={`M0 -96V${i % 6 ? -90 : -78}`} transform={`rotate(${i * 15})`} />)}<path d="M0 -74L9 0L0 74L-9 0ZM-74 0L0 -9L74 0L0 9Z" />{[-30, -10, 10, 30].map((y) => <path key={y} d={`M-46 ${y}C-20 ${y - 16} 12 ${y + 14} 46 ${y - 4}`} strokeDasharray="5 4" />)}</g></svg>;
-const Desk: React.FC = () => { const t = useT(), d = t * 9; return <AbsoluteFill style={{ background: PAPER, overflow: "hidden" }}>
+export const Desk: React.FC<{ corners?: (t: number) => React.ReactNode }> = ({ corners }) => { const t = useT(), d = t * 9; return <AbsoluteFill style={{ background: PAPER, overflow: "hidden" }}>
   {[[60, GRID, 1.5], [300, "#D6CFC0", 1.8]].map(([s, c, w]) => <AbsoluteFill key={s} style={{ backgroundImage: `linear-gradient(${c} ${w}px, transparent ${w}px), linear-gradient(90deg, ${c} ${w}px, transparent ${w}px)`, backgroundSize: `${s}px ${s}px`, backgroundPosition: `${d}px ${d * 0.7}px` }} />)}
-  <Compass rot={t * 3} style={{ right: -170, top: -190 }} /><Compass rot={-t * 3} style={{ left: -170, bottom: -170 }} />
+  {corners ? corners(t) : <><Compass rot={t * 3} style={{ right: -170, top: -190 }} /><Compass rot={-t * 3} style={{ left: -170, bottom: -170 }} /></>}
   <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 75% at 50% 48%, transparent 62%, rgba(120,90,50,0.12) 100%)" }} /></AbsoluteFill>; };
-const Frame: React.FC = () => <svg width={1080} height={1920} style={{ position: "absolute" }}><rect x={22} y={22} width={1036} height={1876} fill="none" stroke={INK} strokeOpacity={0.5} strokeWidth={2} /><rect x={31} y={31} width={1018} height={1858} fill="none" stroke={INK} strokeOpacity={0.28} strokeWidth={1.2} />{[22, 540, 1058].flatMap((x) => [22, 960, 1898].map((y) => [x, y])).filter(([x, y]) => x !== 540 || y !== 960).map(([x, y], i) => <path key={i} d={`M${x - 14} ${y}h28M${x} ${y - 14}v28`} stroke={INK} strokeWidth={2.4} />)}</svg>;
+export const Frame: React.FC = () => <svg width={1080} height={1920} style={{ position: "absolute" }}><rect x={22} y={22} width={1036} height={1876} fill="none" stroke={INK} strokeOpacity={0.5} strokeWidth={2} /><rect x={31} y={31} width={1018} height={1858} fill="none" stroke={INK} strokeOpacity={0.28} strokeWidth={1.2} />{[22, 540, 1058].flatMap((x) => [22, 960, 1898].map((y) => [x, y])).filter(([x, y]) => x !== 540 || y !== 960).map(([x, y], i) => <path key={i} d={`M${x - 14} ${y}h28M${x} ${y - 14}v28`} stroke={INK} strokeWidth={2.4} />)}</svg>;
 
 /* ── shared pieces ── */
 const Blur: React.FC<{ on: boolean; children: React.ReactNode }> = ({ on, children }) => on ? <CameraMotionBlur samples={8} shutterAngle={180}>{children}</CameraMotionBlur> : <>{children}</>;
 /** headline: lines drop in one after another, then a golden brush sweeps the [bracketed] phrase */
-const Head: React.FC<{ at: number; out: number; lines: string[]; size?: number }> = ({ at, out, lines, size = 88 }) => { const t = useT(); if (t < at || t > out) return null; return <Blur on={t < at + 0.55}><HeadIn {...{ at, out, lines, size }} /></Blur>; };
+export const Head: React.FC<{ at: number; out: number; lines: string[]; size?: number }> = ({ at, out, lines, size = 88 }) => { const t = useT(); if (t < at || t > out) return null; return <Blur on={t < at + 0.55}><HeadIn {...{ at, out, lines, size }} /></Blur>; };
 const HeadIn: React.FC<{ at: number; out: number; lines: string[]; size: number }> = ({ at, out, lines, size }) => { const t = useT(); return <AbsoluteFill style={{ opacity: 1 - E(t, out - 0.22, 0.2) }}><div style={{ position: "absolute", left: 90, top: 120, fontFamily: SANS, fontWeight: 900, fontSize: size, lineHeight: 1.1, letterSpacing: -1.5, color: INK, whiteSpace: "nowrap" }}>
   {lines.map((l, i) => { const p = sp(t, at + i * 0.09), hi = l[0] === "[", b = E(t, at + 0.55 + i * 0.05, 0.6); return <div key={i} style={{ transform: `translateY(${(1 - p) * -24}px)`, opacity: clamp01((t - at - i * 0.09) * 9) }}><span style={{ position: "relative", display: "inline-block", padding: hi ? "0 16px" : 0, marginLeft: hi ? -16 : 0 }}>{hi && <span style={{ position: "absolute", inset: "7% 0 5%", background: GOLD, borderRadius: "6px 16px 8px 14px", transform: `scaleX(${b}) skewX(-3deg)`, transformOrigin: "left" }} />}<span style={{ position: "relative" }}>{l.replace(/[[\]]/g, "")}</span></span></div>; })}</div></AbsoluteFill>; };
 /** picture card: always the picture's own shape; the inside drifts slowly closer around `o`, chosen so nothing important reaches the edge */
-const CARD_Y = 850;
+export const CARD_Y = 850;
 type CardP = { src: string; h: number; at: number; out: number; side?: number; zoom?: number; o?: string; move?: (t: number) => string; exit?: number; children?: React.ReactNode };
-const Card: React.FC<CardP> = (p) => { const t = useT(); if (t < p.at || t > p.out) return null; return <Blur on={t < p.at + 0.45 || (p.exit !== 0 && t > p.out - 0.22)}><CardIn {...p} /></Blur>; };
+export const Card: React.FC<CardP> = (p) => { const t = useT(); if (t < p.at || t > p.out) return null; return <Blur on={t < p.at + 0.45 || (p.exit !== 0 && t > p.out - 0.22)}><CardIn {...p} /></Blur>; };
 const CardIn: React.FC<CardP> = ({ src, h, at, out, side = 1, zoom = 1.14, o = "30% 50%", move, exit = -1, children }) => { const t = useT(), i = sp(t, at), x = exit === 0 ? 0 : Easing.in(Easing.cubic)(clamp01((t - out + 0.2) / 0.2)), z = lerp(1, zoom, clamp01((t - at) / (out - at)));
   return <AbsoluteFill><div style={{ position: "absolute", left: 90, top: CARD_Y - h / 2 - 8, width: 900, height: h + 16, boxSizing: "border-box", border: "8px solid #FFFFFF", borderRadius: 14, overflow: "hidden", background: "#FFF", boxShadow: "0 24px 60px rgba(24,34,47,0.24), 0 3px 10px rgba(24,34,47,0.16)", transform: `translateX(${(1 - i) * 1150 * side + x * 1150 * exit}px) ${move ? move(t) : ""} rotate(${(1 - i) * 7 * side}deg)` }}>
     <div style={{ position: "absolute", inset: 0, transform: `scale(${z})`, transformOrigin: o }}><Img src={P(src)} style={{ width: "100%", height: "100%", display: "block" }} />{children}</div></div></AbsoluteFill>; };
 /** telemetry panel: 780 wide, bottom edge 240 px above the bottom of the screen */
-const Panel: React.FC<{ at: number; out: number; h?: number; dark?: boolean; children: React.ReactNode }> = ({ at, out, h = 390, dark, children }) => { const t = useT(); if (t < at || t > out) return null; const p = sp(t, at), o = clamp01((t - at) * 8) * (1 - E(t, out - 0.2, 0.18));
+export const Panel: React.FC<{ at: number; out: number; h?: number; dark?: boolean; children: React.ReactNode }> = ({ at, out, h = 390, dark, children }) => { const t = useT(); if (t < at || t > out) return null; const p = sp(t, at), o = clamp01((t - at) * 8) * (1 - E(t, out - 0.2, 0.18));
   return <div style={{ position: "absolute", left: 150, bottom: 240, width: 780, height: h, boxSizing: "border-box", borderRadius: 18, background: dark ? INK : "#FCFAF4", border: `2px solid ${dark ? INK : "rgba(24,34,47,0.2)"}`, boxShadow: "0 14px 34px rgba(24,34,47,0.16)", opacity: o, transform: `translateY(${(1 - p) * 90}px)`, fontFamily: SANS, color: dark ? "#FFF" : INK, overflow: "hidden" }}>{children}</div>; };
-const Title: React.FC<{ children: React.ReactNode; c?: string }> = ({ children, c = MUTED }) => <div style={{ position: "absolute", left: 36, top: 26, fontWeight: 800, fontSize: 30, letterSpacing: 2, color: c }}>{children}</div>;
-const Bar: React.FC<{ y: number; at: number; label: string; v: number; c: string; val: string }> = ({ y, at, label, v, c, val }) => { const t = useT(), p = E(t, at, 0.9); return <div style={{ position: "absolute", left: 36, right: 36, top: y, opacity: 0.35 + 0.65 * E(t, at, 0.3) }}><div style={{ display: "flex", justifyContent: "space-between", fontWeight: 800, fontSize: 34 }}><span>{label}</span><span style={{ color: c, opacity: p }}>{val}</span></div><div style={{ height: 26, borderRadius: 13, background: "#E6E0D3", marginTop: 8, overflow: "hidden" }}><div style={{ height: "100%", width: `${v * p}%`, background: c, borderRadius: 13 }} /></div></div>; };
-const num = (n: number) => Math.round(n).toLocaleString("en-US");
+export const Title: React.FC<{ children: React.ReactNode; c?: string }> = ({ children, c = MUTED }) => <div style={{ position: "absolute", left: 36, top: 26, fontWeight: 800, fontSize: 30, letterSpacing: 2, color: c }}>{children}</div>;
+export const Bar: React.FC<{ y: number; at: number; label: string; v: number; c: string; val: string }> = ({ y, at, label, v, c, val }) => { const t = useT(), p = E(t, at, 0.9); return <div style={{ position: "absolute", left: 36, right: 36, top: y, opacity: 0.35 + 0.65 * E(t, at, 0.3) }}><div style={{ display: "flex", justifyContent: "space-between", fontWeight: 800, fontSize: 34 }}><span>{label}</span><span style={{ color: c, opacity: p }}>{val}</span></div><div style={{ height: 26, borderRadius: 13, background: "#E6E0D3", marginTop: 8, overflow: "hidden" }}><div style={{ height: "100%", width: `${v * p}%`, background: c, borderRadius: 13 }} /></div></div>; };
+export const num = (n: number) => Math.round(n).toLocaleString("en-US");
 
 /* ── beat 1: the hook ── */
 const Beat1: React.FC<{ end: number }> = ({ end }) => { const t = useT(), down = cue(1, "downstroke"), none = cue(1, "none"), back = cue(1, "backward"), ex = cue(1, "except"), st = sp(t, 1.35);
@@ -131,8 +131,8 @@ const Beat4: React.FC<{ end: number }> = ({ end }) => { const t = useT(), en = c
     <div style={{ position: "absolute", left: 60, right: 60, top: lerp(920, 720, c), textAlign: "center", fontFamily: SERIF, fontWeight: 800, fontSize: 138, lineHeight: 1.1, letterSpacing: -2, color: INK }}>{WORDS.map(([w, at], i) => { const p = sp(t, at); return <div key={i} style={{ opacity: clamp01((t - at) * 9), transform: `translateY(${(1 - p) * 60}px)` }}><span style={{ position: "relative", display: "inline-block", padding: "0 20px" }}>{i === 1 && <span style={{ position: "absolute", inset: "14% 0 6%", background: GOLD, borderRadius: "8px 18px 10px 16px", transform: `scaleX(${E(t, at + 0.25, 0.5)})`, transformOrigin: "left" }} />}<span style={{ position: "relative" }}>{w}</span></span></div>; })}</div>
     <div style={{ position: "absolute", left: 0, right: 0, top: 1400, textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: 40, color: TEAL, opacity: E(t, clear + 0.3, 0.4) }}>Like &amp; Subscribe</div>
     <LogoEnd at={clear + 0.15} /></>; };
-const Disc: React.FC<{ s: number; style: React.CSSProperties }> = ({ s, style }) => <div style={{ position: "absolute", width: s, height: s, borderRadius: "50%", background: "rgba(255,255,255,0.95)", boxShadow: "0 4px 14px rgba(0,0,0,0.3)", display: "flex", alignItems: "center", justifyContent: "center", ...style }}><Img src={staticFile("bgmi/senson_logo_ink.png")} style={{ width: "92%" }} /></div>;
-const LogoEnd: React.FC<{ at: number }> = ({ at }) => { const t = useT(); return t < at ? null : <Disc s={200} style={{ left: 440, top: 460, transform: `scale(${sp(t, at)})` }} />; };
+export const Disc: React.FC<{ s: number; style: React.CSSProperties }> = ({ s, style }) => <div style={{ position: "absolute", width: s, height: s, borderRadius: "50%", background: "rgba(255,255,255,0.95)", boxShadow: "0 4px 14px rgba(0,0,0,0.3)", display: "flex", alignItems: "center", justifyContent: "center", ...style }}><Img src={staticFile("bgmi/senson_logo_ink.png")} style={{ width: "92%" }} /></div>;
+export const LogoEnd: React.FC<{ at: number }> = ({ at }) => { const t = useT(); return t < at ? null : <Disc s={200} style={{ left: 440, top: 460, transform: `scale(${sp(t, at)})` }} />; };
 
 export const HummingbirdShort: React.FC<HBProps> = ({ secs }) => { const { from, total } = timeline(secs), f = useCurrentFrame(), ends = [...from.slice(1), total], C = [Beat1, Beat2, Beat3, Beat4], hand = total - 60;
   return <AbsoluteFill style={{ background: PAPER }}><Sound secs={secs} /><Desk />
