@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, continueRender, delayRender, staticFile } from "remotion";
 import { Logo } from "../hummingbird/Thumbnail";
 import { SERIF } from "../stepwell/theme";
+import INDIA from "./india.json";
 
 /* YouTube thumbnail, 1280x720: paper-grid documentary layout. Header on top, thorium stickers left, the claim and badges right.
    Badges stay clear of the bottom-right corner, where YouTube prints the running time. */
@@ -29,14 +30,18 @@ const Atom: React.FC<{ x: number; y: number }> = ({ x, y }) => <g transform={`tr
 const orbit = (x: number, y: number, r: number) => <g transform={`translate(${x} ${y})`}>{[10, 70, 130].map((d) => <g key={d} transform={`rotate(${d})`}><ellipse rx={r} ry={r * 0.36} /><circle cx={r * 0.7} cy={r * 0.257} r={4} fill={SLATE} /></g>)}<circle r={7} fill={SLATE} /></g>;
 const waves = (x: number, y: number) => [0, 1, 2, 3].map((i) => <path key={i} d={`M${x} ${y + i * 17}${Array.from({ length: 5 }, (_, j) => `q${14} ${-14 - i} ${28} 0t28 0`).join("")}`} />);
 
-export const ThoriumThumbnailVox: React.FC<{ share?: string; of?: string }> = ({ share = "25%", of = "OF WORLD SUPPLY" }) => <AbsoluteFill style={{ background: "#F3EFE4", overflow: "hidden" }}>
+const Paper: React.FC<{ children?: React.ReactNode; orbits?: boolean }> = ({ children, orbits = true }) => <>
   <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(120,125,130,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(120,125,130,0.22) 1px, transparent 1px), linear-gradient(rgba(120,125,130,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(120,125,130,0.1) 1px, transparent 1px)", backgroundSize: "80px 80px, 80px 80px, 16px 16px, 16px 16px" }} />
   <svg width={1280} height={720} style={{ position: "absolute" }}><Defs />
     <rect width={1280} height={720} filter="url(#paper)" />
-    <g fill="none" stroke={SLATE} strokeWidth={1.8} opacity={0.5}>{orbit(74, 84, 84)}{orbit(1206, 84, 84)}{waves(22, 640)}{waves(1000, 640)}</g>
+    <g fill="none" stroke={SLATE} strokeWidth={1.8} opacity={0.5}>{orbits && orbit(74, 84, 84)}{orbits && orbit(1206, 84, 84)}{waves(22, 640)}{waves(1000, 640)}</g>
     <rect x={14} y={14} width={1252} height={692} fill="none" stroke={INK} strokeWidth={1.6} />
     <g stroke={INK} strokeWidth={2.6}>{[[14, 14], [640, 14], [1266, 14], [14, 360], [1266, 360], [14, 706], [640, 706], [1266, 706]].map(([x, y]) => <path key={`${x}-${y}`} d={`M${x - 10} ${y}H${x + 10}M${x} ${y - 10}V${y + 10}`} />)}</g>
+    {children}
+  </svg></>;
 
+export const ThoriumThumbnailVox: React.FC<{ share?: string; of?: string }> = ({ share = "25%", of = "OF WORLD SUPPLY" }) => <AbsoluteFill style={{ background: "#F3EFE4", overflow: "hidden" }}>
+  <Paper>
     {/* header */}
     <g filter="url(#rough)" fill={GOLD}><path d="M196 116C420 104 760 110 1088 100L1096 134C800 138 480 134 190 146Z" /><path d="M230 140C500 130 800 138 1050 128L1046 142C780 146 480 142 236 152Z" opacity={0.75} /></g>
     <T x={640} y={126} s={91} ls={1}>BEACH SAND TO AI POWER</T>
@@ -45,7 +50,7 @@ export const ThoriumThumbnailVox: React.FC<{ share?: string; of?: string }> = ({
     {/* teal marker arrow, atom -> claim */}
     <g fill="none" stroke={TEAL} strokeLinecap="round" strokeLinejoin="round"><path d="M352 330C430 236 590 218 706 304" strokeWidth={11} /><path d="M664 306L712 309L707 262" strokeWidth={11} /></g>
     <Atom x={208} y={508} />
-  </svg>
+  </Paper>
   <Img src={staticFile("thorium/sticker_tile.png")} style={{ position: "absolute", left: 410, top: 284, width: 222, transform: "rotate(4deg)", filter: "drop-shadow(0 12px 10px rgba(30,20,10,0.42))" }} />
   <Img src={staticFile("thorium/sticker_sand.png")} style={{ position: "absolute", left: 426, top: 534, width: 186, transform: "rotate(-4deg)", filter: "contrast(1.08) drop-shadow(0 12px 10px rgba(30,20,10,0.42))" }} />
   <svg width={1280} height={720} style={{ position: "absolute" }}>
@@ -56,5 +61,20 @@ export const ThoriumThumbnailVox: React.FC<{ share?: string; of?: string }> = ({
     <g transform="translate(878 494)" filter="url(#die)"><path d="M0 0C32 16 66 20 98 18V92C98 140 52 166 0 184C-52 166 -98 140 -98 92V18C-66 20 -32 16 0 0Z" fill="url(#gold)" /><path d="M0 13C30 27 60 31 86 30V91C86 130 46 154 0 170C-46 154 -86 130 -86 91V30C-60 31 -30 27 0 13Z" fill="url(#green)" /><path d="M5 26L-9 49H1L-5 66L12 43H2Z" fill={GOLD} /><T x={0} y={97} s={33} c="#FFF">CLEAN AI</T><T x={0} y={131} s={31} c="#FFE07A">BASELOAD</T></g>
     <g transform="translate(1088 574) rotate(8)"><circle r={76} fill="#F7F2E6" /><g filter="url(#ink)"><circle r={76} fill="none" stroke={INK} strokeWidth={6} /><circle r={66} fill="none" stroke={INK} strokeWidth={2.2} strokeDasharray="5 5" /><T x={0} y={6} s={31}>3-STAGE</T><T x={0} y={42} s={31}>PLAN</T><path d="M-30 -42H30" stroke={INK} strokeWidth={4} />{[-30, 0, 30].map((x) => <circle key={x} cx={x} cy={-42} r={8} fill={TEAL} />)}</g></g>
   </svg>
+  <Logo s={88} r={32} t={30} />
+</AbsoluteFill>;
+
+/** Simplified version for small screens: sand -> thorium -> 40X. India outline follows India's official boundary; dots mark the beach-sand coasts. */
+export const ThoriumThumbnailSimple: React.FC = () => <AbsoluteFill style={{ background: "#F3EFE4", overflow: "hidden" }}>
+  <Paper orbits={false}>
+    <g filter="url(#rough)" fill={GOLD}><path d="M150 128C420 114 760 120 1090 110L1098 152C800 156 480 152 144 164Z" /></g>
+    <T x={596} y={142} s={102} ls={0}>BEACH SAND TO AI POWER</T>
+    <g transform="translate(200 312) scale(0.8)"><g filter="url(#die)"><path d={INDIA.d} fill="#E8790C" stroke="#A84F04" strokeWidth={2} strokeLinejoin="round" /><path d={INDIA.islands} fill="#E8790C" stroke="#E8790C" strokeWidth={3.5} strokeLinejoin="round" /></g>{Object.values(INDIA.coast).map(([x, y]) => <g key={x}><circle cx={x} cy={y} r={11} fill={GOLD} stroke={INK} strokeWidth={4} /></g>)}</g>
+    <circle cx={590} cy={462} r={250} fill="url(#halo)" opacity={0.9} />
+    <g fill="none" stroke={TEAL} strokeLinecap="round" strokeLinejoin="round" strokeWidth={15}><path d="M352 292C450 196 660 186 770 270" /><path d="M714 272L775 275L768 214" /></g>
+    <T x={1020} y={458} s={258} ls={-4}>40X</T><T x={1020} y={556} s={76}>MORE ENERGY</T>
+  </Paper>
+  <Img src={staticFile("thorium/sticker_sand.png")} style={{ position: "absolute", left: 56, top: 456, width: 278, transform: "rotate(-4deg)", filter: "contrast(1.08) brightness(1.08) drop-shadow(0 12px 10px rgba(30,20,10,0.42))" }} />
+  <Img src={staticFile("thorium/sticker_tile.png")} style={{ position: "absolute", left: 412, top: 286, width: 356, transform: "rotate(4deg)", filter: "drop-shadow(0 14px 12px rgba(30,20,10,0.45))" }} />
   <Logo s={88} r={32} t={30} />
 </AbsoluteFill>;
