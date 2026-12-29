@@ -143,7 +143,7 @@ export const SCENES: El[][] = [
     { id: "h3", b: [1212, 330, 516, 200], at: k("kills") - 0.6, out: k("double-strand") - 0.05, n: <Hd t={"How does it\nkill?"} s={84} hi="kill?" /> },
     { id: "h4", b: [1212, 330, 516, 330], at: k("double-strand"), out: (k("dose.") - 0.1), n: <Hd t={"It snaps\nboth strands\nof the DNA"} hi="both strands" s={76} hiAt={0.7} /> },
     { id: "h5", b: W(180, 100), at: (k("dose.") - 0.1) + 0.05, n: <Hd t="How much can a body take?" hi="much" s={76} /> },
-    { id: "dose", b: W(350, 560), at: k("dose."), in: "fade", n: <P.Dose a={k("five")} b={k("four")} /> }],
+    { id: "dose", b: W(350, 560), at: k("dose."), in: "fade", n: <P.Dose a={k("five")} b={k("four") - 1.5} /> }],
 
   [chip(11, "THE DNA SHIELD"),
     { id: "seq", b: [920, 180, 808, 760], at: 0.1, out: l("they.", 1) - 0.02, in: "r", n: <P.Seq hit={l("uncovered")} /> },
@@ -207,6 +207,7 @@ export const SCENES: El[][] = [
     { id: "cu", b: [920, 180, 808, 730], at: 0, out: q("By") + 0.05, in: "pop", n: <Art n="cube" /> },
     { id: "h2", b: W(176, 84), at: q("borrowing"), out: q("It") - 0.05, n: <Hd t="What researchers are working on" hi="working" s={62} hiAt={2.6} /> },
     { id: "c1", b: [192, 292, 472, 640], at: q("proteins"), out: q("It") - 0.05, in: "pop", n: <P.Card3 n="vial" c={CYAN} title="Stable medicine" rows={[[q("vaccines"), "vaccines"], [q("clotting"), "blood clotting factors"], [q("room"), "at room temperature"]]} /> },
+    { id: "fr", b: [768, 312, 960, 600], at: q("stabilize") - 0.2, out: q("testing") - 0.05, in: "r", n: <P.Fridge warm={q("room")} off={q("without")} /> },
     { id: "c2", b: [724, 292, 472, 640], at: q("testing"), out: q("It") - 0.05, in: "pop", n: <P.Card3 n="dsup" c={CORAL} title="Radiation shield" rows={[[q("protect"), "protects healthy tissue"], [q("cancer"), "during cancer therapy"], [q("cancer") + 0.5, "still being tested"]]} /> },
     { id: "c3", b: [1256, 292, 472, 640], at: q("astronauts") - 0.1, out: q("It") - 0.05, in: "pop", n: <P.Card3 n="helmet" c={AMBER} title="Deep space" rows={[[q("deep-space"), "long missions"], [q("missions"), "one day, perhaps"]]} /> },
     { id: "ms", b: [900, 200, 828, 640], at: q("It"), in: "pop", n: <Art n="moss" /> },

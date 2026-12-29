@@ -1,4 +1,4 @@
-# YouTube metadata: How a Microscopic "Water Bear" Survived Open Space (5:33)
+# YouTube metadata: How a Microscopic "Water Bear" Survived Open Space (5:34)
 
 ## Title (recommended)
 How a Microscopic "Water Bear" Survived Open Space
@@ -71,4 +71,4 @@ A tardigrade can lose more than 95% of its water and still walk away. If we coul
 - Altered or synthetic content: Yes (illustrated scenes, synthetic voice)
 - Thumbnail: samples/tardigrades2/tardigrades_open_space_thumbnail_1280x720.png
 - Subtitles: samples/tardigrades2/tardigrades_survive_open_space.srt (upload as English, "With timing")
-- End screen: last 5 seconds (from 5:28). Keep elements at the sides so they do not cover the closing line or Like & Subscribe
+- End screen: last 5 seconds (from 5:29). Keep elements at the sides so they do not cover the closing line or Like & Subscribe
