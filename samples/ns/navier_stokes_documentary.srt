@@ -1,0 +1,412 @@
+1
+00:00:00,650 --> 00:00:02,018
+For over a century,
+
+2
+00:00:02,038 --> 00:00:05,355
+one math problem stumped the world’s brightest minds
+
+3
+00:00:05,375 --> 00:00:08,505
+and carried a one-million-dollar prize.
+
+4
+00:00:08,525 --> 00:00:11,092
+Then in September 2026,
+
+5
+00:00:11,112 --> 00:00:15,255
+ten thousand AI agents worked eighty-eight straight hours
+
+6
+00:00:15,275 --> 00:00:17,375
+— and claimed to crack it.
+
+7
+00:00:19,675 --> 00:00:23,680
+That problem centers on the Navier–Stokes equations —
+
+8
+00:00:23,700 --> 00:00:27,580
+the fundamental laws governing how every fluid moves,
+
+9
+00:00:27,600 --> 00:00:30,505
+from air rushing over an airplane wing and
+
+10
+00:00:30,525 --> 00:00:35,375
+ocean currents to milk swirling inside your morning coffee cup.
+
+11
+00:00:38,675 --> 00:00:40,055
+In the year 2000,
+
+12
+00:00:40,075 --> 00:00:44,217
+the Clay Mathematics Institute named Navier–Stokes one of
+
+13
+00:00:44,237 --> 00:00:46,742
+seven Millennium Prize Problems,
+
+14
+00:00:46,762 --> 00:00:49,855
+offering one million dollars to anyone who could
+
+15
+00:00:49,875 --> 00:00:55,075
+mathematically prove how these fluid equations truly behave.
+
+16
+00:00:57,650 --> 00:01:02,142
+Specifically, mathematicians wanted to know if a perfectly smooth,
+
+17
+00:01:02,162 --> 00:01:06,092
+well-behaved fluid can suddenly twist into a mathematical
+
+18
+00:01:06,112 --> 00:01:09,668
+'blowup' — a singularity where fluid speed shoots
+
+19
+00:01:09,688 --> 00:01:13,850
+toward infinity inside a finite amount of time.
+
+20
+00:01:16,625 --> 00:01:19,930
+Because fluid turbulence feeds back on itself in
+
+21
+00:01:19,950 --> 00:01:25,642
+deeply nonlinear ways, traditional pen-and-paper proofs hit a brick wall.
+
+22
+00:01:25,662 --> 00:01:29,680
+For decades, nobody could prove whether smooth three-dimensional
+
+23
+00:01:29,700 --> 00:01:32,925
+flows stay tame or break down.
+
+24
+00:01:35,625 --> 00:01:39,017
+The official prize rules actually split the challenge
+
+25
+00:01:39,037 --> 00:01:40,617
+into four cases:
+
+26
+00:01:40,637 --> 00:01:44,292
+Cases A and B cover unforced fluids moving
+
+27
+00:01:44,312 --> 00:01:46,780
+on their own, while Cases C and D
+
+28
+00:01:46,800 --> 00:01:50,950
+allow a smooth external force to push the flow.
+
+29
+00:01:54,600 --> 00:01:57,105
+On September first, 2026,
+
+30
+00:01:57,125 --> 00:02:01,730
+OpenAI launched an extraordinary computational sprint — deploying
+
+31
+00:02:01,750 --> 00:02:05,505
+roughly ten thousand concurrent AI agents powered by
+
+32
+00:02:05,525 --> 00:02:08,892
+a frontier internal reasoning system to attack Cases
+
+33
+00:02:08,912 --> 00:02:11,275
+C and D nonstop.
+
+34
+00:02:13,675 --> 00:02:16,555
+Instead of one chatbot guessing an answer,
+
+35
+00:02:16,575 --> 00:02:22,730
+subgroups of agents explored competing mathematical hypotheses simultaneously
+
+36
+00:02:22,750 --> 00:02:25,730
+— exchanging nearly three million messages,
+
+37
+00:02:25,750 --> 00:02:30,775
+discarding dead ends, and refining promising lemmas around the clock.
+
+38
+00:02:32,675 --> 00:02:37,892
+After eighty-eight hours, the swarm constructed an astonishing counterexample:
+
+39
+00:02:37,912 --> 00:02:41,680
+an inward-spiraling vortex tube that stretches vertically like
+
+40
+00:02:41,700 --> 00:02:44,280
+a figure skater pulling in her arms —
+
+41
+00:02:44,300 --> 00:02:49,425
+spinning faster and faster as its radius shrinks toward zero.
+
+42
+00:02:51,625 --> 00:02:56,105
+By feeding tiny, wave-like force pulses around an outer ring,
+
+43
+00:02:56,125 --> 00:02:59,842
+the AI exploited the equation’s nonlinear math to
+
+44
+00:02:59,862 --> 00:03:02,855
+pump energy into a wild central core —
+
+45
+00:03:02,875 --> 00:03:08,300
+driving fluid speed to infinity while keeping total energy finite.
+
+46
+00:03:10,650 --> 00:03:14,742
+The resulting analytical proof spanned one hundred sixty-six
+
+47
+00:03:14,762 --> 00:03:18,305
+dense pages and consumed roughly one hundred thirty
+
+48
+00:03:18,325 --> 00:03:22,142
+billion output tokens — a scale of mathematical
+
+49
+00:03:22,162 --> 00:03:26,575
+search no human team could ever replicate by hand.
+
+50
+00:03:29,675 --> 00:03:33,367
+To ensure there wasn't a single hidden algebraic slip,
+
+51
+00:03:33,387 --> 00:03:38,580
+OpenAI then routed the manuscript through GPT-6 Astra
+
+52
+00:03:38,600 --> 00:03:42,305
+— which spent seventeen additional hours translating and
+
+53
+00:03:42,325 --> 00:03:46,650
+checking the logic inside the formal proof assistant Lean.
+
+54
+00:03:48,625 --> 00:03:52,005
+When OpenAI published its paper and Lean code
+
+55
+00:03:52,025 --> 00:03:56,080
+on September eighth, headlines erupted worldwide.
+
+56
+00:03:56,100 --> 00:03:59,355
+At first glance, it looked like artificial intelligence
+
+57
+00:03:59,375 --> 00:04:05,225
+had single-handedly conquered one of humanity’s greatest mathematical mountains.
+
+58
+00:04:07,675 --> 00:04:09,268
+Except behind the scenes,
+
+59
+00:04:09,288 --> 00:04:13,168
+a fierce scientific dispute was already boiling.
+
+60
+00:04:13,188 --> 00:04:14,942
+Just twelve hours earlier,
+
+61
+00:04:14,962 --> 00:04:19,555
+mathematicians Tristan Buckmaster and Levent Alpöge had reported
+
+62
+00:04:19,575 --> 00:04:24,525
+a closely related breakthrough using AI tools of their own.
+
+63
+00:04:26,675 --> 00:04:30,905
+Buckmaster publicly questioned whether OpenAI raced to beat
+
+64
+00:04:30,925 --> 00:04:34,480
+its own users after hearing rumors of their work,
+
+65
+00:04:34,500 --> 00:04:37,842
+sparking tense debates over research priority,
+
+66
+00:04:37,862 --> 00:04:42,450
+data privacy, and credit in the age of AI labs.
+
+67
+00:04:45,650 --> 00:04:49,330
+There was also an ironic twist in the economics:
+
+68
+00:04:49,350 --> 00:04:53,042
+while the Millennium Prize is worth one million dollars,
+
+69
+00:04:53,062 --> 00:04:57,042
+running ten thousand frontier agents for eighty-eight hours
+
+70
+00:04:57,062 --> 00:05:01,400
+cost an estimated six to fifteen million dollars.
+
+71
+00:05:04,675 --> 00:05:10,280
+Ultimately, OpenAI announced it would not claim the one-million-dollar prize,
+
+72
+00:05:10,300 --> 00:05:14,155
+formally crediting Buckmaster and Alpöge for their concurrent
+
+73
+00:05:14,175 --> 00:05:17,580
+work on forced fluid equations rather than turning
+
+74
+00:05:17,600 --> 00:05:20,475
+the breakthrough into a trophy race.
+
+75
+00:05:23,625 --> 00:05:27,730
+And mathematicians quickly pointed out an essential caveat:
+
+76
+00:05:27,750 --> 00:05:31,218
+while the AI addressed forced fluids in Cases
+
+77
+00:05:31,238 --> 00:05:35,568
+C and D, the unforced Navier–Stokes equations in
+
+78
+00:05:35,588 --> 00:05:40,675
+Cases A and B remain completely open and unsolved.
+
+79
+00:05:42,650 --> 00:05:45,893
+Even formal verification faced scrutiny.
+
+80
+00:05:45,913 --> 00:05:50,193
+By October, independent researchers spotted subtle gaps between
+
+81
+00:05:50,213 --> 00:05:53,605
+the AI's written theorem and its Lean code
+
+82
+00:05:53,625 --> 00:05:56,905
+— reminding everyone that the Clay Institute requires
+
+83
+00:05:56,925 --> 00:05:59,700
+two years of human peer review.
+
+84
+00:06:01,725 --> 00:06:06,230
+Meanwhile, over two dozen Fields Medalists warned that massive,
+
+85
+00:06:06,250 --> 00:06:11,555
+machine-generated proofs risk outpacing human comprehension — raising
+
+86
+00:06:11,575 --> 00:06:14,805
+a deep philosophical question about whether math is
+
+87
+00:06:14,825 --> 00:06:18,950
+about finding answers or building human understanding.
+
+88
+00:06:20,650 --> 00:06:26,130
+Still, understanding how fluid singularities form has real-world stakes.
+
+89
+00:06:26,150 --> 00:06:30,380
+Sharper mathematical control over extreme turbulence could eventually
+
+90
+00:06:30,400 --> 00:06:33,930
+improve weather forecasting, jet engine aerodynamics,
+
+91
+00:06:33,950 --> 00:06:37,600
+and blood-flow modeling inside human arteries.
+
+92
+00:06:39,675 --> 00:06:44,067
+Just as Deep Blue transformed chess in 1997
+
+93
+00:06:44,087 --> 00:06:47,668
+and AlphaGo reshaped strategy in 2016,
+
+94
+00:06:47,688 --> 00:06:51,580
+September 2026 marked the moment agent swarms and
+
+95
+00:06:51,600 --> 00:06:56,250
+formal verifiers entered frontier mathematical discovery.
+
+96
+00:06:58,725 --> 00:07:01,830
+Going forward, the biggest breakthroughs won't come from
+
+97
+00:07:01,850 --> 00:07:05,630
+humans or machines working in isolation — they
+
+98
+00:07:05,650 --> 00:07:10,005
+will come from pairing human mathematical intuition with tireless,
+
+99
+00:07:10,025 --> 00:07:14,125
+formal machine verification at massive scale.
+
+100
+00:07:17,725 --> 00:07:21,130
+AI didn't just chase a million-dollar prize —
+
+101
+00:07:21,150 --> 00:07:25,630
+it changed how mathematical truth is discovered and checked.
+
+102
+00:07:25,650 --> 00:07:27,668
+Thanks for watching, and let me know in
+
+103
+00:07:27,688 --> 00:07:32,050
+the comments whether you trust AI-generated proofs.
+

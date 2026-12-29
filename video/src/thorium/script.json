@@ -1,0 +1,80 @@
+{
+ "voice": "am_fenrir",
+ "speed": 0.95,
+ "ipa": {
+  "Homi": "hˈOmi",
+  "Bhabha": "bˈɑbə",
+  "monazite": "mˈɑnəzˌIt",
+  "thorium": "θˈɔɹiəm",
+  "Kalpakkam": "kəlpˈʌkəm",
+  "Kakrapar": "kˈɑkɹəpˌɑɹ",
+  "Rawatbhata": "ɹˈɑwətbˌɑtə",
+  "Kaiga": "kˈIɡə",
+  "Kerala": "kˈɛɹələ",
+  "Nadu": "nˈɑdu",
+  "Andhra": "ˈɑndɹə",
+  "Pradesh": "pɹədˈɛʃ",
+  "Odisha": "ədˈɪʃə"
+ },
+ "plain": {
+  "—": ", ",
+  "’": "'",
+  "-232": " two thirty-two",
+  "-233": " two thirty-three",
+  "-238": " two thirty-eight",
+  "-239": " two thirty-nine",
+  "1950s": "nineteen fifties",
+  "April 2026": "April twenty twenty-six",
+  "500-megawatt": "five hundred megawatt"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "text": "Every time you ask an artificial intelligence model a complex question, massive data centers packed with tens of thousands of chips consume enormous surges of electricity. By the end of this decade, global AI data centers are projected to consume as much power as an entire mid-sized country—pushing fragile power grids to the brink. Yet along the sunlit beaches of southern and eastern India lies a dense, dark mineral sand containing a silvery metal that could generate centuries of clean, carbon-free baseload power: thorium."
+  },
+  {
+   "n": 2,
+   "text": "Unlike uranium—which is scarce inside India and must be heavily imported—India holds one of the largest reserves of thorium on Earth, by some estimates up to one-quarter of the world’s known supply. It is locked inside heavy monazite sands stretching along the coastlines of Kerala, Tamil Nadu, Andhra Pradesh, and Odisha. Bred into fuel, a single fistful of thorium could yield roughly forty times more energy than uranium does in today’s reactors—and millions of times more energy than coal."
+  },
+  {
+   "n": 3,
+   "text": "There is just one catch: thorium is not fissile on its own. If you load raw thorium-232 into a conventional nuclear reactor, nothing happens—it cannot sustain a nuclear chain reaction by itself. Instead, thorium is what nuclear physicists call fertile: when bombarded with neutrons inside a reactor core, thorium absorbs a neutron and transmutes into uranium-233, an extraordinary nuclear fuel that releases massive heat with a fraction of the long-lived radioactive waste of traditional reactors."
+  },
+  {
+   "n": 4,
+   "text": "In the 1950s, the father of India’s nuclear program, Dr. Homi Bhabha, designed an audacious, closed-loop three-stage nuclear strategy specifically engineered to unlock India’s coastal thorium without relying on foreign fuel imports. Rather than building one type of reactor, Bhabha envisioned a multi-decade relay race where the waste fuel from Stage One becomes the starting fuel for Stage Two—which in turn breeds the fuel needed to ignite Stage Three."
+  },
+  {
+   "n": 5,
+   "text": "Stage One uses India’s modest reserves of natural uranium inside Pressurized Heavy Water Reactors—like those operating at Kakrapar, Rawatbhata, and Kaiga. As these reactors generate electricity for India’s grid, their nuclear reactions naturally convert unburned uranium-238 into plutonium-239—a potent fissile fuel carefully separated during reprocessing to power the next leap forward."
+  },
+  {
+   "n": 6,
+   "text": "Stage Two is the critical bridge: Fast Breeder Reactors, spearheaded by India’s 500-megawatt Prototype Fast Breeder Reactor at Kalpakkam in Tamil Nadu, which achieved its first chain reaction in April 2026. Its plutonium core is surrounded by a blanket of uranium-238, so it is designed to produce more fissile fuel than it consumes. Later breeders are planned to swap in blankets of thorium-232—generating electricity while transmuting coastal thorium into precious uranium-233."
+  },
+  {
+   "n": 7,
+   "text": "Once enough uranium-233 is bred, India enters Stage Three: Advanced Heavy Water Reactors and molten-salt thorium systems. Fueled by a self-sustaining cycle of thorium-232 and uranium-233, Stage Three reactors could run for centuries on domestic beach sand—operating at lower pressures, producing dramatically less long-lived transuranic waste, and leaving a fuel that is harder, though not impossible, to misuse for weapons."
+  },
+  {
+   "n": 8,
+   "text": "Beyond abundance, thorium offers compelling safety advantages. In liquid-fuel designs like Molten Salt Reactors, thorium fuel is dissolved directly in hot fluoride salt at atmospheric pressure—meaning there is no high-pressure steam dome that could explode. If the reactor ever overheats, a frozen salt plug at the bottom of the core melts automatically, draining the liquid fuel into an underground dump tank where it cools and solidifies safely without human intervention."
+  },
+  {
+   "n": 9,
+   "text": "Why does this matter so urgently in the age of artificial intelligence? Solar and wind power are essential, yet AI superclusters require massive, uninterrupted twenty-four-seven gigawatt power that never drops when clouds pass or the wind stops blowing. Compact, next-generation thorium and small modular reactors placed near industrial corridors could supply relentless zero-carbon baseload electricity for AI compute without choking the atmosphere in coal smoke."
+  },
+  {
+   "n": 10,
+   "text": "If thorium is so promising, why isn’t it already powering the world? Because breeding nuclear fuel is an unforgiving engineering marathon. Handling highly radioactive uranium-233 requires remote-controlled robotic reprocessing, liquid sodium cooling in fast breeders demands extreme metallurgical precision, and global investment focused overwhelmingly on uranium reactors during the Cold War—leaving thorium decades behind in commercial supply chains."
+  },
+  {
+   "n": 11,
+   "text": "Today, however, the AI energy crunch has reignited a global thorium race. Alongside India’s steady progress toward commercial fast-breeder operation and Advanced Heavy Water Reactor designs, researchers in China, Europe, and the United States are racing to test experimental molten-salt thorium reactors—turning a once-sidelined Cold War concept into one of clean energy’s hottest frontiers."
+  },
+  {
+   "n": 12,
+   "text": "Seventy years after Homi Bhabha sketched his three-stage blueprint on paper, the world’s hunger for clean, limitless electricity has finally caught up to his vision. If India and the world can master the engineering of thorium, the fuel that powers the future of artificial intelligence might not come from deep oil wells—it could be sitting right on the shore."
+  }
+ ]
+}

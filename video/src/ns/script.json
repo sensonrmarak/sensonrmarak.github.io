@@ -1,0 +1,390 @@
+{
+ "fps": 60,
+ "sceneSeconds": 19,
+ "narrationEnd": 18.0,
+ "voice": "am_fenrir",
+ "spoken": {
+  "GPT-6": "G P T six",
+  "Navier–Stokes": "Nav-yay Stokes",
+  "Alpöge": "Alp-uh-gay",
+  "'blowup'": "blowup",
+  "AI's": "A I's",
+  "AI-generated": "A I generated"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "title": "Cold Open Hook",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "For over a century, one math problem stumped the world’s brightest minds and carried a one-million-dollar prize. Then in September 2026, ten thousand AI agents worked eighty-eight straight hours—and claimed to crack it.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.07
+    ],
+    [
+     "ping",
+     0.9,
+     587,
+     0.07,
+     1.4
+    ],
+    [
+     "ping",
+     2.2,
+     1175,
+     0.07,
+     1.1
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "title": "What Is Navier–Stokes?",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "That problem centers on the Navier–Stokes equations—the fundamental laws governing how every fluid moves, from air rushing over an airplane wing and ocean currents to milk swirling inside your morning coffee cup.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "title": "The $1,000,000 Millennium Prize",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "In the year 2000, the Clay Mathematics Institute named Navier–Stokes one of seven Millennium Prize Problems, offering one million dollars to anyone who could mathematically prove how these fluid equations truly behave.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "title": "The Blowup Question",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Specifically, mathematicians wanted to know if a perfectly smooth, well-behaved fluid can suddenly twist into a mathematical 'blowup'—a singularity where fluid speed shoots toward infinity inside a finite amount of time.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Why Humans Were Stuck for Decades",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Because fluid turbulence feeds back on itself in deeply nonlinear ways, traditional pen-and-paper proofs hit a brick wall. For decades, nobody could prove whether smooth three-dimensional flows stay tame or break down.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Four Cases (A, B, C and D)",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "The official prize rules actually split the challenge into four cases: Cases A and B cover unforced fluids moving on their own, while Cases C and D allow a smooth external force to push the flow.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "title": "The 88-Hour Sprint",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "On September first, 2026, OpenAI launched an extraordinary computational sprint—deploying roughly ten thousand concurrent AI agents powered by a frontier internal reasoning system to attack Cases C and D nonstop.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Inside the AI Swarm Architecture",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Instead of one chatbot guessing an answer, subgroups of agents explored competing mathematical hypotheses simultaneously—exchanging nearly three million messages, discarding dead ends, and refining promising lemmas around the clock.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "title": "The Figure-Skater Vortex Discovery",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "After eighty-eight hours, the swarm constructed an astonishing counterexample: an inward-spiraling vortex tube that stretches vertically like a figure skater pulling in her arms—spinning faster and faster as its radius shrinks toward zero.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "title": "How Tiny Pulses Trigger Infinite Speed",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "By feeding tiny, wave-like force pulses around an outer ring, the AI exploited the equation’s nonlinear math to pump energy into a wild central core—driving fluid speed to infinity while keeping total energy finite.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "title": "The 166-Page Analytical Proof",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "The resulting analytical proof spanned one hundred sixty-six dense pages and consumed roughly one hundred thirty billion output tokens—a scale of mathematical search no human team could ever replicate by hand.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "title": "GPT-6 Astra & the 17-Hour Lean Audit",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "To ensure there wasn't a single hidden algebraic slip, OpenAI then routed the manuscript through GPT-6 Astra—which spent seventeen additional hours translating and checking the logic inside the formal proof assistant Lean.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "title": "The Shockwave Announcement",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "When OpenAI published its paper and Lean code on September eighth, headlines erupted worldwide. At first glance, it looked like artificial intelligence had single-handedly conquered one of humanity’s greatest mathematical mountains.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "title": "The Rival Mathematicians",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Except behind the scenes, a fierce scientific dispute was already boiling. Just twelve hours earlier, mathematicians Tristan Buckmaster and Levent Alpöge had reported a closely related breakthrough using AI tools of their own.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "title": "The Priority & Data Dispute",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Buckmaster publicly questioned whether OpenAI raced to beat its own users after hearing rumors of their work, sparking tense debates over research priority, data privacy, and credit in the age of AI labs.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "title": "The Million-Dollar Compute Question",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "There was also an ironic twist in the economics: while the Millennium Prize is worth one million dollars, running ten thousand frontier agents for eighty-eight hours cost an estimated six to fifteen million dollars.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Why OpenAI Declined the Prize",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Ultimately, OpenAI announced it would not claim the one-million-dollar prize, formally crediting Buckmaster and Alpöge for their concurrent work on forced fluid equations rather than turning the breakthrough into a trophy race.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "title": "The Fine Print",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "And mathematicians quickly pointed out an essential caveat: while the AI addressed forced fluids in Cases C and D, the unforced Navier–Stokes equations in Cases A and B remain completely open and unsolved.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Mathematicians Audit the AI Proof",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Even formal verification faced scrutiny. By October, independent researchers spotted subtle gaps between the AI's written theorem and its Lean code—reminding everyone that the Clay Institute requires two years of human peer review.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Fields Medalists Sound the Alarm",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Meanwhile, over two dozen Fields Medalists warned that massive, machine-generated proofs risk outpacing human comprehension—raising a deep philosophical question about whether math is about finding answers or building human understanding.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Physics & Engineering",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Still, understanding how fluid singularities form has real-world stakes. Sharper mathematical control over extreme turbulence could eventually improve weather forecasting, jet engine aerodynamics, and blood-flow modeling inside human arteries.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 22,
+   "title": "From Chess to Frontier Mathematics",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Just as Deep Blue transformed chess in 1997 and AlphaGo reshaped strategy in 2016, September 2026 marked the moment agent swarms and formal verifiers entered frontier mathematical discovery.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Human Intuition + Machine Scale",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "Going forward, the biggest breakthroughs won't come from humans or machines working in isolation—they will come from pairing human mathematical intuition with tireless, formal machine verification at massive scale.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  },
+  {
+   "n": 24,
+   "title": "Closing Takeaway",
+   "start": 0.35,
+   "speed": 0.85,
+   "text": "AI didn't just chase a million-dollar prize—it changed how mathematical truth is discovered and checked. Thanks for watching, and let me know in the comments whether you trust AI-generated proofs.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.9,
+     0.06
+    ]
+   ]
+  }
+ ]
+}

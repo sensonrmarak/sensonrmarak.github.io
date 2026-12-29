@@ -1,0 +1,24 @@
+0:00 Cold Open Hook
+0:19 What Is Navier–Stokes?
+0:38 The $1,000,000 Millennium Prize
+0:57 The Blowup Question
+1:16 Why Humans Were Stuck for Decades
+1:35 Four Cases (A, B, C and D)
+1:54 The 88-Hour Sprint
+2:13 Inside the AI Swarm Architecture
+2:32 The Figure-Skater Vortex Discovery
+2:51 How Tiny Pulses Trigger Infinite Speed
+3:10 The 166-Page Analytical Proof
+3:29 GPT-6 Astra & the 17-Hour Lean Audit
+3:48 The Shockwave Announcement
+4:07 The Rival Mathematicians
+4:26 The Priority & Data Dispute
+4:45 The Million-Dollar Compute Question
+5:04 Why OpenAI Declined the Prize
+5:23 The Fine Print
+5:42 Mathematicians Audit the AI Proof
+6:01 Fields Medalists Sound the Alarm
+6:20 Physics & Engineering
+6:39 From Chess to Frontier Mathematics
+6:58 Human Intuition + Machine Scale
+7:17 Closing Takeaway

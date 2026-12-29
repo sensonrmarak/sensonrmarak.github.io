@@ -1,0 +1,73 @@
+{
+ "voice": "am_fenrir",
+ "speed": 0.95,
+ "ipa": {
+  "Yann": "jˈɑn",
+  "LeCun": "ləkˈun",
+  "JEPA": "ʤˈɛpə",
+  "Fei-Fei": "fˈAfˌA",
+  "Li": "lˈi",
+  "Genie": "ʤˈini",
+  "NVIDIA": "ɛnvˈɪdiə",
+  "LiDAR": "lˈIdˌɑɹ"
+ },
+ "plain": {
+  "—": ", ",
+  "’": "'",
+  "V-JEPA": "V JEPA",
+  "3D": "three D",
+  "2D": "two D",
+  "1D": "one D",
+  "what-if": "what if"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "text": "Today’s large language models can write symphonies, pass medical board exams, and debug complex software in seconds. Yet if you show a text-based AI a video of a coffee mug tipping off a table and ask it to predict the exact physical trajectory of every shattering piece, it often hallucinates impossible physics. That is because language models only understand the world through flat, one-dimensional strings of text—and to build machines that can truly operate in our physical reality, AI researchers are now building something fundamentally different: a mental simulator of 3D physics called a World Model."
+  },
+  {
+   "n": 2,
+   "text": "Every second you are awake, your brain runs a silent, effortless physics engine. When someone tosses you a set of keys, you don't solve differential calculus equations on a chalkboard—your brain instinctively predicts gravity, air resistance, and momentum before your hand even moves to catch them. Cognitive scientists have studied this internal mental simulation since the 1940s—and until recently, artificial intelligence didn't have one."
+  },
+  {
+   "n": 3,
+   "text": "Early AI video generators tried to simulate the world by predicting the next frame of video pixel by pixel. At first glance, the clips looked stunning—until a person walked behind a tree and vanished into thin air, or a glass of water floated sideways through a solid wall. Predicting surface pixels is like painting an illusion without knowing what lies underneath: without understanding object permanence, three-dimensional depth, and cause-and-effect, AI breaks the moment reality gets unpredictable."
+  },
+  {
+   "n": 4,
+   "text": "To solve this, pioneers like Yann LeCun, then at Meta, shifted away from raw pixels toward JEPA—short for Joint Embedding Predictive Architecture. Instead of wasting computing power trying to predict every unpredictable pixel, like individual leaves rustling in the wind, models like V-JEPA compress video into abstract spatial concepts. By predicting how objects behave in latent representation space, the AI learns intuitive physics—knowing that a solid table cannot pass through a wall, and that hidden objects still exist even when blocked from view."
+  },
+  {
+   "n": 5,
+   "text": "Meanwhile, in December 2024, Google DeepMind unveiled Genie 2—a foundation world model capable of turning a single static photograph or hand-drawn sketch into a playable, interactive 3D environment. By training on massive amounts of video, Genie 2 learned the hidden rules of action and consequence—simulating how water ripples when stepped in, how smoke rises, how gravity pulls objects downward, and how a 3D room remains consistent even when you look away and turn back."
+  },
+  {
+   "n": 6,
+   "text": "At the same time, AI pioneer Fei-Fei Li founded World Labs to build Large World Models focused on spatial intelligence—the ability to perceive, reconstruct, and reason about 3D space. Unlike flat 2D images trapped on a screen, spatial AI infers full 3D geometry, distances, and physical affordances from ordinary camera views—allowing a machine to map a cluttered room and understand how gently to grip a fragile eggshell versus a heavy cast-iron kettle."
+  },
+  {
+   "n": 7,
+   "text": "Why does this matter so much for the physical world? Because training humanoid robots in real life is painfully slow, expensive, and risky—a robot learning to fold laundry or navigate icy stairs might damage itself thousands of times before succeeding. With platforms like NVIDIA Cosmos—world foundation models trained on twenty million hours of human, industrial, robotics and driving data—engineers can generate physics-aware synthetic training environments, compressing years of physical trial-and-error into hours before transferring those skills to real machines."
+  },
+  {
+   "n": 8,
+   "text": "World models are also transforming autonomous vehicles. Instead of simply reacting to what cameras and LiDAR see right now, a self-driving car powered by a world model continuously simulates dozens of \"what-if\" futures every fraction of a second—predicting how a pedestrian might step off a curb, how a truck ahead will brake on wet asphalt, or where blind-spot traffic will move three seconds into the future."
+  },
+  {
+   "n": 9,
+   "text": "Beyond robotics and cars, physics-informed world models are accelerating scientific discovery. Researchers are building neural simulators that model aerodynamic airflow over aircraft wings, forecast extreme weather patterns thousands of times faster than traditional numerical supercomputers, and simulate how new battery materials or fusion plasma behave under extreme heat—turning slow physical lab experiments into rapid digital exploration."
+  },
+  {
+   "n": 10,
+   "text": "Yet teaching AI the laws of physics still faces major engineering hurdles. Representing 3D space and time requires orders of magnitude more computing power than processing flat 1D text tokens. Worse, over longer time horizons, generative world models can still suffer from temporal drift—where tiny errors in momentum or object geometry compound over tens of seconds until a simulated environment gradually warps away from reality."
+  },
+  {
+   "n": 11,
+   "text": "The next frontier in artificial intelligence is uniting the high-level reasoning of large language models with the physical intuition of spatial world models. When an AI can both understand human instructions in plain language and accurately simulate the 3D physical consequences of every movement before acting, machines will finally step out of chat windows and become reliable physical partners in the real world."
+  },
+  {
+   "n": 12,
+   "text": "For the past decade, AI amazed humanity by mastering the statistical patterns of human language. By learning the hidden geometry of space, time, and physics, world models are giving machines something far deeper—not just the ability to talk about our world, but to truly understand how it works."
+  }
+ ]
+}
