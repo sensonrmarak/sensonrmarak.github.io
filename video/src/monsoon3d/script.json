@@ -1,0 +1,98 @@
+{
+ "voice": "am_fenrir",
+ "speed": 0.95,
+ "ipa": {
+  "Kerala": "kˈɛɹələ",
+  "Ghats": "ɡˈɔts",
+  "Deccan": "dˈɛkən",
+  "Meghalaya": "mˌAɡəlˈAə",
+  "Garo": "ɡˈɑɹO",
+  "Khasi": "kˈɑsi",
+  "Jaintia": "ʤˈIntiə",
+  "Mawsynram": "mˈWsɪnɹˌæm",
+  "Cherrapunji": "ʧˌɛɹəpˈʊnʤi",
+  "Gangetic": "ɡænʤˈɛɾɪk",
+  "Tamil": "tˈæmɪl",
+  "Nadu": "nˈɑdu",
+  "Kharif": "kəɹˈif",
+  "Pranab": "pɹˈɑnəb",
+  "Mukherjee": "mˈʊkəɹʤi",
+  "Himalayan": "hˌɪməlˈAən",
+  "Coriolis": "kˌɔɹiˈOlɪs",
+  "Niño": "nˈinjO",
+  "Niña": "nˈinjə"
+ },
+ "plain": {
+  "—": ", ",
+  "’": "'",
+  "70 percent": "seventy percent",
+  "2.5 million": "two point five million",
+  "4,500": "forty-five hundred",
+  "June 1st": "June first",
+  "July 8th": "July eighth",
+  "11,000": "eleven thousand",
+  "7 percent": "seven percent"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "text": "Every June, one of the largest weather systems on Earth sweeps across the Indian subcontinent. In just four months, the Indian summer monsoon delivers more than 70 percent of the country's annual rainfall, feeding over a billion people, filling reservoirs, and driving the rhythm of an entire economy. Yet this massive planetary engine isn't just a giant rainstorm. It is a seasonal reversal of global winds, powered by a dramatic collision between ocean physics and the tallest mountains on Earth."
+  },
+  {
+   "n": 2,
+   "text": "To see how it starts, look at the basic physics of land and water. Rock and soil heat up much faster than deep ocean water."
+  },
+  {
+   "n": 3,
+   "text": "By May, the blazing summer sun bakes northern India and the vast Tibetan Plateau, a 2.5 million square kilometer highland at 4,500 meters elevation. Scientists long saw that plateau as an enormous solar stove. Newer research suggests the Himalayan wall matters even more, because it keeps cold, dry northern air away. As the intense heat rises, it creates a massive zone of low atmospheric pressure, pulling cooler, moisture-rich air inward from the surrounding Indian Ocean like a giant vacuum."
+  },
+  {
+   "n": 4,
+   "text": "At the exact same time, the Earth's low-pressure belt, known as the Intertropical Convergence Zone, shifts sharply northward over India. As trade winds from the southern hemisphere cross the equator to rush toward that low-pressure zone, the Earth's rotation bends them to the right through the Coriolis effect, transforming them into powerful, moisture-packed southwest monsoon winds."
+  },
+  {
+   "n": 5,
+   "text": "Around June 1st, this wall of ocean moisture strikes the southern tip of Kerala and splits into two distinct branches."
+  },
+  {
+   "n": 6,
+   "text": "The Arabian Sea branch slams straight into the steep wall of the Western Ghats. Forced sharply upward, the warm air cools and condenses, unleashing torrential rain along the western coast, while leaving the interior Deccan Plateau, just tens of miles inland, in a dry rain shadow."
+  },
+  {
+   "n": 7,
+   "text": "Meanwhile, the Bay of Bengal branch surges northeastward straight into one of geography's most extreme traps: the Meghalaya Plateau. Here, the funnel-shaped Garo, Khasi, and Jaintia hills catch the incoming moisture and force it vertically upward. That orographic funnel turns towns like Mawsynram and Cherrapunji into some of the wettest places on Earth, averaging over 11,000 millimeters of rain a year."
+  },
+  {
+   "n": 8,
+   "text": "Blocked from escaping north by the towering Himalayan wall, the remaining monsoon currents bend westward, marching steadily across the fertile Indo-Gangetic Plain."
+  },
+  {
+   "n": 9,
+   "text": "In a normal year, they cover all of India by July 8th. But the monsoon does not run like clockwork. Its dates shift from year to year, and its strength changes too, depending partly on ocean temperatures thousands of miles away in the Pacific."
+  },
+  {
+   "n": 10,
+   "text": "During an El Niño event, unusually warm water in the central and eastern Pacific disrupts global wind circulation, often weakening India's monsoon and raising drought risks. During La Niña, cooler Pacific waters supercharge the pressure gradient, frequently bringing above-normal rainfall and severe flooding."
+  },
+  {
+   "n": 11,
+   "text": "By October, the land cools faster than the ocean, reversing the pressure engine once again. Dry winds sweep backward from the Himalayas as the retreating monsoon, picking up fresh moisture over the Bay of Bengal to deliver crucial winter rains to Tamil Nadu and the southeastern coast."
+  },
+  {
+   "n": 12,
+   "text": "This four-month cycle matters so much that former finance minister Pranab Mukherjee once called the monsoon India's real finance minister. Nearly half of India's cropland still lacks irrigation, relying directly on monsoon rains to grow Kharif staple crops like rice, pulses, cotton, and sugarcane."
+  },
+  {
+   "n": 13,
+   "text": "A timely, well-distributed monsoon boosts rural incomes, refills hydroelectric dams, and keeps food inflation low, while a weak or erratic season ripples quickly through the entire economy."
+  },
+  {
+   "n": 14,
+   "text": "Today, climate change is reshaping that delicate balance. A warmer atmosphere holds roughly 7 percent more moisture for every degree Celsius of warming, turning steady, gentle monsoon rains into longer dry spells interrupted by violent, concentrated cloudbursts."
+  },
+  {
+   "n": 15,
+   "text": "To adapt, meteorologists now combine satellite constellations, Doppler radars, and high-resolution supercomputer models to track every shift in this ancient system of winds, helping millions of farmers prepare before the first clouds even reach the coast."
+  }
+ ]
+}
