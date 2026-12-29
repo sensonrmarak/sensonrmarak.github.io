@@ -1,3 +1,5 @@
+import { TibetThumbnail } from "./tibet/Thumbnail";
+import { TOTAL as TB_TOTAL, TibetFilm, TibetSound } from "./tibet/Video";
 import { Tardigrades2Thumbnail } from "./tardigrades2/Thumbnail";
 import { TOTAL as TD2_TOTAL, Tardigrades2Film, Tardigrades2Sound } from "./tardigrades2/Video";
 import { T2_DEFAULT, T2_TL, Thorium2Film, Thorium2Sound, t2Metadata } from "./thorium2/Video";
@@ -108,6 +110,9 @@ export const RemotionRoot = () => (
   <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
     <Composition id="MeghalayaKinetic-Thumbnail" component={MeghalayaThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Punch-Thumbnail" component={PunchThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="Tibet" component={TibetFilm} durationInFrames={TB_TOTAL} fps={60} width={1920} height={1080} />
+    <Composition id="Tibet-Thumbnail" component={TibetThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="Tibet-Sound" component={TibetSound} durationInFrames={TB_TOTAL} fps={60} width={320} height={180} />
     <Composition id="Tardigrades2" component={Tardigrades2Film} durationInFrames={TD2_TOTAL} fps={60} width={1920} height={1080} />
     <Composition id="Tardigrades2-Thumbnail" component={Tardigrades2Thumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Tardigrades2-Sound" component={Tardigrades2Sound} durationInFrames={TD2_TOTAL} fps={60} width={320} height={180} />

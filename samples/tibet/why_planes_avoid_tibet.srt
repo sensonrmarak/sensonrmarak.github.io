@@ -1,0 +1,470 @@
+1
+00:00:00,087 --> 00:00:03,801
+Open any live flight tracker and
+look at the skies over Asia.
+
+2
+00:00:03,821 --> 00:00:07,401
+You will see thousands of commercial
+jets crisscrossing India,
+
+3
+00:00:07,421 --> 00:00:10,783
+China, and Southeast Asia
+like glowing highways.
+
+4
+00:00:10,803 --> 00:00:13,845
+Right in the middle of that
+busy map sits a massive,
+
+5
+00:00:13,865 --> 00:00:17,683
+eerie empty space, roughly
+the size of Western Europe,
+
+6
+00:00:17,703 --> 00:00:21,264
+that very few long-haul
+airliners ever cross.
+
+7
+00:00:21,284 --> 00:00:23,313
+That void is the Tibetan Plateau.
+
+8
+00:00:23,333 --> 00:00:25,691
+At first glance, avoiding
+it seems bizarre.
+
+9
+00:00:25,711 --> 00:00:29,603
+Airlines spend billions optimizing
+routes to save every drop
+
+10
+00:00:29,623 --> 00:00:33,853
+of jet fuel, routinely flying
+straight over the frozen Arctic
+
+11
+00:00:33,873 --> 00:00:35,716
+and vast open oceans.
+
+12
+00:00:35,736 --> 00:00:38,866
+Yet many flights between
+Europe and Southeast Asia,
+
+13
+00:00:38,886 --> 00:00:43,378
+or between Delhi and Beijing, detour
+hundreds of miles around Tibet.
+
+14
+00:00:43,398 --> 00:00:44,951
+Airspace rules play a part.
+
+15
+00:00:44,971 --> 00:00:48,101
+But the deeper reason is
+physics, human physiology,
+
+16
+00:00:48,121 --> 00:00:50,851
+and a strict 15-minute survival clock.
+
+17
+00:00:50,871 --> 00:00:55,813
+Known as the Roof of the World, the
+plateau is an enormous elevated landmass:
+
+18
+00:00:55,833 --> 00:00:59,901
+2.5 million square kilometers,
+with an average elevation
+
+19
+00:00:59,921 --> 00:01:04,288
+of about 4,500 meters, nearly 15,000 feet,
+
+20
+00:01:04,308 --> 00:01:08,404
+ringed by Himalayan peaks
+towering above 8,000 meters.
+
+21
+00:01:08,424 --> 00:01:12,667
+Commercial jets normally
+cruise at around 35,000 feet,
+
+22
+00:01:12,687 --> 00:01:14,799
+well above even Mount Everest.
+
+23
+00:01:14,819 --> 00:01:17,199
+So if planes fly higher
+than the mountains,
+
+24
+00:01:17,219 --> 00:01:19,428
+why can't they simply cross over?
+
+25
+00:01:19,448 --> 00:01:22,191
+The answer lies in what
+happens during a rare,
+
+26
+00:01:22,211 --> 00:01:26,085
+worst-case emergency: sudden
+cabin depressurization.
+
+27
+00:01:26,105 --> 00:01:30,385
+When cabin pressure drops, yellow
+oxygen masks automatically fall
+
+28
+00:01:30,405 --> 00:01:33,097
+from the ceiling, and
+pilots begin an immediate,
+
+29
+00:01:33,117 --> 00:01:34,877
+steep emergency dive.
+
+30
+00:01:34,897 --> 00:01:36,264
+They have to move fast.
+
+31
+00:01:36,284 --> 00:01:42,251
+At 35,000 feet, the outside air is so
+thin that a person without oxygen has
+
+32
+00:01:42,271 --> 00:01:45,740
+only 30 to 60 seconds of
+useful consciousness.
+
+33
+00:01:45,760 --> 00:01:50,015
+After a sudden loss of pressure,
+that can shrink to as little as 15
+
+34
+00:01:50,035 --> 00:01:51,422
+to 30 seconds.
+
+35
+00:01:51,442 --> 00:01:54,122
+Their goal is to reach 10,000 feet,
+
+36
+00:01:54,142 --> 00:01:58,297
+the altitude where the air is finally
+dense enough for everyone on board
+
+37
+00:01:58,317 --> 00:01:59,577
+to breathe normally.
+
+38
+00:01:59,597 --> 00:02:04,502
+Over an ocean or flat land, a
+jet can dive from 35,000 feet
+
+39
+00:02:04,522 --> 00:02:07,186
+to 10,000 feet in about four minutes.
+
+40
+00:02:07,206 --> 00:02:11,686
+Over Tibet, descending to 10,000
+feet is physically impossible,
+
+41
+00:02:11,706 --> 00:02:13,661
+because across most of the plateau,
+
+42
+00:02:13,681 --> 00:02:17,531
+the ground itself sits
+at about 15,000 feet.
+
+43
+00:02:17,551 --> 00:02:21,975
+Even worse, those drop-down passenger
+masks don't draw from endless tanks.
+
+44
+00:02:21,995 --> 00:02:26,475
+On many jets, they are fed by small
+chemical oxygen generators designed
+
+45
+00:02:26,495 --> 00:02:31,903
+to last only 12 to 22 minutes, just
+long enough to dive to breathable air.
+
+46
+00:02:31,923 --> 00:02:35,424
+But crossing the Tibetan Plateau
+can take well over an hour.
+
+47
+00:02:35,444 --> 00:02:39,187
+A depressurized airliner trapped
+above the mountains could run out
+
+48
+00:02:39,207 --> 00:02:43,038
+of passenger oxygen long
+before reaching lower terrain.
+
+49
+00:02:43,058 --> 00:02:47,397
+A second limit kicks in if a twin-engine
+jet loses one of its engines.
+
+50
+00:02:47,417 --> 00:02:50,522
+Airliners can fly safely
+on a single engine,
+
+51
+00:02:50,542 --> 00:02:54,580
+but one engine cannot
+hold them at 35,000 feet.
+
+52
+00:02:54,600 --> 00:02:58,018
+Instead, the aircraft enters
+a controlled drift-down,
+
+53
+00:02:58,038 --> 00:03:00,668
+gradually sinking to a lower altitude,
+
+54
+00:03:00,688 --> 00:03:04,005
+often between 20,000 and 25,000 feet,
+
+55
+00:03:04,025 --> 00:03:06,018
+and lower still when it is heavy.
+
+56
+00:03:06,038 --> 00:03:10,193
+Among Himalayan ridges that
+rise well past 20,000 feet,
+
+57
+00:03:10,213 --> 00:03:12,168
+that can leave too little room.
+
+58
+00:03:12,188 --> 00:03:14,668
+Even when every system works properly,
+
+59
+00:03:14,688 --> 00:03:17,427
+the atmosphere above Tibet can be hostile.
+
+60
+00:03:17,447 --> 00:03:21,377
+When high-speed jet stream winds
+slam into the Himalayan wall,
+
+61
+00:03:21,397 --> 00:03:24,190
+they bend upward like
+water over a boulder,
+
+62
+00:03:24,210 --> 00:03:27,802
+creating violent, invisible
+waves of clear-air turbulence
+
+63
+00:03:27,822 --> 00:03:30,901
+that can strike without
+warning on a cloudless day.
+
+64
+00:03:30,921 --> 00:03:32,287
+Then there is the cold.
+
+65
+00:03:32,307 --> 00:03:37,074
+In winter, the air at cruising altitude
+can plunge below minus 60 degrees
+
+66
+00:03:37,094 --> 00:03:42,496
+Celsius, while standard Jet A-1
+fuel starts to freeze at minus 47.
+
+67
+00:03:42,516 --> 00:03:45,596
+Fuel in the wings stays
+warmer than the air outside,
+
+68
+00:03:45,616 --> 00:03:47,732
+because speed itself heats the wing.
+
+69
+00:03:47,752 --> 00:03:51,432
+But on long, cold routes, it is
+one more limit that pilots have
+
+70
+00:03:51,452 --> 00:03:52,350
+to watch.
+
+71
+00:03:52,370 --> 00:03:55,013
+And if a medical emergency, a fire,
+
+72
+00:03:55,033 --> 00:03:58,375
+or a mechanical failure
+forces an immediate landing,
+
+73
+00:03:58,395 --> 00:04:01,011
+Tibet offers very few places to go.
+
+74
+00:04:01,031 --> 00:04:03,773
+Large jets need long, reinforced runways,
+
+75
+00:04:03,793 --> 00:04:05,931
+firefighting crews, and maintenance.
+
+76
+00:04:05,951 --> 00:04:08,781
+Tibet has gained new
+airports in recent years,
+
+77
+00:04:08,801 --> 00:04:12,277
+but few are suited to a
+big long-haul airliner.
+
+78
+00:04:12,297 --> 00:04:14,079
+And they are extraordinarily high.
+
+79
+00:04:14,099 --> 00:04:17,067
+Daocheng Yading, on the
+plateau's eastern edge,
+
+80
+00:04:17,087 --> 00:04:21,756
+sits at 4,411 meters, the highest
+civilian airport in the world.
+
+81
+00:04:21,776 --> 00:04:26,606
+In air that thin, a jet must move about
+25 percent faster over the ground
+
+82
+00:04:26,626 --> 00:04:28,029
+to get the same lift.
+
+83
+00:04:28,049 --> 00:04:31,679
+That means faster landings,
+longer stopping distances,
+
+84
+00:04:31,699 --> 00:04:34,512
+and a runway 4,200 meters long.
+
+85
+00:04:34,532 --> 00:04:39,648
+Because of these risks, regulators set
+strict rules for flying over remote terrain.
+
+86
+00:04:39,668 --> 00:04:44,598
+ETOPS rules limit how far a twin-engine
+jet can be from a suitable airport,
+
+87
+00:04:44,618 --> 00:04:46,613
+in case an engine fails.
+
+88
+00:04:46,633 --> 00:04:49,776
+Separate rules cover
+oxygen and high ground:
+
+89
+00:04:49,796 --> 00:04:53,939
+airlines must plan an escape route
+from every point along the way.
+
+90
+00:04:53,959 --> 00:04:56,617
+Crossing is possible, and
+a few airlines do it.
+
+91
+00:04:56,637 --> 00:05:00,204
+But towering ridges can block
+ground radar and radio,
+
+92
+00:05:00,224 --> 00:05:03,691
+so jets on these airways
+rely on satellite links.
+
+93
+00:05:03,711 --> 00:05:08,311
+They also carry extra oxygen, and
+crews train for special escape routes.
+
+94
+00:05:08,331 --> 00:05:12,225
+For most airlines, it is simply
+too costly and complicated.
+
+95
+00:05:12,245 --> 00:05:14,413
+So instead of gambling against physics,
+
+96
+00:05:14,433 --> 00:05:18,663
+most airlines draw their flight
+paths neatly around the plateau:
+
+97
+00:05:18,683 --> 00:05:21,238
+south over northern India and Myanmar,
+
+98
+00:05:21,258 --> 00:05:24,184
+or north through Xinjiang
+and Central Asia.
+
+99
+00:05:24,204 --> 00:05:27,182
+It adds extra miles and
+burns a little more fuel.
+
+100
+00:05:27,202 --> 00:05:31,532
+But in aviation, the shortest line
+on a map is never worth outrunning a
+
+101
+00:05:31,552 --> 00:05:33,677
+15-minute oxygen clock.
