@@ -1,0 +1,96 @@
+{
+ "voice": "am_fenrir",
+ "speed": 0.95,
+ "ipa": {
+  "ETOPS": "ˈitˌɑps",
+  "Daocheng": "dˈWʧˌʌŋ",
+  "Yading": "jˈɑdˌɪŋ",
+  "Xinjiang": "ʃˌɪnʤiˈɑŋ",
+  "Myanmar": "mjˈɑnmˌɑɹ",
+  "Himalayan": "hˌɪməlˈAən"
+ },
+ "plain": {
+  "—": ", ",
+  "’": "'",
+  "15-minute": "fifteen-minute",
+  "2.5 million": "two point five million",
+  "4,500": "forty-five hundred",
+  "15,000": "fifteen thousand",
+  "8,000": "eight thousand",
+  "35,000": "thirty-five thousand",
+  "10,000": "ten thousand",
+  "20,000": "twenty thousand",
+  "25,000": "twenty-five thousand",
+  "30 to 60": "thirty to sixty",
+  "15 to 30": "fifteen to thirty",
+  "12 to 22": "twelve to twenty-two",
+  "minus 60": "minus sixty",
+  "minus 47": "minus forty-seven",
+  "Jet A-1": "Jet A one",
+  "4,411": "forty-four eleven",
+  "25 percent": "twenty-five percent",
+  "4,200": "forty-two hundred"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "text": "Open any live flight tracker and look at the skies over Asia. You will see thousands of commercial jets crisscrossing India, China, and Southeast Asia like glowing highways. Right in the middle of that busy map sits a massive, eerie empty space, roughly the size of Western Europe, that very few long-haul airliners ever cross. That void is the Tibetan Plateau."
+  },
+  {
+   "n": 2,
+   "text": "At first glance, avoiding it seems bizarre. Airlines spend billions optimizing routes to save every drop of jet fuel, routinely flying straight over the frozen Arctic and vast open oceans. Yet many flights between Europe and Southeast Asia, or between Delhi and Beijing, detour hundreds of miles around Tibet. Airspace rules play a part. But the deeper reason is physics, human physiology, and a strict 15-minute survival clock. Known as the Roof of the World, the plateau is an enormous elevated landmass: 2.5 million square kilometers, with an average elevation of about 4,500 meters, nearly 15,000 feet, ringed by Himalayan peaks towering above 8,000 meters."
+  },
+  {
+   "n": 3,
+   "text": "Commercial jets normally cruise at around 35,000 feet, well above even Mount Everest. So if planes fly higher than the mountains, why can't they simply cross over?"
+  },
+  {
+   "n": 4,
+   "text": "The answer lies in what happens during a rare, worst-case emergency: sudden cabin depressurization. When cabin pressure drops, yellow oxygen masks automatically fall from the ceiling, and pilots begin an immediate, steep emergency dive."
+  },
+  {
+   "n": 5,
+   "text": "They have to move fast. At 35,000 feet, the outside air is so thin that a person without oxygen has only 30 to 60 seconds of useful consciousness. After a sudden loss of pressure, that can shrink to as little as 15 to 30 seconds."
+  },
+  {
+   "n": 6,
+   "text": "Their goal is to reach 10,000 feet, the altitude where the air is finally dense enough for everyone on board to breathe normally. Over an ocean or flat land, a jet can dive from 35,000 feet to 10,000 feet in about four minutes. Over Tibet, descending to 10,000 feet is physically impossible, because across most of the plateau, the ground itself sits at about 15,000 feet."
+  },
+  {
+   "n": 7,
+   "text": "Even worse, those drop-down passenger masks don't draw from endless tanks. On many jets, they are fed by small chemical oxygen generators designed to last only 12 to 22 minutes, just long enough to dive to breathable air. But crossing the Tibetan Plateau can take well over an hour. A depressurized airliner trapped above the mountains could run out of passenger oxygen long before reaching lower terrain."
+  },
+  {
+   "n": 8,
+   "text": "A second limit kicks in if a twin-engine jet loses one of its engines. Airliners can fly safely on a single engine, but one engine cannot hold them at 35,000 feet. Instead, the aircraft enters a controlled drift-down, gradually sinking to a lower altitude, often between 20,000 and 25,000 feet, and lower still when it is heavy. Among Himalayan ridges that rise well past 20,000 feet, that can leave too little room."
+  },
+  {
+   "n": 9,
+   "text": "Even when every system works properly, the atmosphere above Tibet can be hostile. When high-speed jet stream winds slam into the Himalayan wall, they bend upward like water over a boulder, creating violent, invisible waves of clear-air turbulence that can strike without warning on a cloudless day."
+  },
+  {
+   "n": 10,
+   "text": "Then there is the cold. In winter, the air at cruising altitude can plunge below minus 60 degrees Celsius, while standard Jet A-1 fuel starts to freeze at minus 47. Fuel in the wings stays warmer than the air outside, because speed itself heats the wing. But on long, cold routes, it is one more limit that pilots have to watch."
+  },
+  {
+   "n": 11,
+   "text": "And if a medical emergency, a fire, or a mechanical failure forces an immediate landing, Tibet offers very few places to go. Large jets need long, reinforced runways, firefighting crews, and maintenance. Tibet has gained new airports in recent years, but few are suited to a big long-haul airliner."
+  },
+  {
+   "n": 12,
+   "text": "And they are extraordinarily high. Daocheng Yading, on the plateau's eastern edge, sits at 4,411 meters, the highest civilian airport in the world. In air that thin, a jet must move about 25 percent faster over the ground to get the same lift. That means faster landings, longer stopping distances, and a runway 4,200 meters long."
+  },
+  {
+   "n": 13,
+   "text": "Because of these risks, regulators set strict rules for flying over remote terrain. ETOPS rules limit how far a twin-engine jet can be from a suitable airport, in case an engine fails. Separate rules cover oxygen and high ground: airlines must plan an escape route from every point along the way."
+  },
+  {
+   "n": 14,
+   "text": "Crossing is possible, and a few airlines do it. But towering ridges can block ground radar and radio, so jets on these airways rely on satellite links. They also carry extra oxygen, and crews train for special escape routes. For most airlines, it is simply too costly and complicated."
+  },
+  {
+   "n": 15,
+   "text": "So instead of gambling against physics, most airlines draw their flight paths neatly around the plateau: south over northern India and Myanmar, or north through Xinjiang and Central Asia. It adds extra miles and burns a little more fuel. But in aviation, the shortest line on a map is never worth outrunning a 15-minute oxygen clock."
+  }
+ ]
+}
