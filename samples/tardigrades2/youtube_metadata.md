@@ -1,12 +1,12 @@
-# YouTube metadata: How a Microscopic "Water Bear" Survived Open Space (5:34)
+# YouTube metadata: The Tiny Animal That Turns to Glass to Survive (5:34)
 
 ## Title (recommended)
-How a Microscopic "Water Bear" Survived Open Space
+The Tiny Animal That Turns to Glass to Survive
 
 ## Alternative titles
-- The Animal That Turns to Glass and Comes Back to Life
-- How Tardigrades Survive the Impossible
-- This Tiny Animal Survived Ten Days in Open Space
+- This Animal Survived 10 Days in Open Space. How?
+- Why Is This Tiny Animal So Hard to Kill?
+- How a Microscopic "Water Bear" Survived Open Space
 
 ## Description
 Hidden inside a single drop of water on ordinary forest moss lives an animal smaller than a grain of sand. It has survived 150°C, temperatures one degree above absolute zero, and ten days in the vacuum of space. How?
