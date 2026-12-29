@@ -1,0 +1,94 @@
+{
+ "voice": "am_fenrir",
+ "speed": 0.95,
+ "ipa": {
+  "tardigrades": "tˈɑɹdəɡɹˌAdz",
+  "tardigrade": "tˈɑɹdəɡɹˌAd",
+  "cryptobiosis": "kɹˌɪptObIˈOsɪs",
+  "tun": "tˈʌn",
+  "vitrification": "vˌɪtɹəfəkˈAʃən",
+  "Foton": "fˈOtɑn"
+ },
+ "plain": {
+  "—": ", ",
+  "’": "'",
+  "150 degrees": "one hundred and fifty degrees",
+  "minus 272": "minus two hundred and seventy-two",
+  "600 megapascals": "six hundred megapascals",
+  "95 percent": "ninety-five percent",
+  "0.01 percent": "zero point zero one percent",
+  "4,000 grays": "four thousand grays",
+  "5 grays": "five grays",
+  "40 percent": "forty percent",
+  "In 2017": "In twenty seventeen",
+  "in 2015": "in twenty fifteen",
+  "September 2007": "September two thousand seven",
+  "In 2021": "In twenty twenty-one",
+  "TDPs": "T D Ps",
+  "D-sup": "dee-sup",
+  "Foton-M3": "Foton M three",
+  "Science-04": "Science oh four"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "text": "Hidden inside a single drop of water on ordinary forest moss lives an animal smaller than a grain of sand. Meet the tardigrade—a microscopic, eight-legged invertebrate that many scientists consider the most resilient animal on Earth."
+  },
+  {
+   "n": 2,
+   "text": "Over the past century, biologists have subjected tardigrades to torture tests that would instantly obliterate almost every other form of complex life. They have been heated to 150 degrees Celsius, frozen to minus 272 degrees—just one degree above absolute zero—and crushed under 600 megapascals of pressure, almost six times greater than the bottom of the Mariana Trench. Dried out first, they can simply walk away."
+  },
+  {
+   "n": 3,
+   "text": "To understand how a creature barely half a millimeter long pulls this off, you first have to understand its biggest weakness."
+  },
+  {
+   "n": 4,
+   "text": "Despite their nickname—water bears—tardigrades are strictly aquatic animals. They need a thin film of liquid water around their bodies to breathe, eat, and move. When that puddle evaporates under the sun, a tardigrade cannot migrate to a new pond. Instead, it executes one of nature’s most radical survival strategies."
+  },
+  {
+   "n": 5,
+   "text": "It enters a state called cryptobiosis—literally meaning hidden life. As its environment dries out, the tardigrade expels more than 95 percent of the water from its body, retracts its head and all eight legs, and curls into a shriveled, barrel-shaped pellet called a tun."
+  },
+  {
+   "n": 6,
+   "text": "Inside this tun, its metabolism plummets to less than 0.01 percent of its normal rate. Biologically speaking, it hits pause on being alive."
+  },
+  {
+   "n": 7,
+   "text": "For decades, this raised a massive biochemical puzzle. In every normal animal cell, water acts like structural scaffolding. When water disappears, cell membranes collapse and shatter, and delicate proteins clump together and die. So why don’t tardigrade cells disintegrate when they dry out?"
+  },
+  {
+   "n": 8,
+   "text": "In 2017, researchers discovered a key part of the answer. Instead of relying solely on sugars like other drought-tolerant organisms, tardigrades flood their cells with a unique class of proteins called tardigrade-specific intrinsically disordered proteins, or TDPs. While hydrated, these proteins flop around like loose microscopic noodles. As water leaves the cell, they link together and solidify into a non-crystalline, amorphous biological glass—a process called vitrification. This glassy matrix locks fragile membranes and molecules safely in place, preserving them for years—and, when frozen, even decades."
+  },
+  {
+   "n": 9,
+   "text": "Then, the moment a single drop of rain returns, the biological glass dissolves harmlessly. Water rushes back in, the tardigrade’s legs unfold, and it resumes eating algae as if nothing ever happened."
+  },
+  {
+   "n": 10,
+   "text": "Even more astonishing, this toughness extends to something they never face at such doses on Earth’s surface: lethal ionizing radiation. High-energy radiation kills living things by tearing double-strand breaks straight through their DNA. A dose of around 5 grays is often fatal to a human. Tardigrades can survive doses of around 4,000 grays."
+  },
+  {
+   "n": 11,
+   "text": "When Japanese researchers sequenced the genome of one of the toughest species, they uncovered a protein found nowhere else in the animal kingdom. They named it D-sup—short for Damage Suppressor. D-sup binds directly to the tardigrade’s DNA like a custom-fitted molecular cloud, physically shielding the genetic code from free radicals before they can sever the helix. When scientists engineered human cultured cells to produce D-sup in the lab, radiation-induced DNA breaks dropped by roughly 40 percent."
+  },
+  {
+   "n": 12,
+   "text": "For a brief moment in 2015, a controversial study suggested tardigrades had picked up one-sixth of their genes from other life forms, mostly bacteria. Cleaner genome assemblies showed that was largely bacterial contamination in the sample—only about one to two percent of tardigrade genes appear to come from horizontal gene transfer. Their superpowers are mostly their own evolutionary inventions."
+  },
+  {
+   "n": 13,
+   "text": "To see if those inventions could survive beyond our planet, the European Space Agency launched dehydrated tardigrades into low Earth orbit aboard the Foton-M3 mission in September 2007. For ten days, they were exposed directly to the freezing vacuum of open space, some of them to unfiltered solar ultraviolet as well. Once returned to Earth and rehydrated, most of those shielded from the sun revived, and even laid viable eggs. Only a few survived the full sunlight—but tardigrades had become the first known animals to survive open space."
+  },
+  {
+   "n": 14,
+   "text": "In 2021, NASA sent thousands more to the International Space Station under the Cell Science-04 experiment to watch how their genes adapt across multiple generations in microgravity."
+  },
+  {
+   "n": 15,
+   "text": "Now, scientists are trying to turn that biology into real-world breakthroughs. By borrowing tardigrade proteins, researchers are working to stabilize life-saving vaccines and blood clotting factors at room temperature without expensive refrigeration—and testing whether D-sup could one day protect healthy tissue during cancer radiation therapy, and astronauts on deep-space missions. It turns out the secret to surviving the cosmos was hiding in a drop of moss water all along."
+  }
+ ]
+}
