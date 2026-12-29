@@ -141,8 +141,8 @@ export const SCENES: El[][] = [
     { id: "d2", b: [820, 300, 281, 530], at: 0.35, in: "pop", n: <P.Card n="card2" tip={o("weak")} i={1} /> },
     { id: "d3", b: [1200, 300, 281, 530], at: 0.7, in: "pop", n: <P.Card n="card3" tip={o("weak")} i={2} /> },
     top("t1", "A good season lifts everything", 0.2, o("while") - X, "good season", 0.8),
-    { id: "a1", b: [395, 872, 370, 84], at: o("rural"), out: o("while") - X, n: <P.Arrow up t="Rural incomes" /> },
-    { id: "a2", b: [775, 872, 370, 84], at: o("refills"), out: o("while") - X, n: <P.Arrow up t="Full dams" /> },
+    { id: "a1", b: [775, 872, 370, 84], at: o("rural"), out: o("while") - X, n: <P.Arrow up t="Rural incomes" /> },
+    { id: "a2", b: [395, 872, 370, 84], at: o("refills"), out: o("while") - X, n: <P.Arrow up t="Full dams" /> },
     { id: "a3", b: [1155, 872, 370, 84], at: o("inflation"), out: o("while") - X, n: <P.Arrow t="Food inflation" /> },
     top("t2", "A weak one knocks it all over", o("while"), undefined, "weak", 0.6)],
 
