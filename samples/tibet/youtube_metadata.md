@@ -1,4 +1,4 @@
-# YouTube metadata: Why Planes Avoid Flying Over Tibet (5:37)
+# YouTube metadata: Why Planes Avoid Flying Over Tibet (5:38)
 
 ## Title (recommended)
 Why Planes Avoid Flying Over Tibet
