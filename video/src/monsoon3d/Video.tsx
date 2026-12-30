@@ -11,13 +11,13 @@ export const FPS = 60, FROM = DUR.from.map((f) => f * 2), LEN = DUR.dur.map((f) 
 const A = (f: string) => staticFile(`audio/monsoon3d/${f}`), UNDER = 0.14, SWELL = 0.28;
 const smooth = (x: number) => { const c = clamp01(x); return c * c * (3 - 2 * c); };
 /** the score drops out for 1.2 s before each of these words */
-const DROPS: [number, number][] = [[1, cue(1, "Yet")], [9, cue(9, "But")], [14, cue(14, "cloudburst")]];
+const DROPS: [number, number][] = [[1, cue(1, "Yet")], [9, cue(9, "But")], [14, cue(14, "burst")]];
 const music = (f: number) => { const s = f / FPS, end = TOTAL / FPS, b = Math.max(...FROM.slice(1).map((c) => smooth(1 - Math.abs(s - c / FPS) / 0.75)), smooth((s - (end - 3.6)) / 0.8)), d = Math.min(...DROPS.map(([n, at]) => { const x = s - (FROM[n - 1] / FPS + at); return x < -1.45 || x > 0.12 ? 1 : x < -1.2 ? smooth((-1.2 - x) / 0.25) : x < 0 ? 0 : smooth(x / 0.12); })); return (UNDER + (SWELL - UNDER) * b) * d * smooth(s) * (1 - smooth((s - (end - 2)) / 1.9)); };
 const FX: [f: string, scene: number, at: number, vol: number, sec: number][] = [
   ["wind", 1, cue(1, "sweeps"), 0.19, 3], ["rain", 1, cue(1, "Yet"), 0.16, 3], ["wind", 1, cue(1, "reversal"), 0.18, 3], ["sizzle", 2, cue(2, "heat"), 0.16, 2], ["gong", 3, cue(3, "Himalayan"), 0.17, 3],
   ["wind", 3, cue(3, "pulling"), 0.19, 3], ["wind", 4, cue(4, "trade"), 0.17, 3], ["drop", 5, cue(5, "splits"), 0.2, 1.4], ["thunder", 6, cue(6, "slams"), 0.2, 3.4], ["rain", 6, cue(6, "unleashing"), 0.18, 3], ["rain", 7, cue(7, "Mawsynram"), 0.18, 3],
   ["wind", 8, cue(8, "bend"), 0.18, 3], ["drop", 9, cue(9, "July"), 0.18, 1.4], ["creak", 10, cue(10, "El"), 0.18, 1.6], ["creak", 10, cue(10, "La"), 0.18, 1.6], ["wind", 11, cue(11, "sweep"), 0.18, 3], ["rain", 11, cue(11, "winter"), 0.15, 3],
-  ["coin", 12, cue(12, "real") - 0.3, 0.17, 1.4], ["knock", 13, cue(13, "weak"), 0.22, 1.6], ["thunder", 14, cue(14, "violent"), 0.15, 3.4], ["ping", 15, cue(15, "Doppler"), 0.17, 2.4],
+  ["coin", 12, cue(12, "real") - 0.3, 0.17, 1.4], ["knock", 13, cue(13, "weak"), 0.22, 1.6], ["thunder", 14, cue(14, "intense"), 0.15, 3.4], ["ping", 15, cue(15, "Doppler"), 0.17, 2.4],
 ];
 const SoundMix: React.FC = () => <>
   <Audio src={A("bg_music.mp3")} loop volume={music} loopVolumeCurveBehavior="extend" />

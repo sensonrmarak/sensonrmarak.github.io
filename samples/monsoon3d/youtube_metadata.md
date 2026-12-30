@@ -1,4 +1,4 @@
-# YouTube metadata: How the Indian Monsoon Actually Works (4:41)
+# YouTube metadata: How the Indian Monsoon Actually Works (4:39)
 
 ## Title (recommended)
 How the Indian Monsoon Actually Works
@@ -33,8 +33,8 @@ CHAPTERS
 3:12 The Winter Monsoon
 3:30 India's Real Finance Minister
 3:50 The Domino Effect
-4:03 Climate Change and Cloudbursts
-4:20 How India Forecasts the Rain
+4:02 Climate Change and Heavier Bursts of Rain
+4:18 How India Forecasts the Rain
 
 SOURCES
 • India Meteorological Department (2020): normal onset and withdrawal dates of the monsoon
@@ -43,6 +43,7 @@ SOURCES
 • Boos and Kuang (2010), Nature 463, 218–222: the Himalayas as a barrier to cold, dry air
 • Economic Survey of India 2024-25: 55% of gross cropped area irrigated in 2020-21
 • IPCC Sixth Assessment Report: about 7% more water vapour per 1 °C of warming
+• Singh et al. (2014), Nature Climate Change: more frequent dry spells and more intense wet spells in the Indian monsoon
 • Deccan Herald (2012): Pranab Mukherjee on the monsoon as the "real finance minister"
 • Natural Earth and AWS Terrain Tiles: map data
 
@@ -51,6 +52,7 @@ A NOTE ON THE FACTS
 • Scientists still debate how much the Tibetan Plateau's heat matters compared with the Himalayan wall.
 • Mawsynram and Cherrapunji are among the wettest places on Earth. Which place ranks first is disputed.
 • El Niño raises the chance of a weak monsoon and La Niña raises the chance of a strong one. Neither guarantees it.
+• Scientists are still working out how much of the change in dry and wet spells is caused by global warming.
 • The month-by-month rain bars, the cooling bars, the daily rain bars and the forecast grid are illustrations, not measured data.
 
 What is the monsoon like where you live? Tell me in the comments.

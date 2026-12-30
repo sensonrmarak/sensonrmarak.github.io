@@ -296,78 +296,74 @@ This four-month cycle matters so much
 that former finance minister Pranab
 
 63
-00:03:34,985 --> 00:03:39,386
+00:03:34,985 --> 00:03:39,397
 Mukherjee once called the monsoon
 India's real finance minister.
 
 64
-00:03:39,406 --> 00:03:42,836
+00:03:39,417 --> 00:03:42,847
 Nearly half of India's cropland
 still lacks irrigation,
 
 65
-00:03:42,856 --> 00:03:47,924
+00:03:42,867 --> 00:03:47,909
 relying directly on monsoon rains to
 grow Kharif staple crops like rice,
 
 66
-00:03:47,944 --> 00:03:50,351
-pulses, cotton, and sugarcane.
+00:03:47,929 --> 00:03:50,084
+pulses, cotton, and maize.
 
 67
-00:03:50,371 --> 00:03:54,638
+00:03:50,104 --> 00:03:54,371
 A timely, well-distributed
 monsoon boosts rural incomes,
 
 68
-00:03:54,658 --> 00:03:58,576
+00:03:54,391 --> 00:03:58,309
 refills hydroelectric dams,
 and keeps food inflation low,
 
 69
-00:03:58,596 --> 00:04:03,266
+00:03:58,329 --> 00:04:02,999
 while a weak or erratic season ripples
 quickly through the entire economy.
 
 70
-00:04:03,286 --> 00:04:06,605
+00:04:03,019 --> 00:04:06,333
 Today, climate change is
 reshaping that delicate balance.
 
 71
-00:04:06,625 --> 00:04:11,143
+00:04:06,353 --> 00:04:11,021
 A warmer atmosphere holds roughly 7
 percent more moisture for every degree
 
 72
-00:04:11,163 --> 00:04:13,818
-Celsius of warming, turning steady,
+00:04:11,041 --> 00:04:16,046
+Celsius of warming, and India's monsoon
+is already showing more frequent dry
 
 73
-00:04:13,838 --> 00:04:18,443
-gentle monsoon rains into longer
-dry spells interrupted by violent,
+00:04:16,066 --> 00:04:18,872
+spells and more intense bursts of rain.
 
 74
-00:04:18,463 --> 00:04:20,439
-concentrated cloudbursts.
-
-75
-00:04:20,459 --> 00:04:24,802
+00:04:18,892 --> 00:04:23,235
 To adapt, meteorologists now
 combine satellite constellations,
 
-76
-00:04:24,822 --> 00:04:28,289
+75
+00:04:23,255 --> 00:04:26,722
 Doppler radars, and high-resolution
 supercomputer models
 
-77
-00:04:28,309 --> 00:04:31,739
+76
+00:04:26,742 --> 00:04:30,172
 to track every shift in this
 ancient system of winds,
 
-78
-00:04:31,759 --> 00:04:36,784
+77
+00:04:30,192 --> 00:04:35,217
 helping millions of farmers prepare before
 the first clouds even reach the coast.
