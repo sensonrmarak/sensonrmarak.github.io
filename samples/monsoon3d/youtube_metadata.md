@@ -38,7 +38,8 @@ CHAPTERS
 
 SOURCES
 • India Meteorological Department (2020): normal onset and withdrawal dates of the monsoon
-• IMD rainfall normals, 1971–2020: about 75% of yearly rain falls from June to September
+• IMD rainfall normals, 1971–2020: about 75% of yearly rain falls from June to September; all-India yearly average 1,160 mm
+• World Meteorological Organization: Mawsynram yearly average 11,872 mm (1941–1979)
 • Boos and Kuang (2010), Nature 463, 218–222: the Himalayas as a barrier to cold, dry air
 • Economic Survey of India 2024-25: 55% of gross cropped area irrigated in 2020-21
 • IPCC Sixth Assessment Report: about 7% more water vapour per 1 °C of warming

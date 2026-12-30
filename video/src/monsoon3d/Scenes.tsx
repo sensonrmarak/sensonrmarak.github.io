@@ -85,7 +85,7 @@ export const SCENES: El[][] = [
     { id: "h2", b: L(330, 220), at: h("one"), out: h("Here") - X, n: <Hd t={"One of nature's\nextreme traps"} hi="extreme traps" s={78} hiAt={1.2} /> },
     { id: "h3", b: L(330, 220), at: h("Here"), out: h("force") - X, n: <Hd t={"Three hill ranges\ncatch the air"} hi="Three" s={72} hiAt={1} /> },
     { id: "h4", b: L(330, 220), at: h("force"), out: h("Mawsynram") - 0.6, n: <Hd t={"It can only\ngo up"} hi="up" s={98} hiAt={0.8} /> },
-    { id: "ga", b: L(200, 420), at: h("Mawsynram") - 0.5, n: <P.Gauges at={h("averaging")} /> },
+    { id: "ga", b: L(200, 420), at: h("Mawsynram") - 0.5, n: <P.Gauges at={h("Mawsynram") - 0.2} /> },
     { id: "n1", b: L(670, 120), at: h("averaging"), n: <Num to={11000} at={h("averaging")} d={1.8} pre="" suf="+ mm" s={104} c={DEEP} /> },
     { id: "s1", b: L(796, 46), at: h("rain"), n: <Mono t="of rain in an average year" s={34} /> }],
 
