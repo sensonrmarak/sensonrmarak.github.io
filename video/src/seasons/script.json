@@ -1,0 +1,98 @@
+{
+ "voice": "am_fenrir",
+ "speed": 0.95,
+ "ipa": {
+  "Milankovitch": "mɪlˈæŋkəvˌɪʧ"
+ },
+ "plain": {
+  "—": ", ",
+  "’": "'",
+  "23.5": "twenty-three point five",
+  "1.8": "one point eight",
+  "22.1": "twenty-two point one",
+  "24.5": "twenty-four point five",
+  "1,670": "sixteen hundred and seventy",
+  "100,000": "one hundred thousand",
+  "26,000": "twenty-six thousand",
+  "70 million": "seventy million",
+  "365": "three hundred sixty-five",
+  "372": "three hundred seventy-two"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "pic": "terminator_globe",
+   "text": "Every 24 hours, a silent wall of shadow sweeps across the Earth, moving at over a thousand miles an hour at the equator, turning bustling afternoon cities into starry night. And every 365 days, that same planet transforms lush green forests into frozen winter landscapes and back again. We take days, nights, and seasons completely for granted—yet they are controlled by a delicate cosmic balancing act that is actively changing right beneath our feet."
+  },
+  {
+   "n": 2,
+   "pic": "earth_rotation_speed",
+   "text": "Start with the daily cycle of light and dark. Earth is a giant sphere spinning counterclockwise on an invisible axis once every 23 hours, 56 minutes, and 4 seconds. At the equator, the ground beneath you is racing eastward at roughly 1,670 kilometers per hour—faster than the speed of sound."
+  },
+  {
+   "n": 3,
+   "pic": "atmosphere_twilight_scatter",
+   "text": "Because Earth is opaque, the Sun can only illuminate one half of the globe at a time. The moving boundary separating day from night is called the terminator line, and if Earth had no atmosphere, like the Moon, there would be no twilight glow at all. Instead, our blanket of air bends and scatters sunlight around the curve of the planet, creating the soft glow of dawn and twilight."
+  },
+  {
+   "n": 4,
+   "pic": "orbit_distance_myth",
+   "text": "Now zoom out to explain the seasons—and clear up the most common myth in astronomy. Many people assume summer happens because Earth's oval orbit brings us closer to the Sun. In reality, Earth reaches its closest point to the Sun every January—right in the middle of the Northern Hemisphere's winter. Distance isn't what drives the seasons. Tilt is."
+  },
+  {
+   "n": 5,
+   "pic": "axial_tilt_23_5",
+   "text": "Scientists think that billions of years ago, a massive Mars-sized protoplanet slammed into the young Earth, helping to knock our planet's rotational axis sideways. Today it leans by 23.5 degrees. As Earth orbits the Sun, that 23.5-degree tilt stays locked in the same direction in space."
+  },
+  {
+   "n": 6,
+   "pic": "sunlight_beam_concentration",
+   "text": "In June, the Northern Hemisphere leans directly toward the Sun, so sunlight strikes the ground at a steep, concentrated angle."
+  },
+  {
+   "n": 7,
+   "pic": "polar_midnight_sun",
+   "text": "Inside the Arctic Circle, the Sun stays above the horizon for up to 24 hours."
+  },
+  {
+   "n": 8,
+   "pic": "solstices_and_equinoxes",
+   "text": "Six months later in December, the Northern Hemisphere leans away—spreading the exact same amount of sunlight thin across a much wider surface area, delivering weak rays, short days, and winter cold, while the Southern Hemisphere enjoys summer."
+  },
+  {
+   "n": 9,
+   "pic": "earth_heat_zones",
+   "text": "That permanent tilt divides our planet into three distinct climate belts: the scorching Torrid Zone straddling the equator between the Tropics of Cancer and Capricorn, the four-season Temperate Zones in the middle latitudes, and the extreme Frigid Zones at the poles."
+  },
+  {
+   "n": 10,
+   "pic": "moon_tidal_braking",
+   "text": "What makes this system truly remarkable is that neither the length of our day nor the timing of our seasons is permanently fixed. First, look at our nearest neighbor: the Moon. The Moon's gravity pulls on Earth's oceans, creating massive tidal bulges that rub against the seafloor as Earth spins underneath them. This tidal friction acts like a giant planetary brake pad. It is the main reason our days grow roughly 1.8 milliseconds longer every century."
+  },
+  {
+   "n": 11,
+   "pic": "dinosaur_23_hour_day",
+   "text": "70 million years ago, when dinosaurs walked the Earth, a full day lasted only about 23 and a half hours, and a year had 372 days."
+  },
+  {
+   "n": 12,
+   "pic": "axial_precession_wobble",
+   "text": "At the same time, the pull of the Sun and Moon makes Earth's tilted axis wobble slowly like a spinning top, over a 26,000-year cycle known as axial precession."
+  },
+  {
+   "n": 13,
+   "pic": "milankovitch_ice_cycles",
+   "text": "Meanwhile, gravitational tugs from Jupiter and Saturn slowly stretch our orbit, and nudge our tilt between 22.1 and 24.5 degrees. Together, these rhythmic shifts—called Milankovitch cycles—redistribute seasonal sunlight across the globe and help pace the rise and fall of Earth's ice ages."
+  },
+  {
+   "n": 14,
+   "pic": "melting_ice_mass_shift",
+   "text": "Even human activity leaves a measurable fingerprint on this clockwork. As climate change melts billions of tons of polar ice and shifts that water toward the equator, Earth becomes slightly wider around its middle—slowing its spin like a figure skater extending their arms, adding fractions of a millisecond to the modern day."
+  },
+  {
+   "n": 15,
+   "pic": "cosmic_clockwork_summary",
+   "text": "From a single 24-hour spin to 100,000-year orbital wobbles, every sunrise and changing season is the result of delicate cosmic geometry in constant motion."
+  }
+ ]
+}

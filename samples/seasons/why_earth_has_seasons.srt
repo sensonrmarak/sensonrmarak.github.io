@@ -1,0 +1,354 @@
+1
+00:00:00,090 --> 00:00:04,708
+Every 24 hours, a silent wall of
+shadow sweeps across the Earth,
+
+2
+00:00:04,728 --> 00:00:08,283
+moving at over a thousand
+miles an hour at the equator,
+
+3
+00:00:08,303 --> 00:00:11,753
+turning bustling afternoon
+cities into starry night.
+
+4
+00:00:11,773 --> 00:00:17,390
+And every 365 days, that same planet
+transforms lush green forests
+
+5
+00:00:17,410 --> 00:00:20,366
+into frozen winter
+landscapes and back again.
+
+6
+00:00:20,386 --> 00:00:24,166
+We take days, nights, and
+seasons completely for granted—
+
+7
+00:00:24,186 --> 00:00:27,666
+yet they are controlled by a
+delicate cosmic balancing act
+
+8
+00:00:27,686 --> 00:00:30,757
+that is actively changing
+right beneath our feet.
+
+9
+00:00:30,777 --> 00:00:33,159
+Start with the daily
+cycle of light and dark.
+
+10
+00:00:33,179 --> 00:00:38,171
+Earth is a giant sphere spinning
+counterclockwise on an invisible axis once
+
+11
+00:00:38,191 --> 00:00:42,203
+every 23 hours, 56 minutes, and 4 seconds.
+
+12
+00:00:42,223 --> 00:00:47,578
+At the equator, the ground beneath you
+is racing eastward at roughly 1,670
+
+13
+00:00:47,598 --> 00:00:51,219
+kilometers per hour—faster
+than the speed of sound.
+
+14
+00:00:51,239 --> 00:00:54,831
+Because Earth is opaque, the Sun
+can only illuminate one half
+
+15
+00:00:54,851 --> 00:00:56,202
+of the globe at a time.
+
+16
+00:00:56,222 --> 00:01:00,777
+The moving boundary separating day from
+night is called the terminator line,
+
+17
+00:01:00,797 --> 00:01:03,502
+and if Earth had no
+atmosphere, like the Moon,
+
+18
+00:01:03,522 --> 00:01:05,844
+there would be no twilight glow at all.
+
+19
+00:01:05,864 --> 00:01:09,982
+Instead, our blanket of air bends and
+scatters sunlight around the curve
+
+20
+00:01:10,002 --> 00:01:13,998
+of the planet, creating the
+soft glow of dawn and twilight.
+
+21
+00:01:14,018 --> 00:01:16,298
+Now zoom out to explain the seasons—
+
+22
+00:01:16,318 --> 00:01:19,003
+and clear up the most
+common myth in astronomy.
+
+23
+00:01:19,023 --> 00:01:23,678
+Many people assume summer happens because
+Earth's oval orbit brings us closer
+
+24
+00:01:23,698 --> 00:01:24,557
+to the Sun.
+
+25
+00:01:24,577 --> 00:01:29,220
+In reality, Earth reaches its closest
+point to the Sun every January—
+
+26
+00:01:29,240 --> 00:01:32,127
+right in the middle of the
+Northern Hemisphere's winter.
+
+27
+00:01:32,147 --> 00:01:34,290
+Distance isn't what drives the seasons.
+
+28
+00:01:34,310 --> 00:01:35,335
+Tilt is.
+
+29
+00:01:35,443 --> 00:01:38,185
+Scientists think that
+billions of years ago,
+
+30
+00:01:38,205 --> 00:01:42,398
+a massive Mars-sized protoplanet
+slammed into the young Earth,
+
+31
+00:01:42,418 --> 00:01:46,028
+helping to knock our planet's
+rotational axis sideways.
+
+32
+00:01:46,048 --> 00:01:48,765
+Today it leans by 23.5 degrees.
+
+33
+00:01:48,785 --> 00:01:53,602
+As Earth orbits the Sun, that
+23.5-degree tilt stays locked
+
+34
+00:01:53,622 --> 00:01:55,767
+in the same direction in space.
+
+35
+00:01:55,787 --> 00:01:59,679
+In June, the Northern Hemisphere
+leans directly toward the Sun,
+
+36
+00:01:59,699 --> 00:02:02,255
+so sunlight strikes the ground at a steep,
+
+37
+00:02:02,275 --> 00:02:03,925
+concentrated angle.
+
+38
+00:02:03,945 --> 00:02:07,900
+Inside the Arctic Circle, the Sun
+stays above the horizon for up
+
+39
+00:02:07,920 --> 00:02:09,641
+to 24 hours.
+
+40
+00:02:09,661 --> 00:02:13,553
+Six months later in December, the
+Northern Hemisphere leans away—
+
+41
+00:02:13,573 --> 00:02:18,241
+spreading the exact same amount of
+sunlight thin across a much wider surface
+
+42
+00:02:18,261 --> 00:02:20,941
+area, delivering weak rays, short days,
+
+43
+00:02:20,961 --> 00:02:24,472
+and winter cold, while the
+Southern Hemisphere enjoys summer.
+
+44
+00:02:24,492 --> 00:02:29,197
+That permanent tilt divides our planet
+into three distinct climate belts:
+
+45
+00:02:29,217 --> 00:02:32,972
+the scorching Torrid Zone straddling
+the equator between the Tropics
+
+46
+00:02:32,992 --> 00:02:36,522
+of Cancer and Capricorn, the
+four-season Temperate Zones
+
+47
+00:02:36,542 --> 00:02:40,685
+in the middle latitudes, and the
+extreme Frigid Zones at the poles.
+
+48
+00:02:40,705 --> 00:02:44,210
+What makes this system truly
+remarkable is that neither the length
+
+49
+00:02:44,230 --> 00:02:48,412
+of our day nor the timing of our
+seasons is permanently fixed.
+
+50
+00:02:48,432 --> 00:02:49,987
+First, look at our nearest neighbor:
+
+51
+00:02:50,007 --> 00:02:50,787
+the Moon.
+
+52
+00:02:50,807 --> 00:02:53,749
+The Moon's gravity pulls
+on Earth's oceans,
+
+53
+00:02:53,769 --> 00:02:58,362
+creating massive tidal bulges that rub
+against the seafloor as Earth spins
+
+54
+00:02:58,382 --> 00:02:59,338
+underneath them.
+
+55
+00:02:59,358 --> 00:03:03,022
+This tidal friction acts like
+a giant planetary brake pad.
+
+56
+00:03:03,042 --> 00:03:09,387
+It is the main reason our days grow roughly
+1.8 milliseconds longer every century.
+
+57
+00:03:09,407 --> 00:03:12,675
+70 million years ago, when
+dinosaurs walked the Earth,
+
+58
+00:03:12,695 --> 00:03:16,487
+a full day lasted only
+about 23 and a half hours,
+
+59
+00:03:16,507 --> 00:03:19,595
+and a year had 372 days.
+
+60
+00:03:19,615 --> 00:03:23,957
+At the same time, the pull of the Sun
+and Moon makes Earth's tilted axis
+
+61
+00:03:23,977 --> 00:03:29,720
+wobble slowly like a spinning top, over
+a 26,000-year cycle known as axial
+
+62
+00:03:29,740 --> 00:03:30,770
+precession.
+
+63
+00:03:30,790 --> 00:03:35,220
+Meanwhile, gravitational tugs from
+Jupiter and Saturn slowly stretch our
+
+64
+00:03:35,240 --> 00:03:40,599
+orbit, and nudge our tilt
+between 22.1 and 24.5 degrees.
+
+65
+00:03:40,619 --> 00:03:44,161
+Together, these rhythmic shifts—
+called Milankovitch cycles—
+
+66
+00:03:44,181 --> 00:03:48,474
+redistribute seasonal sunlight across
+the globe and help pace the rise
+
+67
+00:03:48,494 --> 00:03:50,768
+and fall of Earth's ice ages.
+
+68
+00:03:50,788 --> 00:03:55,286
+Even human activity leaves a measurable
+fingerprint on this clockwork.
+
+69
+00:03:55,306 --> 00:03:59,586
+As climate change melts billions
+of tons of polar ice and shifts
+
+70
+00:03:59,606 --> 00:04:04,224
+that water toward the equator, Earth
+becomes slightly wider around its middle—
+
+71
+00:04:04,244 --> 00:04:07,999
+slowing its spin like a figure
+skater extending their arms,
+
+72
+00:04:08,019 --> 00:04:11,245
+adding fractions of a
+millisecond to the modern day.
+
+73
+00:04:11,265 --> 00:04:16,420
+From a single 24-hour spin to
+100,000-year orbital wobbles,
+
+74
+00:04:16,440 --> 00:04:21,333
+every sunrise and changing season is
+the result of delicate cosmic geometry
+
+75
+00:04:21,353 --> 00:04:22,940
+in constant motion.
