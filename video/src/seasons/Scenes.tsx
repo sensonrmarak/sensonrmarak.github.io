@@ -83,7 +83,7 @@ export const SCENES: El[][] = [
     { id: "n1", b: L(410, 210), at: f("twenty"), out: f("As") - X, n: <Num to={23.5} dp={1} at={f("twenty")} suf="°" s={190} c={RUST} /> },
     top("t1", "Around the Sun, the lean stays the same", f("As"), f("locked") - X, "same", 3.4),
     top("t2", "Always tilted the same way in space", f("locked"), undefined, "same way", 0.6),
-    { id: "or", b: [192, 270, 1536, 690], at: f("As"), in: "pop", n: <P.Orbit w={1536} h={690} a={500} e={28} r={82} th={[180, 270, 0, 90]} at={[f("As") + 0.2, f("Sun", 0), f("that", 1), f("tilt")]} labels={["June", "September", "December", "March"]} /> }],
+    { id: "or", b: [192, 270, 1536, 690], at: f("As"), in: "pop", n: <P.Orbit w={1536} h={690} a={500} e={28} r={82} sunR={92} th={[180, 270, 0, 90]} at={[f("As") + 0.2, f("Sun", 0), f("that", 1), f("tilt")]} labels={["June", "September", "December", "March"]} /> }],
 
   [chip(6, "JUNE"),
     { id: "le", b: R, at: 0, out: g("sunlight") - X, in: "pop", n: <P.Lean mark={g("Northern")} /> },
