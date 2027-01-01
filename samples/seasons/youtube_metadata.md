@@ -4,6 +4,7 @@
 Why Earth Has Seasons (It's Not Distance From the Sun)
 
 ## Alternative titles
+- The 23.5° Tilt That Gives Earth Its Seasons
 - Why Earth Has Seasons, Days, and Nights
 - We're Closest to the Sun in January. So Why Is It Winter?
 - Why Earth's Days Are Getting Longer
@@ -60,7 +61,7 @@ Note: pictures and diagrams are illustrations. Narration uses a synthetic voice.
 #Seasons #Earth #Science
 
 ## Tags
-why do we have seasons, what causes seasons, earth seasons explained, earth tilt, axial tilt, 23.5 degrees, day and night, why day and night happen, earth rotation, earth revolution, terminator line, midnight sun, summer solstice, winter solstice, perihelion, tidal friction, moon slowing earth, axial precession, milankovitch cycles, ice ages, length of day, climate zones, geography explained
+why do we have seasons, what causes seasons, earth seasons explained, earth tilt, axial tilt, 23.5 degree tilt, earth axis, day and night, why day and night happen, earth rotation, earth revolution, terminator line, midnight sun, june solstice, december solstice, perihelion, tidal friction, moon slowing earth, axial precession, milankovitch cycles, ice ages, length of day, climate zones, geography explained
 
 ## Pinned comment
 Earth is closest to the Sun every January, in the middle of the northern winter. Did you believe the distance myth before this? 👇
@@ -70,6 +71,6 @@ Earth is closest to the Sun every January, in the middle of the northern winter.
 - Language: English
 - Audience: Not made for kids
 - Altered or synthetic content: Yes (illustrated scenes, synthetic voice)
-- Thumbnail: samples/seasons/why_earth_has_seasons_thumbnail_1280x720.png
+- Thumbnail: samples/seasons/why_earth_has_seasons_thumbnail_23-5_1280x720.png (alternative for a test: why_earth_has_seasons_thumbnail_1280x720.png)
 - Subtitles: samples/seasons/why_earth_has_seasons.srt (upload as English, "With timing")
 - End screen: last 5 seconds. Keep elements at the sides so they do not cover the closing line or Like & Subscribe
