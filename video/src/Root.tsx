@@ -1,4 +1,5 @@
 import { SeasonsThumbnail } from "./seasons/Thumbnail";
+import { SeasonsThumbnailAxis } from "./seasons/ThumbnailAxis";
 import { TOTAL as SE_TOTAL, SeasonsFilm, SeasonsSound } from "./seasons/Video";
 import { MonsoonThumbnail } from "./monsoon3d/Thumbnail";
 import { TOTAL as MO_TOTAL, MonsoonFilm, MonsoonSound } from "./monsoon3d/Video";
@@ -116,6 +117,7 @@ export const RemotionRoot = () => (
     <Composition id="Punch-Thumbnail" component={PunchThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Seasons3D" component={SeasonsFilm} durationInFrames={SE_TOTAL} fps={60} width={1920} height={1080} />
     <Composition id="Seasons3D-Thumbnail" component={SeasonsThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="Seasons3D-Thumbnail-Axis" component={SeasonsThumbnailAxis} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Seasons3D-Sound" component={SeasonsSound} durationInFrames={SE_TOTAL} fps={60} width={320} height={180} />
     <Composition id="Monsoon3D" component={MonsoonFilm} durationInFrames={MO_TOTAL} fps={60} width={1920} height={1080} />
     <Composition id="Monsoon3D-Thumbnail" component={MonsoonThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
