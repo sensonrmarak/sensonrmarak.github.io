@@ -32,5 +32,6 @@ export const SeasonsThumbnailAxis: React.FC = () => {
     <div style={{ ...word, top: 328, fontSize: 98, lineHeight: "100px", letterSpacing: -1 }}>CHANGED</div>
     <div style={{ ...word, top: 420, fontSize: 98, lineHeight: "100px", letterSpacing: -1 }}>EVERYTHING</div>
     <div style={{ position: "absolute", left: 52, top: 538, height: 46, display: "flex", alignItems: "center", background: "#FFF", borderLeft: `13px solid ${RED}`, borderRadius: 4, boxShadow: "0 4px 12px rgba(23,28,32,.24)", padding: "0 18px 0 14px", font: "500 24px 'RMono TH'", color: INK, whiteSpace: "nowrap" }}>EARTH'S AXIS &amp; THE SEASONS</div>
+    <div style={{ position: "absolute", right: 22, top: 10, width: 98, height: 98, borderRadius: "50%", background: "#FFF", boxShadow: "0 2px 8px rgba(23,28,32,.28)", display: "flex", alignItems: "center", justifyContent: "center" }}><Img src={staticFile("bgmi/senson_logo_ink.png")} style={{ width: 90, height: 90 }} /></div>
   </AbsoluteFill>;
 };
