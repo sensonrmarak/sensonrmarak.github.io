@@ -1,0 +1,546 @@
+1
+00:00:00,077 --> 00:00:06,582
+On January 23, 1960, two men inside a
+hollow steel sphere heard a deafening
+
+2
+00:00:06,602 --> 00:00:10,472
+explosion nine thousand meters
+beneath the Pacific Ocean.
+
+3
+00:00:10,492 --> 00:00:13,297
+They were descending
+into the Mariana Trench,
+
+4
+00:00:13,317 --> 00:00:16,097
+the deepest, darkest abyss on Earth,
+
+5
+00:00:16,117 --> 00:00:20,197
+where the weight of the ocean above
+presses inward with over one thousand
+
+6
+00:00:20,217 --> 00:00:21,999
+atmospheres of force.
+
+7
+00:00:22,019 --> 00:00:26,954
+That sound was one of their outer Plexiglas
+windows cracking under the strain.
+
+8
+00:00:26,974 --> 00:00:30,041
+Yet instead of aborting the
+dive, they kept sinking,
+
+9
+00:00:30,061 --> 00:00:34,320
+all the way to 10,916 meters down.
+
+10
+00:00:34,340 --> 00:00:38,595
+This is the 3D engineering
+behind the Bathyscaphe Trieste,
+
+11
+00:00:38,615 --> 00:00:42,315
+and how physics kept its
+crew alive at crush depth.
+
+12
+00:00:42,463 --> 00:00:46,630
+To understand why reaching the
+bottom of the ocean is so hard,
+
+13
+00:00:46,650 --> 00:00:49,653
+look at how water pressure
+scales with depth.
+
+14
+00:00:49,673 --> 00:00:53,591
+At sea level, the atmosphere presses
+on your body with about one bar
+
+15
+00:00:53,611 --> 00:00:54,456
+of pressure.
+
+16
+00:00:54,476 --> 00:00:59,935
+Every ten meters you descend underwater
+adds roughly another full atmosphere.
+
+17
+00:00:59,955 --> 00:01:02,410
+Sink as far as Mount Everest is tall,
+
+18
+00:01:02,430 --> 00:01:05,071
+and you would still have
+two kilometers to go.
+
+19
+00:01:05,091 --> 00:01:09,021
+At Challenger Deep, nearly eleven
+kilometers below the surface,
+
+20
+00:01:09,041 --> 00:01:12,621
+the pressure reaches about 1,086 bars,
+
+21
+00:01:12,641 --> 00:01:15,346
+or roughly eight tons per square inch:
+
+22
+00:01:15,366 --> 00:01:20,234
+the equivalent of stacking nearly thirty
+fully loaded jumbo jets onto a single
+
+23
+00:01:20,254 --> 00:01:21,616
+square meter.
+
+24
+00:01:21,644 --> 00:01:25,574
+An ordinary military submarine
+cannot survive anywhere near
+
+25
+00:01:25,594 --> 00:01:26,625
+that depth.
+
+26
+00:01:26,645 --> 00:01:30,225
+Submarines use cylindrical hulls
+and air-filled ballast tanks
+
+27
+00:01:30,245 --> 00:01:31,927
+to dive and surface.
+
+28
+00:01:31,947 --> 00:01:36,727
+Far below their safe depth, external
+water pressure overwhelms a hollow
+
+29
+00:01:36,747 --> 00:01:40,496
+cylinder, buckling its walls
+inward in milliseconds.
+
+30
+00:01:40,516 --> 00:01:41,757
+Shape is the reason.
+
+31
+00:01:41,777 --> 00:01:45,507
+Give a cylinder and a sphere the
+same width and the same wall,
+
+32
+00:01:45,527 --> 00:01:48,784
+and the cylinder's steel
+must carry twice the stress.
+
+33
+00:01:48,804 --> 00:01:51,509
+To conquer eleven kilometers of ocean,
+
+34
+00:01:51,529 --> 00:01:55,584
+Swiss physicist Auguste Piccard
+had to reinvent the submarine
+
+35
+00:01:55,604 --> 00:01:56,929
+from scratch.
+
+36
+00:01:57,080 --> 00:01:59,435
+He called his invention a bathyscaphe,
+
+37
+00:01:59,455 --> 00:02:01,435
+from the Greek for "deep" and "ship",
+
+38
+00:02:01,455 --> 00:02:03,953
+and designed it like an underwater blimp.
+
+39
+00:02:03,973 --> 00:02:08,766
+Instead of filling the giant 15-meter
+upper float with compressed air,
+
+40
+00:02:08,786 --> 00:02:14,135
+Piccard filled it with more than
+85,000 liters of aviation gasoline.
+
+41
+00:02:14,155 --> 00:02:16,772
+Because gasoline is lighter than seawater,
+
+42
+00:02:16,792 --> 00:02:18,857
+it provides upward buoyancy.
+
+43
+00:02:18,877 --> 00:02:20,703
+And the float was never sealed.
+
+44
+00:02:20,723 --> 00:02:23,728
+Seawater could flow in
+underneath the gasoline,
+
+45
+00:02:23,748 --> 00:02:27,607
+so the pressure inside always
+matched the pressure outside.
+
+46
+00:02:27,627 --> 00:02:29,327
+There was nothing to crush.
+
+47
+00:02:29,643 --> 00:02:33,935
+Suspended beneath that gasoline
+float was the heart of the Trieste:
+
+48
+00:02:33,955 --> 00:02:38,623
+a two-meter-wide forged steel crew
+sphere built by Krupp Steel Works
+
+49
+00:02:38,643 --> 00:02:39,642
+in Germany.
+
+50
+00:02:39,662 --> 00:02:42,446
+A sphere has no weak
+corners or flat walls.
+
+51
+00:02:42,466 --> 00:02:46,959
+External water pressure spreads
+evenly across its curved surface,
+
+52
+00:02:46,979 --> 00:02:50,271
+turning crushing pressure
+into uniform compression.
+
+53
+00:02:50,291 --> 00:02:54,234
+Its walls were forged
+12.7 centimeters thick,
+
+54
+00:02:54,254 --> 00:02:57,874
+and designed to withstand
+over 1,200 atmospheres.
+
+55
+00:02:57,894 --> 00:03:01,886
+At the bottom, the ocean would squeeze
+that sphere with a total force
+
+56
+00:03:01,906 --> 00:03:04,913
+of more than 160,000 tonnes.
+
+57
+00:03:04,933 --> 00:03:09,813
+Inside, two men breathed bottled
+oxygen at ordinary surface pressure,
+
+58
+00:03:09,833 --> 00:03:14,008
+while canisters scrubbed the
+carbon dioxide from their air.
+
+59
+00:03:14,073 --> 00:03:16,767
+Even the viewing window
+had to outsmart physics.
+
+60
+00:03:16,787 --> 00:03:19,393
+A flat glass pane could
+crack under that load.
+
+61
+00:03:19,413 --> 00:03:23,543
+Instead, engineers machined a
+thick block of acrylic Plexiglas
+
+62
+00:03:23,563 --> 00:03:26,781
+into a tapered cone, wide on the outside,
+
+63
+00:03:26,801 --> 00:03:28,540
+narrow on the inside.
+
+64
+00:03:28,560 --> 00:03:33,003
+As ocean pressure increased, it
+acted like a hydraulic press,
+
+65
+00:03:33,023 --> 00:03:36,415
+wedging the cone tighter and
+tighter into its steel socket
+
+66
+00:03:36,435 --> 00:03:38,613
+to form a self-sealing barrier.
+
+67
+00:03:38,633 --> 00:03:42,083
+The deeper the Trieste went,
+the better its window sealed.
+
+68
+00:03:42,264 --> 00:03:45,719
+To sink down and rise back up
+without pumps that would have
+
+69
+00:03:45,739 --> 00:03:49,606
+to fight that enormous pressure,
+the Trieste used gravity
+
+70
+00:03:49,626 --> 00:03:51,204
+and electromagnetism.
+
+71
+00:03:51,224 --> 00:03:55,604
+Two vertical silos held nine
+tons of tiny iron pellets,
+
+72
+00:03:55,624 --> 00:03:58,552
+held in place by powerful electromagnets.
+
+73
+00:03:58,572 --> 00:04:02,202
+While current flowed, the magnetic
+field locked the pellets together
+
+74
+00:04:02,222 --> 00:04:03,758
+into a solid plug.
+
+75
+00:04:03,778 --> 00:04:07,923
+Cut the current for a moment, and a
+measured stream of iron poured out.
+
+76
+00:04:07,943 --> 00:04:10,268
+Release a little, and the descent slowed.
+
+77
+00:04:10,471 --> 00:04:14,176
+To ascend, or in the event
+of a total power failure,
+
+78
+00:04:14,196 --> 00:04:19,088
+the magnets simply switched off, dumping
+the iron ballast automatically so the
+
+79
+00:04:19,108 --> 00:04:23,624
+buoyant gasoline float would carry
+the crew safely back to the surface.
+
+80
+00:04:23,644 --> 00:04:26,090
+The Trieste did not need
+power to come home.
+
+81
+00:04:26,110 --> 00:04:27,834
+It needed power to stay down.
+
+82
+00:04:27,854 --> 00:04:31,371
+And as the Trieste climbed,
+the gasoline expanded again,
+
+83
+00:04:31,391 --> 00:04:33,254
+adding still more lift.
+
+84
+00:04:33,411 --> 00:04:36,753
+On the day of the dive, the
+Trieste sank at about the speed
+
+85
+00:04:36,773 --> 00:04:40,441
+of a slow walk: roughly
+one meter every second.
+
+86
+00:04:40,461 --> 00:04:43,463
+Within a few hundred meters,
+the sunlight was gone.
+
+87
+00:04:43,483 --> 00:04:45,965
+Then, at nine thousand
+meters, came the bang.
+
+88
+00:04:45,985 --> 00:04:48,565
+The cracked window was
+in the entrance tunnel,
+
+89
+00:04:48,585 --> 00:04:52,064
+the flooded shaft the crew
+had climbed down to board.
+
+90
+00:04:52,084 --> 00:04:55,389
+A thick steel hatch stood between
+that tunnel and the two men.
+
+91
+00:04:55,409 --> 00:04:58,009
+The sphere was intact, so they kept going.
+
+92
+00:04:58,175 --> 00:05:00,993
+After a four-hour,
+forty-seven-minute descent,
+
+93
+00:05:01,013 --> 00:05:03,005
+Jacques Piccard, the inventor's son,
+
+94
+00:05:03,025 --> 00:05:04,117
+and U.S.
+
+95
+00:05:04,137 --> 00:05:08,767
+Navy Lieutenant Don Walsh touched
+down softly on the diatomaceous ooze
+
+96
+00:05:08,787 --> 00:05:10,036
+of Challenger Deep.
+
+97
+00:05:10,056 --> 00:05:13,782
+Their gauge read more than 11,500 meters.
+
+98
+00:05:13,802 --> 00:05:17,688
+It was later corrected to 10,916.
+
+99
+00:05:17,708 --> 00:05:22,063
+They were the first people ever to
+reach the deepest known place on Earth,
+
+100
+00:05:22,083 --> 00:05:24,683
+and they stayed for just twenty minutes.
+
+101
+00:05:24,833 --> 00:05:27,888
+Outside their cone window,
+lit by floodlights,
+
+102
+00:05:27,908 --> 00:05:31,272
+Piccard reported a flatfish
+resting on the seafloor.
+
+103
+00:05:31,292 --> 00:05:32,699
+Scientists now doubt it.
+
+104
+00:05:32,719 --> 00:05:37,324
+Below about 8,400 meters, fish
+are not believed to survive,
+
+105
+00:05:37,344 --> 00:05:40,167
+because their bodies cannot
+balance the pressure.
+
+106
+00:05:40,187 --> 00:05:42,553
+What he saw was probably a sea cucumber.
+
+107
+00:05:42,573 --> 00:05:45,328
+But even here, under a
+thousand atmospheres,
+
+108
+00:05:45,348 --> 00:05:47,598
+the seafloor was not lifeless.
+
+109
+00:05:47,752 --> 00:05:50,257
+Then they released the
+iron, and the Trieste rose.
+
+110
+00:05:50,277 --> 00:05:52,482
+Three hours and fifteen minutes later,
+
+111
+00:05:52,502 --> 00:05:53,946
+it broke the surface.
+
+112
+00:05:53,966 --> 00:05:57,471
+No one would return to Challenger
+Deep for fifty-two years.
+
+113
+00:05:57,491 --> 00:05:59,125
+Its float let the pressure in.
+
+114
+00:05:59,145 --> 00:06:00,642
+Its sphere shared the load.
+
+115
+00:06:00,662 --> 00:06:03,430
+Its window used the force to seal itself,
+
+116
+00:06:03,450 --> 00:06:06,347
+and its ballast would let
+go if the power died.
+
+117
+00:06:06,367 --> 00:06:10,685
+At the deepest point on Earth, two
+men survived because every part
+
+118
+00:06:10,705 --> 00:06:12,647
+of their ship worked with the physics,
+
+119
+00:06:12,667 --> 00:06:13,967
+not against it.
