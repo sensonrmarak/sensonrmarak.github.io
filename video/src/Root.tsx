@@ -1,3 +1,5 @@
+import { DamThumbnail } from "./dam/Thumbnail";
+import { TOTAL as DM_TOTAL, DamFilm, DamSound, DamType } from "./dam/Video";
 import { JetThumbnail } from "./jet/Thumbnail";
 import { TOTAL as JT_TOTAL, JetFilm, JetSound, JetType } from "./jet/Video";
 import { TOTAL as TR_TOTAL, TriesteFilm, TriesteSound, TriesteType } from "./trieste/Video";
@@ -119,6 +121,10 @@ export const RemotionRoot = () => (
   <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
     <Composition id="MeghalayaKinetic-Thumbnail" component={MeghalayaThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Punch-Thumbnail" component={PunchThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="DamStressTest3D" component={DamFilm} durationInFrames={DM_TOTAL} fps={60} width={1920} height={1080} />
+    <Composition id="Dam3D-Type" component={DamType} durationInFrames={DM_TOTAL} fps={60} width={1920} height={1080} />
+    <Composition id="Dam3D-Thumbnail" component={DamThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="Dam3D-Sound" component={DamSound} durationInFrames={DM_TOTAL} fps={60} width={320} height={180} />
     <Composition id="JetEngine3D" component={JetFilm} durationInFrames={JT_TOTAL} fps={60} width={1920} height={1080} />
     <Composition id="Jet3D-Type" component={JetType} durationInFrames={JT_TOTAL} fps={60} width={1920} height={1080} />
     <Composition id="Jet3D-Thumbnail" component={JetThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
