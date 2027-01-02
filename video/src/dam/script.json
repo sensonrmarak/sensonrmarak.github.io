@@ -19,7 +19,7 @@
   {
    "n": 1,
    "title": "The Flat Wall and the Arch",
-   "text": "Imagine holding back a lake of thirty billion tons of water with nothing more than concrete. Build that wall thin and completely flat across a canyon, and the water bends it downstream, like a wooden ruler about to snap, until it breaks. Yet curve that same concrete upstream into an arch, and it can stand for generations. Let's run a 3D stress test on three dam designs, to see why thin flat walls fail, and how geometry turns crushing water pressure into strength."
+   "text": "Imagine holding back a lake of thirty billion tons of water with nothing more than concrete. Build that wall thin and completely flat across a canyon, and the water bends it downstream, like a wooden ruler about to snap, until it breaks. Yet curve that same concrete upstream into an arch, and it can stand for generations. Let's run a 3D hydraulic stress test on three dam designs, inside a precision test chamber, to see why thin flat walls fail, and how geometry turns crushing water pressure into strength."
   },
   {
    "n": 2,
@@ -29,7 +29,7 @@
   {
    "n": 3,
    "title": "Test 1: The Flat Wall",
-   "text": "Now for design number one: a thin, flat concrete wall, spanning a steep canyon. It is held at both sides and along the bottom, and everything in between has to carry the load by bending. Watch our reservoir rise. At a quarter full, the wall barely notices. But the load grows with the square of the depth. Double the depth, and the total push on every meter of wall becomes four times larger. At sixty percent, the middle of the wall is already bowing downstream, and the first warning colors appear."
+   "text": "Now for design number one: a thin, flat concrete wall, spanning our test chamber. It is held by a rigid clamp on each side, and fixed along the bottom, and everything in between has to carry the load by bending. Watch the chamber fill. At a quarter full, the wall barely notices. But the load grows with the square of the depth. Double the depth, and the total push on every meter of wall becomes four times larger. At sixty percent, the middle of the wall is already bowing downstream, and the first warning colors appear."
   },
   {
    "n": 4,
@@ -49,12 +49,12 @@
   {
    "n": 7,
    "title": "Test 3: The Arch Dam",
-   "text": "But in a narrow, steep gorge, there is a far lighter answer. Design number three: the curved arch dam. Take a fairly thin concrete wall and curve it upstream, toward the water, like a stone Roman bridge turned on its side. India's Idukki Dam works this way. It stands about 169 meters tall, and it curves both from side to side and from top to bottom. Engineers call that double curvature. Hoover Dam mixes both ideas: an arch, with the massive weight of a gravity dam. Now fill the reservoir to one hundred percent. This time, the wall barely moves."
+   "text": "But in a narrow, steep gorge, there is a far lighter answer. Design number three: the curved arch dam. Take a fairly thin concrete wall and curve it upstream, toward the water, like a stone Roman bridge turned on its side. India's Idukki Dam works this way. It stands about 169 meters tall, and it curves both from side to side and from top to bottom. Engineers call that double curvature. Hoover Dam mixes both ideas: an arch, with the massive weight of a gravity dam. Now fill the chamber to one hundred percent. This time, the wall barely moves."
   },
   {
    "n": 8,
    "title": "Where the Force Goes",
-   "text": "Why does a curve change so much? Follow the force. When water presses on the curved face, the arch cannot easily bend, because both ends are braced against rock. Instead, it passes most of the load sideways, along the curve, and into the canyon walls. Engineers call these the abutments. Some of the load still travels down into the foundation, mostly near the base. So an arch dam is only as strong as the rock that holds it. In 1959, the Malpasset Dam in France collapsed when the rock on its left side gave way. That is why engineers test the rock before they trust the arch."
+   "text": "Why does a curve change so much? Follow the force. When water presses on the curved face, the arch cannot easily bend, because both ends are braced against rock. Instead, it passes most of the load sideways, along the curve, and into the canyon walls. Engineers call these the abutments. In our test chamber, two titanium clamps play that part. Some of the load still travels down into the foundation, mostly near the base. So an arch dam is only as strong as the rock that holds it. In 1959, the Malpasset Dam in France collapsed when the rock on its left side gave way. That is why engineers test the rock before they trust the arch."
   },
   {
    "n": 9,

@@ -1,10 +1,10 @@
 1
-00:00:00,123 --> 00:00:04,065
+00:00:00,123 --> 00:00:04,066
 Imagine holding back a lake of
 thirty billion tons of water
 
 2
-00:00:04,085 --> 00:00:06,184
+00:00:04,086 --> 00:00:06,184
 with nothing more than concrete.
 
 3
@@ -27,589 +27,598 @@ Yet curve that same concrete
 upstream into an arch,
 
 7
-00:00:19,181 --> 00:00:21,319
+00:00:19,181 --> 00:00:21,313
 and it can stand for generations.
 
 8
-00:00:21,339 --> 00:00:25,094
-Let's run a 3D stress test
-on three dam designs,
+00:00:21,333 --> 00:00:25,826
+Let's run a 3D hydraulic stress
+test on three dam designs,
 
 9
-00:00:25,114 --> 00:00:29,969
-to see why thin flat walls fail, and
-how geometry turns crushing water
+00:00:25,846 --> 00:00:30,688
+inside a precision test chamber,
+to see why thin flat walls fail,
 
 10
-00:00:29,989 --> 00:00:31,814
-pressure into strength.
+00:00:30,708 --> 00:00:35,033
+and how geometry turns crushing
+water pressure into strength.
 
 11
-00:00:31,911 --> 00:00:35,303
+00:00:35,078 --> 00:00:38,470
 First, meet the invisible
 enemy every dam fights:
 
 12
-00:00:35,323 --> 00:00:36,898
+00:00:38,490 --> 00:00:40,065
 hydrostatic pressure.
 
 13
-00:00:36,918 --> 00:00:39,323
+00:00:40,085 --> 00:00:42,490
 A pile of bricks presses mostly downward.
 
 14
-00:00:39,343 --> 00:00:42,036
+00:00:42,510 --> 00:00:45,203
 Water pushes equally in every direction,
 
 15
-00:00:42,056 --> 00:00:43,970
+00:00:45,223 --> 00:00:47,137
 and harder the deeper you go.
 
 16
-00:00:43,990 --> 00:00:48,144
+00:00:47,157 --> 00:00:51,311
 Every ten meters down adds about
 one more atmosphere of pressure.
 
 17
-00:00:48,164 --> 00:00:51,957
+00:00:51,331 --> 00:00:55,124
 Stack those pushes from top to
 bottom and you get a triangle:
 
 18
-00:00:51,977 --> 00:00:55,420
+00:00:55,144 --> 00:00:58,587
 almost nothing at the surface,
 and the most at the base.
 
 19
-00:00:55,440 --> 00:00:58,620
+00:00:58,607 --> 00:01:01,787
 That triangle tries to
 slide the dam downstream,
 
 20
-00:00:58,640 --> 00:00:59,945
+00:01:01,807 --> 00:01:03,112
 and to tip it over.
 
 21
-00:00:59,965 --> 00:01:04,145
+00:01:03,132 --> 00:01:07,312
 And here is the surprise: it
 depends on how deep the water is,
 
 22
-00:01:04,165 --> 00:01:07,190
+00:01:07,332 --> 00:01:10,357
 not on how far the lake
 stretches behind it.
 
 23
-00:01:07,338 --> 00:01:11,018
+00:01:10,507 --> 00:01:14,300
 Now for design number one:
 a thin, flat concrete wall,
 
 24
-00:01:11,038 --> 00:01:12,631
-spanning a steep canyon.
+00:01:14,320 --> 00:01:15,899
+spanning our test chamber.
 
 25
-00:01:12,651 --> 00:01:15,631
-It is held at both sides
-and along the bottom,
+00:01:15,919 --> 00:01:18,824
+It is held by a rigid clamp on each side,
 
 26
-00:01:15,651 --> 00:01:19,473
+00:01:18,844 --> 00:01:22,374
+and fixed along the bottom,
 and everything in between has
-to carry the load by bending.
 
 27
-00:01:19,493 --> 00:01:21,172
-Watch our reservoir rise.
+00:01:22,394 --> 00:01:24,425
+to carry the load by bending.
 
 28
-00:01:21,192 --> 00:01:23,867
+00:01:24,445 --> 00:01:25,836
+Watch the chamber fill.
+
+29
+00:01:25,856 --> 00:01:28,530
 At a quarter full, the
 wall barely notices.
 
-29
-00:01:23,887 --> 00:01:26,315
+30
+00:01:28,550 --> 00:01:30,979
 But the load grows with
 the square of the depth.
 
-30
-00:01:26,335 --> 00:01:31,028
+31
+00:01:30,999 --> 00:01:35,691
 Double the depth, and the total push on
 every meter of wall becomes four times
 
-31
-00:01:31,048 --> 00:01:31,790
+32
+00:01:35,711 --> 00:01:36,454
 larger.
 
-32
-00:01:31,810 --> 00:01:36,290
+33
+00:01:36,474 --> 00:01:40,954
 At sixty percent, the middle of the
 wall is already bowing downstream,
 
-33
-00:01:36,310 --> 00:01:38,785
+34
+00:01:40,974 --> 00:01:43,449
 and the first warning colors appear.
 
-34
-00:01:38,913 --> 00:01:40,806
+35
+00:01:43,580 --> 00:01:45,473
 Look closely at what bending does.
 
-35
-00:01:40,826 --> 00:01:43,454
+36
+00:01:45,493 --> 00:01:48,121
 The face touching the water
 gets squeezed together.
 
-36
-00:01:43,474 --> 00:01:44,789
+37
+00:01:48,141 --> 00:01:49,456
 That is compression.
 
-37
-00:01:44,809 --> 00:01:47,408
+38
+00:01:49,476 --> 00:01:52,075
 The dry face, downstream,
 gets pulled apart.
 
-38
-00:01:47,428 --> 00:01:48,629
+39
+00:01:52,095 --> 00:01:53,296
 That is tension.
 
-39
-00:01:48,649 --> 00:01:53,586
+40
+00:01:53,316 --> 00:01:58,253
 Concrete is superb when squeezed, but
 roughly ten times weaker when stretched.
 
-40
-00:01:53,606 --> 00:01:58,285
+41
+00:01:58,273 --> 00:02:02,952
 So as the water nears the top, the
 stretched side passes its limit first.
 
-41
-00:01:58,305 --> 00:02:00,722
+42
+00:02:02,972 --> 00:02:05,389
 In our model, a crack opens in the middle,
 
-42
-00:02:00,742 --> 00:02:03,772
+43
+00:02:05,409 --> 00:02:08,439
 where the wall bends
 most, and then it runs.
 
-43
-00:02:03,792 --> 00:02:06,847
+44
+00:02:08,459 --> 00:02:11,514
 Each crack leaves less
 concrete to carry the load,
 
-44
-00:02:06,867 --> 00:02:08,769
+45
+00:02:11,534 --> 00:02:13,436
 so the next one comes faster.
 
-45
-00:02:08,789 --> 00:02:10,564
+46
+00:02:13,456 --> 00:02:15,231
 The thin flat wall breaks.
 
-46
-00:02:10,798 --> 00:02:13,903
+47
+00:02:15,465 --> 00:02:18,570
 Engineers solve this in
 two very different ways,
 
-47
-00:02:13,923 --> 00:02:15,919
+48
+00:02:18,590 --> 00:02:20,586
 and the valley often decides.
 
-48
-00:02:15,939 --> 00:02:20,238
+49
+00:02:20,606 --> 00:02:24,905
 In a wide valley, there are no rock
 walls close enough to push against.
 
-49
-00:02:20,258 --> 00:02:23,692
+50
+00:02:24,925 --> 00:02:28,359
 So builders use design
 number two: the gravity dam.
 
-50
-00:02:23,712 --> 00:02:25,266
+51
+00:02:28,379 --> 00:02:29,933
 It wins with sheer weight.
 
-51
-00:02:25,286 --> 00:02:28,542
+52
+00:02:29,953 --> 00:02:33,209
 In cross-section it is
 close to a right triangle:
 
-52
-00:02:28,562 --> 00:02:31,166
+53
+00:02:33,229 --> 00:02:35,833
 narrow at the top, and
 very wide at the base,
 
-53
-00:02:31,186 --> 00:02:33,964
+54
+00:02:35,853 --> 00:02:38,631
 because that is where the
 water pushes hardest.
 
-54
-00:02:33,984 --> 00:02:37,942
+55
+00:02:38,651 --> 00:02:42,609
 Every cubic meter of concrete
 weighs about 2.4 tons.
 
-55
-00:02:37,962 --> 00:02:40,317
+56
+00:02:42,629 --> 00:02:44,984
 That weight presses the dam onto the rock,
 
-56
-00:02:40,337 --> 00:02:42,262
+57
+00:02:45,004 --> 00:02:46,929
 and friction grips it there.
 
-57
-00:02:42,397 --> 00:02:44,542
+58
+00:02:47,064 --> 00:02:49,209
 Two forces now meet inside the dam.
 
-58
-00:02:44,562 --> 00:02:46,206
+59
+00:02:49,229 --> 00:02:50,873
 The water pushes sideways.
 
-59
-00:02:46,226 --> 00:02:47,886
+60
+00:02:50,893 --> 00:02:52,553
 The weight pushes straight down.
 
-60
-00:02:47,906 --> 00:02:50,736
+61
+00:02:52,573 --> 00:02:55,403
 Add them together, and you
 get one slanted force,
 
-61
-00:02:50,756 --> 00:02:52,015
+62
+00:02:55,423 --> 00:02:56,682
 called the resultant.
 
-62
-00:02:52,035 --> 00:02:53,964
+63
+00:02:56,702 --> 00:02:58,631
 Where it lands decides everything.
 
-63
-00:02:53,984 --> 00:02:56,714
+64
+00:02:58,651 --> 00:03:01,381
 If it lands inside the
 middle third of the base,
 
-64
-00:02:56,734 --> 00:02:58,976
+65
+00:03:01,401 --> 00:03:03,643
 the whole base stays in compression.
 
-65
-00:02:58,996 --> 00:03:02,226
+66
+00:03:03,663 --> 00:03:06,893
 If it drifts too far
 downstream, the upstream edge,
 
-66
-00:03:02,246 --> 00:03:04,285
+67
+00:03:06,913 --> 00:03:08,952
 called the heel, can crack open.
 
-67
-00:03:04,305 --> 00:03:08,873
+68
+00:03:08,972 --> 00:03:13,540
 So designers shape the triangle to
 keep the resultant in the safe zone,
 
-68
-00:03:08,893 --> 00:03:11,091
+69
+00:03:13,560 --> 00:03:15,758
 even when the reservoir is full.
 
-69
-00:03:11,111 --> 00:03:13,991
+70
+00:03:15,778 --> 00:03:18,658
 The price is concrete:
 millions of tons of it,
 
-70
-00:03:14,011 --> 00:03:15,711
+71
+00:03:18,678 --> 00:03:20,378
 in the largest dams.
 
-71
-00:03:15,887 --> 00:03:19,280
+72
+00:03:20,554 --> 00:03:23,946
 But in a narrow, steep gorge,
 there is a far lighter answer.
 
-72
-00:03:19,300 --> 00:03:21,905
+73
+00:03:23,966 --> 00:03:26,572
 Design number three: the curved arch dam.
 
-73
-00:03:21,925 --> 00:03:25,893
+74
+00:03:26,592 --> 00:03:30,560
 Take a fairly thin concrete
 wall and curve it upstream,
 
-74
-00:03:25,913 --> 00:03:29,827
+75
+00:03:30,580 --> 00:03:34,494
 toward the water, like a stone
 Roman bridge turned on its side.
 
-75
-00:03:29,847 --> 00:03:31,952
+76
+00:03:34,514 --> 00:03:36,619
 India's Idukki Dam works this way.
 
-76
-00:03:31,972 --> 00:03:37,077
+77
+00:03:36,639 --> 00:03:41,744
 It stands about 169 meters tall,
 and it curves both from side
 
-77
-00:03:37,097 --> 00:03:39,298
+78
+00:03:41,764 --> 00:03:43,969
 to side and from top to bottom.
 
-78
-00:03:39,318 --> 00:03:41,548
+79
+00:03:43,989 --> 00:03:46,218
 Engineers call that double curvature.
 
-79
-00:03:41,568 --> 00:03:44,598
+80
+00:03:46,238 --> 00:03:49,268
 Hoover Dam mixes both ideas: an arch,
 
-80
-00:03:44,618 --> 00:03:46,975
+81
+00:03:49,288 --> 00:03:51,646
 with the massive weight of a gravity dam.
 
-81
-00:03:46,995 --> 00:03:49,719
-Now fill the reservoir
-to one hundred percent.
-
 82
-00:03:49,739 --> 00:03:51,814
-This time, the wall barely moves.
+00:03:51,666 --> 00:03:54,189
+Now fill the chamber to
+one hundred percent.
 
 83
-00:03:52,024 --> 00:03:53,794
-Why does a curve change so much?
+00:03:54,209 --> 00:03:56,284
+This time, the wall barely moves.
 
 84
-00:03:53,814 --> 00:03:54,964
-Follow the force.
+00:03:56,491 --> 00:03:58,265
+Why does a curve change so much?
 
 85
-00:03:54,984 --> 00:03:57,289
-When water presses on the curved face,
+00:03:58,285 --> 00:03:59,435
+Follow the force.
 
 86
-00:03:57,309 --> 00:04:02,183
+00:03:59,455 --> 00:04:01,760
+When water presses on the curved face,
+
+87
+00:04:01,780 --> 00:04:06,653
 the arch cannot easily bend, because
 both ends are braced against rock.
 
-87
-00:04:02,203 --> 00:04:05,108
+88
+00:04:06,673 --> 00:04:09,578
 Instead, it passes most
 of the load sideways,
 
-88
-00:04:05,128 --> 00:04:07,925
+89
+00:04:09,598 --> 00:04:12,395
 along the curve, and
 into the canyon walls.
 
-89
-00:04:07,945 --> 00:04:10,049
+90
+00:04:12,415 --> 00:04:14,485
 Engineers call these the abutments.
 
-90
-00:04:10,069 --> 00:04:13,462
+91
+00:04:14,505 --> 00:04:18,043
+In our test chamber, two
+titanium clamps play that part.
+
+92
+00:04:18,063 --> 00:04:21,456
 Some of the load still travels
 down into the foundation,
 
-91
-00:04:13,482 --> 00:04:15,033
+93
+00:04:21,476 --> 00:04:23,027
 mostly near the base.
 
-92
-00:04:15,053 --> 00:04:18,491
+94
+00:04:23,047 --> 00:04:26,485
 So an arch dam is only as strong
 as the rock that holds it.
 
-93
-00:04:18,511 --> 00:04:24,166
+95
+00:04:26,505 --> 00:04:32,160
 In 1959, the Malpasset Dam in France
 collapsed when the rock on its left side
 
-94
-00:04:24,186 --> 00:04:25,153
+96
+00:04:32,180 --> 00:04:33,145
 gave way.
 
-95
-00:04:25,173 --> 00:04:28,948
+97
+00:04:33,165 --> 00:04:36,940
 That is why engineers test the
 rock before they trust the arch.
 
-96
-00:04:29,180 --> 00:04:31,183
+98
+00:04:37,146 --> 00:04:39,149
 Now zoom in to the concrete itself.
 
-97
-00:04:31,203 --> 00:04:33,496
+99
+00:04:39,169 --> 00:04:41,462
 A big arch is not poured in one piece.
 
-98
-00:04:33,516 --> 00:04:36,458
+100
+00:04:41,482 --> 00:04:44,424
 It is built as tall blocks,
 with joints between them.
 
-99
-00:04:36,478 --> 00:04:40,241
+101
+00:04:44,444 --> 00:04:48,207
 As the concrete cools, it shrinks,
 and the joints open slightly.
 
-100
-00:04:40,261 --> 00:04:43,466
+102
+00:04:48,227 --> 00:04:51,432
 Engineers then pump in
 grout, a runny cement mix,
 
-101
-00:04:43,486 --> 00:04:44,695
+103
+00:04:51,452 --> 00:04:52,661
 to fill the gaps.
 
-102
-00:04:44,715 --> 00:04:49,571
+104
+00:04:52,681 --> 00:04:57,537
 Once the lake rises, the water's own pressure
 squeezes the blocks tighter together.
 
-103
-00:04:49,591 --> 00:04:53,235
+105
+00:04:57,557 --> 00:05:01,201
 The same push that cracked the
 flat wall now holds this one shut.
 
-104
-00:04:53,255 --> 00:04:55,160
+106
+00:05:01,221 --> 00:05:03,126
 The concrete is doing what it does best:
 
-105
-00:04:55,180 --> 00:04:56,605
+107
+00:05:03,146 --> 00:05:04,571
 being squeezed.
 
-106
-00:04:56,785 --> 00:04:59,889
+108
+00:05:04,752 --> 00:05:07,856
 There is one more enemy,
 and it hides underground.
 
-107
-00:04:59,909 --> 00:05:02,764
+109
+00:05:07,876 --> 00:05:10,731
 Water seeps into cracks in
 the rock below the dam,
 
-108
-00:05:02,784 --> 00:05:04,031
+110
+00:05:10,751 --> 00:05:11,998
 and pushes upward.
 
-109
-00:05:04,051 --> 00:05:07,649
+111
+00:05:12,018 --> 00:05:15,616
 This is called uplift, and it
 cancels part of the dam's weight.
 
-110
-00:05:07,669 --> 00:05:10,103
+112
+00:05:15,636 --> 00:05:18,070
 For a gravity dam, that can be dangerous.
 
-111
-00:05:10,123 --> 00:05:12,354
+113
+00:05:18,090 --> 00:05:20,321
 So engineers fight back in two steps.
 
-112
-00:05:12,374 --> 00:05:16,129
+114
+00:05:20,341 --> 00:05:24,096
 First, they drill a line of deep
 holes near the upstream side,
 
-113
-00:05:16,149 --> 00:05:17,708
+115
+00:05:24,116 --> 00:05:25,675
 and fill them with grout.
 
-114
-00:05:17,728 --> 00:05:20,649
+116
+00:05:25,695 --> 00:05:28,616
 This is the grout curtain,
 and it slows the seepage.
 
-115
-00:05:20,669 --> 00:05:22,875
+117
+00:05:28,636 --> 00:05:30,842
 Then, just behind it, they drill drains.
 
-116
-00:05:22,895 --> 00:05:26,925
+118
+00:05:30,862 --> 00:05:34,892
 These let the remaining water
 escape into tunnels inside the dam,
 
-117
-00:05:26,945 --> 00:05:28,715
+119
+00:05:34,912 --> 00:05:36,682
 called drainage galleries.
 
-118
-00:05:28,735 --> 00:05:33,810
+120
+00:05:36,702 --> 00:05:41,777
 Uplift never disappears, but it drops
 to a level the dam can safely carry.
 
-119
-00:05:33,945 --> 00:05:35,869
+121
+00:05:41,912 --> 00:05:43,836
 Now put all three side by side.
 
-120
-00:05:35,889 --> 00:05:40,447
+122
+00:05:43,856 --> 00:05:48,414
 The thin flat wall has to bend, and
 plain concrete is bad at bending.
 
-121
-00:05:40,467 --> 00:05:41,411
+123
+00:05:48,434 --> 00:05:49,378
 It fails.
 
-122
-00:05:41,431 --> 00:05:44,437
+124
+00:05:49,398 --> 00:05:52,404
 The gravity dam stays put
 because it is so heavy.
 
-123
-00:05:44,457 --> 00:05:48,232
+125
+00:05:52,424 --> 00:05:56,199
 It suits wide valleys, as long as
 there is sound rock beneath it.
 
-124
-00:05:48,252 --> 00:05:50,653
+126
+00:05:56,219 --> 00:05:58,620
 The arch dam hands its load to the canyon.
 
-125
-00:05:50,673 --> 00:05:55,673
+127
+00:05:58,640 --> 00:06:03,640
 It uses far less concrete, but it needs
 a narrow gorge and very strong rock.
 
-126
-00:05:55,693 --> 00:05:56,687
+128
+00:06:03,660 --> 00:06:04,654
 Same water.
 
-127
-00:05:56,707 --> 00:05:57,781
+129
+00:06:04,674 --> 00:06:05,748
 Same material.
 
-128
-00:05:57,801 --> 00:05:59,601
+130
+00:06:05,768 --> 00:06:07,568
 Three very different results.
 
-129
-00:05:59,851 --> 00:06:02,431
+131
+00:06:07,818 --> 00:06:10,398
 From a simple triangle of water pressure,
 
-130
-00:06:02,451 --> 00:06:05,643
+132
+00:06:10,418 --> 00:06:13,610
 to a curve that turns that
 pressure into strength,
 
-131
-00:06:05,663 --> 00:06:08,806
+133
+00:06:13,630 --> 00:06:16,773
 every great dam is a 3D geometry puzzle,
 
-132
-00:06:08,826 --> 00:06:10,965
+134
+00:06:16,793 --> 00:06:18,932
 built in concrete and stone.
 
-133
-00:06:10,985 --> 00:06:12,819
+135
+00:06:18,952 --> 00:06:20,786
 The water never stops pushing.
 
-134
-00:06:12,839 --> 00:06:15,269
+136
+00:06:20,806 --> 00:06:23,236
 It pushes every second of every day,
 
-135
-00:06:15,289 --> 00:06:17,317
+137
+00:06:23,256 --> 00:06:25,284
 for as long as the lake is there.
 
-136
-00:06:17,337 --> 00:06:20,265
+138
+00:06:25,304 --> 00:06:28,232
 The arch does not beat that
 force by being thicker.
 
-137
-00:06:20,285 --> 00:06:22,235
+139
+00:06:28,252 --> 00:06:30,202
 It gives the force somewhere to go.
