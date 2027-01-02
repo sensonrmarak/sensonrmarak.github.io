@@ -1,3 +1,5 @@
+import { JetThumbnail } from "./jet/Thumbnail";
+import { TOTAL as JT_TOTAL, JetFilm, JetSound, JetType } from "./jet/Video";
 import { TOTAL as TR_TOTAL, TriesteFilm, TriesteSound, TriesteType } from "./trieste/Video";
 import { SeasonsThumbnail } from "./seasons/Thumbnail";
 import { TriesteThumbnail } from "./trieste/Thumbnail";
@@ -117,6 +119,10 @@ export const RemotionRoot = () => (
   <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
     <Composition id="MeghalayaKinetic-Thumbnail" component={MeghalayaThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Punch-Thumbnail" component={PunchThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="JetEngine3D" component={JetFilm} durationInFrames={JT_TOTAL} fps={60} width={1920} height={1080} />
+    <Composition id="Jet3D-Type" component={JetType} durationInFrames={JT_TOTAL} fps={60} width={1920} height={1080} />
+    <Composition id="Jet3D-Thumbnail" component={JetThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="Jet3D-Sound" component={JetSound} durationInFrames={JT_TOTAL} fps={60} width={320} height={180} />
     <Composition id="TriesteCrushDepth3D" component={TriesteFilm} durationInFrames={TR_TOTAL} fps={60} width={1920} height={1080} />
     <Composition id="Trieste3D-Type" component={TriesteType} durationInFrames={TR_TOTAL} fps={60} width={1920} height={1080} />
     <Composition id="Trieste3D-Thumbnail" component={TriesteThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />

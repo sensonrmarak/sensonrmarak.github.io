@@ -1,0 +1,532 @@
+1
+00:00:00,133 --> 00:00:03,075
+Inside a modern commercial jet engine,
+
+2
+00:00:03,095 --> 00:00:07,800
+gas temperatures can roar
+past 1,700 degrees Celsius,
+
+3
+00:00:07,820 --> 00:00:12,358
+hotter than the melting point of the
+very metal blades spinning inside it.
+
+4
+00:00:12,378 --> 00:00:16,633
+Logically, those turbine blades should
+liquefy and tear the engine apart
+
+5
+00:00:16,653 --> 00:00:18,572
+within seconds of takeoff.
+
+6
+00:00:18,592 --> 00:00:22,797
+Yet a single jet engine can run
+for tens of thousands of hours,
+
+7
+00:00:22,817 --> 00:00:25,536
+with regular inspections along the way.
+
+8
+00:00:25,556 --> 00:00:31,831
+Here is the 3D aerospace engineering that
+keeps solid metal alive inside a furnace.
+
+9
+00:00:31,968 --> 00:00:35,661
+Every high-bypass turbofan
+operates on a four-step cycle:
+
+10
+00:00:35,681 --> 00:00:38,199
+suck, squeeze, bang, and blow.
+
+11
+00:00:38,219 --> 00:00:39,645
+The fan draws air in.
+
+12
+00:00:39,665 --> 00:00:41,290
+The compressor squeezes it.
+
+13
+00:00:41,310 --> 00:00:45,377
+In the combustion chamber, burning
+fuel turns it into a roaring stream
+
+14
+00:00:45,397 --> 00:00:46,567
+of hot gas.
+
+15
+00:00:46,587 --> 00:00:50,020
+Then that gas rushes out through
+the turbine and the exhaust.
+
+16
+00:00:50,040 --> 00:00:54,163
+In a car engine, those four steps
+take turns inside each cylinder.
+
+17
+00:00:54,183 --> 00:00:56,488
+In a jet engine, they all happen at once,
+
+18
+00:00:56,508 --> 00:00:59,108
+in one long line, without a pause.
+
+19
+00:00:59,255 --> 00:01:01,785
+At the front, a massive spinning fan,
+
+20
+00:01:01,805 --> 00:01:04,672
+with blades of titanium or carbon fiber,
+
+21
+00:01:04,692 --> 00:01:09,670
+pulls in over a ton of air every
+single second on the largest engines.
+
+22
+00:01:09,690 --> 00:01:15,395
+Roughly 85 to 90 percent of that air
+bypasses the engine core completely,
+
+23
+00:01:15,415 --> 00:01:19,129
+providing most of the jet's
+quiet, fuel-efficient thrust.
+
+24
+00:01:19,149 --> 00:01:24,225
+Pushing a lot of air gently takes less
+fuel than pushing a little air violently.
+
+25
+00:01:24,245 --> 00:01:27,175
+But something has to
+turn that enormous fan,
+
+26
+00:01:27,195 --> 00:01:31,270
+and that job falls to the small,
+fierce core in the middle.
+
+27
+00:01:31,346 --> 00:01:34,738
+The remaining 10 to 15
+percent enters the core,
+
+28
+00:01:34,758 --> 00:01:38,376
+passing through row after
+row of compressor blades.
+
+29
+00:01:38,396 --> 00:01:43,010
+Spinning rows push the air back, and fixed
+rows straighten it for the next push.
+
+30
+00:01:43,030 --> 00:01:45,585
+With every stage the air gets denser,
+
+31
+00:01:45,605 --> 00:01:48,535
+so the passage narrows
+and the blades shrink,
+
+32
+00:01:48,555 --> 00:01:50,948
+until some are shorter than your finger.
+
+33
+00:01:50,968 --> 00:01:56,326
+Many modern engines squeeze the air to more
+than forty times its original pressure.
+
+34
+00:01:56,346 --> 00:02:00,426
+Squeezing alone heats it
+past 600 degrees Celsius,
+
+35
+00:02:00,446 --> 00:02:03,896
+before a single drop of
+fuel is even burned.
+
+36
+00:02:04,052 --> 00:02:08,694
+Next, that super-compressed air enters
+the annular combustion chamber,
+
+37
+00:02:08,714 --> 00:02:12,373
+a ring-shaped furnace wrapped
+around the engine's shaft.
+
+38
+00:02:12,393 --> 00:02:16,573
+Fuel nozzles inject a fine
+mist of atomized kerosene,
+
+39
+00:02:16,593 --> 00:02:19,376
+which burns as one continuous flame.
+
+40
+00:02:19,396 --> 00:02:22,559
+At its heart, that flame
+can pass 2,000 degrees.
+
+41
+00:02:22,579 --> 00:02:26,775
+Even the chamber's own walls need
+a film of cooler air to survive.
+
+42
+00:02:26,795 --> 00:02:31,525
+More air is then mixed in, and the gas
+that leaves for the turbine can still
+
+43
+00:02:31,545 --> 00:02:34,945
+exceed 1,700 degrees Celsius.
+
+44
+00:02:35,077 --> 00:02:38,457
+Directly downstream sits
+the high-pressure turbine,
+
+45
+00:02:38,477 --> 00:02:42,957
+spinning at over ten thousand
+revolutions per minute in many engines,
+
+46
+00:02:42,977 --> 00:02:47,831
+and taking energy from that blazing gas
+to drive the high-pressure compressor.
+
+47
+00:02:47,851 --> 00:02:50,567
+A separate turbine behind
+it drives the fan.
+
+48
+00:02:50,587 --> 00:02:54,517
+Each of these small blades can
+extract hundreds of horsepower,
+
+49
+00:02:54,537 --> 00:02:57,951
+while the spin pulls on it
+with a force of many tons.
+
+50
+00:02:57,971 --> 00:03:02,701
+And here lies one of aerospace
+engineering's greatest paradoxes:
+
+51
+00:03:02,721 --> 00:03:07,401
+the nickel-based superalloys used to
+cast these blades begin melting around
+
+52
+00:03:07,421 --> 00:03:13,876
+1,350 degrees Celsius, about 350
+degrees cooler than the gas slamming
+
+53
+00:03:13,896 --> 00:03:15,048
+into them.
+
+54
+00:03:15,068 --> 00:03:19,799
+To survive that inferno, engineers
+rely on three layers of defense.
+
+55
+00:03:19,819 --> 00:03:21,729
+The first is the metal itself.
+
+56
+00:03:21,749 --> 00:03:24,634
+Ordinary metal is a
+patchwork of tiny grains.
+
+57
+00:03:24,654 --> 00:03:27,259
+Under extreme heat and constant pull,
+
+58
+00:03:27,279 --> 00:03:29,809
+the boundaries between
+those grains weaken,
+
+59
+00:03:29,829 --> 00:03:31,767
+and the metal slowly stretches.
+
+60
+00:03:31,787 --> 00:03:33,380
+Engineers call it creep.
+
+61
+00:03:33,400 --> 00:03:37,630
+So instead, factories grow each
+turbine blade as a single,
+
+62
+00:03:37,650 --> 00:03:41,854
+continuous metal crystal, with
+no grain boundaries at all.
+
+63
+00:03:41,874 --> 00:03:44,743
+Molten alloy is lowered
+slowly out of a furnace.
+
+64
+00:03:44,763 --> 00:03:48,718
+At the bottom, a narrow spiral
+lets just one crystal through,
+
+65
+00:03:48,738 --> 00:03:52,188
+and that crystal grows to
+fill the entire blade.
+
+66
+00:03:52,347 --> 00:03:57,202
+Second, the outside of each blade is
+coated in a ceramic thermal barrier made
+
+67
+00:03:57,222 --> 00:04:02,348
+of yttria-stabilized zirconia, just
+a fraction of a millimeter thick.
+
+68
+00:04:02,368 --> 00:04:04,798
+It acts like a miniature heat shield,
+
+69
+00:04:04,818 --> 00:04:06,915
+but it does not reflect the heat away.
+
+70
+00:04:06,935 --> 00:04:08,028
+It insulates.
+
+71
+00:04:08,048 --> 00:04:12,578
+Heat crawls through this ceramic so
+slowly that the metal underneath can stay
+
+72
+00:04:12,598 --> 00:04:14,926
+100 degrees cooler or more.
+
+73
+00:04:14,946 --> 00:04:20,059
+And the ceramic itself does not
+melt until about 2,700 degrees.
+
+74
+00:04:20,079 --> 00:04:23,934
+Under a microscope, it looks
+like a forest of tiny columns,
+
+75
+00:04:23,954 --> 00:04:28,554
+with gaps that let it flex as the
+metal below swells and shrinks.
+
+76
+00:04:28,713 --> 00:04:32,193
+Third, and most ingenious,
+each blade is hollow,
+
+77
+00:04:32,213 --> 00:04:36,080
+and it is fed with compressed air
+piped directly from the compressor,
+
+78
+00:04:36,100 --> 00:04:37,649
+bypassing the fire.
+
+79
+00:04:37,669 --> 00:04:40,960
+That air is already hot,
+around 600 degrees.
+
+80
+00:04:40,980 --> 00:04:44,954
+But next to the burning gas, it is
+about a thousand degrees cooler.
+
+81
+00:04:44,974 --> 00:04:48,617
+It enters through the root of the
+blade and snakes through intricate
+
+82
+00:04:48,637 --> 00:04:51,992
+serpentine channels,
+up, down, and up again,
+
+83
+00:04:52,012 --> 00:04:54,363
+carrying heat away from the walls.
+
+84
+00:04:54,383 --> 00:04:57,577
+Small ribs stir the air, so
+it picks up even more heat.
+
+85
+00:04:57,597 --> 00:04:59,159
+This cooling is not free.
+
+86
+00:04:59,179 --> 00:05:02,079
+It can use around a fifth
+of the air in the core.
+
+87
+00:05:02,313 --> 00:05:06,281
+Then that air blasts outward
+through hundreds of tiny holes,
+
+88
+00:05:06,301 --> 00:05:08,756
+most of them less than a millimeter wide,
+
+89
+00:05:08,776 --> 00:05:11,594
+drilled by laser or electric spark.
+
+90
+00:05:11,614 --> 00:05:14,906
+The holes are angled, so instead
+of shooting straight out
+
+91
+00:05:14,926 --> 00:05:19,944
+into the fire, the air bends over and
+hugs the metal surface like an invisible
+
+92
+00:05:19,964 --> 00:05:21,369
+protective blanket.
+
+93
+00:05:21,389 --> 00:05:23,450
+This technique is called film cooling.
+
+94
+00:05:23,470 --> 00:05:26,843
+The film is thin, and the hot
+gas keeps tearing it away.
+
+95
+00:05:26,863 --> 00:05:29,856
+So row after row of holes renews it,
+
+96
+00:05:29,876 --> 00:05:35,038
+keeping the worst of that 1,700-degree
+gas off the crystal beneath.
+
+97
+00:05:35,153 --> 00:05:37,882
+Put all three together, and
+follow the heat inward.
+
+98
+00:05:37,902 --> 00:05:41,463
+Outside, the gas is at
+about 1,700 degrees.
+
+99
+00:05:41,483 --> 00:05:46,450
+Beneath the film of cooler air, the
+ceramic surface sits near 1,100.
+
+100
+00:05:46,470 --> 00:05:49,550
+Then, across a coating
+thinner than a credit card,
+
+101
+00:05:49,570 --> 00:05:54,401
+the temperature drops again, to
+roughly 950 degrees in the metal.
+
+102
+00:05:54,421 --> 00:05:57,183
+The exact numbers vary
+from engine to engine.
+
+103
+00:05:57,203 --> 00:05:58,795
+But the result is the same.
+
+104
+00:05:58,815 --> 00:06:03,765
+The blade glows, yet it stays hundreds
+of degrees below its melting point.
+
+105
+00:06:03,912 --> 00:06:08,130
+That margin matters, because hotter
+gas means more work from every drop
+
+106
+00:06:08,150 --> 00:06:08,958
+of fuel.
+
+107
+00:06:08,978 --> 00:06:13,847
+Take away the cooling, and the blades would
+soften and fail long before they melted.
+
+108
+00:06:13,867 --> 00:06:16,334
+Together, single-crystal metallurgy,
+
+109
+00:06:16,354 --> 00:06:20,697
+ceramic armor, and thin blankets
+of air allow modern jet engines
+
+110
+00:06:20,717 --> 00:06:25,947
+to run hotter, burn less fuel, and carry
+millions of passengers safely across
+
+111
+00:06:25,967 --> 00:06:28,137
+the globe every single day.
+
+112
+00:06:28,157 --> 00:06:31,462
+So the next time you hear
+an engine roar at takeoff,
+
+113
+00:06:31,482 --> 00:06:33,787
+remember what is spinning inside it:
+
+114
+00:06:33,807 --> 00:06:37,007
+solid metal, in a fire
+hot enough to melt it.
