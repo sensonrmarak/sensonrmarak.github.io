@@ -1,3 +1,5 @@
+import { MoabThumbnail } from "./moab/Thumbnail";
+import { TOTAL as MB_TOTAL, MoabFilm, MoabSound, MoabType } from "./moab/Video";
 import { DamThumbnail } from "./dam/Thumbnail";
 import { TOTAL as DM_TOTAL, DamFilm, DamSound, DamType } from "./dam/Video";
 import { JetThumbnail } from "./jet/Thumbnail";
@@ -121,6 +123,11 @@ export const RemotionRoot = () => (
   <Composition id="WbAePreview" component={WbAePreview} durationInFrames={WB_FRAMES} fps={WB_FPS} width={1920} height={1080} />
     <Composition id="MeghalayaKinetic-Thumbnail" component={MeghalayaThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Punch-Thumbnail" component={PunchThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="MoabAerospace3D" component={MoabFilm} durationInFrames={MB_TOTAL} fps={60} width={1920} height={1080} />
+    <Composition id="Moab3D-Type" component={MoabType} durationInFrames={MB_TOTAL} fps={60} width={1920} height={1080} />
+    <Composition id="Moab3D-Thumbnail" component={MoabThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="Moab3D-Thumbnail-TNT" component={MoabThumbnail} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{ last: "TNT" }} />
+    <Composition id="Moab3D-Sound" component={MoabSound} durationInFrames={MB_TOTAL} fps={60} width={320} height={180} />
     <Composition id="DamStressTest3D" component={DamFilm} durationInFrames={DM_TOTAL} fps={60} width={1920} height={1080} />
     <Composition id="Dam3D-Type" component={DamType} durationInFrames={DM_TOTAL} fps={60} width={1920} height={1080} />
     <Composition id="Dam3D-Thumbnail" component={DamThumbnail} durationInFrames={1} fps={30} width={1280} height={720} />

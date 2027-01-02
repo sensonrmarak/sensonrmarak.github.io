@@ -1,0 +1,604 @@
+1
+00:00:00,101 --> 00:00:01,341
+Nine meters long.
+
+2
+00:00:01,361 --> 00:00:02,909
+About ten metric tons.
+
+3
+00:00:02,929 --> 00:00:09,397
+The GBU-43, better known as MOAB, is one
+of the largest non-nuclear bombs ever
+
+4
+00:00:09,417 --> 00:00:10,862
+used in combat.
+
+5
+00:00:10,882 --> 00:00:13,440
+Many people call it the
+Mother of All Bombs.
+
+6
+00:00:13,460 --> 00:00:15,906
+Yet it is not built to
+dig into the ground.
+
+7
+00:00:15,926 --> 00:00:18,066
+It is built to go off just above it.
+
+8
+00:00:18,086 --> 00:00:20,991
+Let's open it up in 3D, from nose to tail,
+
+9
+00:00:21,011 --> 00:00:22,764
+and follow three questions.
+
+10
+00:00:22,784 --> 00:00:24,603
+How do you drop something this big?
+
+11
+00:00:24,623 --> 00:00:25,773
+How do you steer it?
+
+12
+00:00:25,793 --> 00:00:28,243
+And how does a blast
+wave move through air?
+
+13
+00:00:28,416 --> 00:00:30,221
+The story starts in Vietnam.
+
+14
+00:00:30,241 --> 00:00:33,821
+The BLU-82, nicknamed the Daisy Cutter,
+
+15
+00:00:33,841 --> 00:00:36,809
+was a huge bomb with no guidance at all,
+
+16
+00:00:36,829 --> 00:00:39,946
+used to clear landing
+zones for helicopters.
+
+17
+00:00:39,966 --> 00:00:44,748
+MOAB, tested in Florida in
+2003, was its guided successor.
+
+18
+00:00:44,768 --> 00:00:46,122
+But how do you carry it?
+
+19
+00:00:46,142 --> 00:00:47,900
+Weight is not the real problem.
+
+20
+00:00:47,920 --> 00:00:51,923
+A B-2 bomber can lift a bunker
+buster that is even heavier.
+
+21
+00:00:51,943 --> 00:00:53,318
+The problem is shape.
+
+22
+00:00:53,338 --> 00:00:56,773
+MOAB is longer, wider, and
+awkward for a bomber's bay.
+
+23
+00:00:56,793 --> 00:01:00,493
+So engineers chose a
+cargo plane, the MC-130.
+
+24
+00:01:00,654 --> 00:01:03,959
+Inside the cargo hold, the
+bomb rests on a cradle,
+
+25
+00:01:03,979 --> 00:01:07,234
+and the cradle sits on
+rails lined with rollers.
+
+26
+00:01:07,254 --> 00:01:11,159
+When the ramp opens, a small
+parachute called a drogue is released
+
+27
+00:01:11,179 --> 00:01:13,393
+into the wind behind the aircraft.
+
+28
+00:01:13,413 --> 00:01:15,893
+The air fills it, the line goes tight,
+
+29
+00:01:15,913 --> 00:01:18,435
+and the drogue pulls the
+whole load backward.
+
+30
+00:01:18,455 --> 00:01:20,655
+There is no motor pushing from inside.
+
+31
+00:01:20,675 --> 00:01:22,178
+Moving air does the work.
+
+32
+00:01:22,198 --> 00:01:25,603
+Ten tons roll down the rails,
+over the edge of the ramp,
+
+33
+00:01:25,623 --> 00:01:27,848
+and out into the open sky.
+
+34
+00:01:28,002 --> 00:01:31,843
+Now the cradle has done its job,
+and it has to get out of the way.
+
+35
+00:01:31,863 --> 00:01:34,268
+The restraints let go, one after another,
+
+36
+00:01:34,288 --> 00:01:35,821
+and the bomb drops free.
+
+37
+00:01:35,841 --> 00:01:38,627
+From here, the two parts
+behave very differently.
+
+38
+00:01:38,647 --> 00:01:41,852
+The empty cradle is light, and
+it hangs under a parachute,
+
+39
+00:01:41,872 --> 00:01:43,728
+so it slows down quickly.
+
+40
+00:01:43,748 --> 00:01:47,761
+The bomb is heavy and smooth, so
+the air barely slows it at first.
+
+41
+00:01:47,781 --> 00:01:51,144
+The nose tips down, and the
+gap grows with every second.
+
+42
+00:01:51,164 --> 00:01:54,319
+What was cargo a moment ago
+is now a guided weapon,
+
+43
+00:01:54,339 --> 00:01:56,339
+with no engine at all.
+
+44
+00:01:56,510 --> 00:01:57,624
+Look at the tail.
+
+45
+00:01:57,644 --> 00:01:59,421
+These are not ordinary fins.
+
+46
+00:01:59,441 --> 00:02:03,446
+They are grid fins: metal frames
+filled with thin crossing walls,
+
+47
+00:02:03,466 --> 00:02:04,472
+like a waffle.
+
+48
+00:02:04,492 --> 00:02:08,028
+Folded, they lie flat along the
+body and take up less room.
+
+49
+00:02:08,048 --> 00:02:10,628
+Once the bomb is clear, the locks release,
+
+50
+00:02:10,648 --> 00:02:13,000
+and all four swing out into the wind.
+
+51
+00:02:13,020 --> 00:02:14,735
+Now each fin can turn a little.
+
+52
+00:02:14,755 --> 00:02:17,709
+Turn them one way, and the
+nose moves up or down.
+
+53
+00:02:17,729 --> 00:02:20,251
+Turn them another way, and the body rolls.
+
+54
+00:02:20,271 --> 00:02:23,826
+You may have seen the same
+idea on a Falcon 9 rocket,
+
+55
+00:02:23,846 --> 00:02:26,346
+steering itself back to a landing.
+
+56
+00:02:26,455 --> 00:02:27,711
+So why use a grid?
+
+57
+00:02:27,731 --> 00:02:29,901
+A flat fin works like a small wing.
+
+58
+00:02:29,921 --> 00:02:33,697
+Turn it too far, and the smooth
+flow breaks away from its surface.
+
+59
+00:02:33,717 --> 00:02:37,065
+That is a stall, and the fin
+loses its grip on the air.
+
+60
+00:02:37,085 --> 00:02:41,240
+A grid fin shares the same
+job between many small walls,
+
+61
+00:02:41,260 --> 00:02:44,410
+so it can usually turn
+further before it stalls.
+
+62
+00:02:44,430 --> 00:02:47,272
+And because the grid is
+thin from front to back,
+
+63
+00:02:47,292 --> 00:02:49,312
+it takes less effort to turn.
+
+64
+00:02:49,332 --> 00:02:50,636
+But there is a price.
+
+65
+00:02:50,656 --> 00:02:53,611
+Grid fins add drag, and
+near the speed of sound,
+
+66
+00:02:53,631 --> 00:02:55,931
+air can choke inside the cells.
+
+67
+00:02:56,063 --> 00:02:59,028
+Fins are useless unless the
+bomb knows where it is.
+
+68
+00:02:59,048 --> 00:03:00,649
+That is the job of guidance.
+
+69
+00:03:00,669 --> 00:03:04,112
+Satellite navigation, or
+GPS, gives a position.
+
+70
+00:03:04,132 --> 00:03:08,112
+Inertial navigation feels every
+movement from the inside,
+
+71
+00:03:08,132 --> 00:03:10,918
+so it keeps working if
+the signal drops out.
+
+72
+00:03:10,938 --> 00:03:13,641
+It relies on accelerometers
+and gyroscopes.
+
+73
+00:03:13,661 --> 00:03:16,629
+One common type is the
+ring-laser gyroscope,
+
+74
+00:03:16,649 --> 00:03:19,135
+and nothing in it spins except light.
+
+75
+00:03:19,155 --> 00:03:22,772
+Two beams race around a closed
+loop in opposite directions.
+
+76
+00:03:22,792 --> 00:03:26,847
+If the body turns, one trip becomes
+slightly longer than the other,
+
+77
+00:03:26,867 --> 00:03:29,997
+and that tiny difference
+reveals the rotation.
+
+78
+00:03:30,017 --> 00:03:32,392
+Three of them cover pitch, roll, and yaw.
+
+79
+00:03:32,647 --> 00:03:34,648
+Next comes the reason it is so big.
+
+80
+00:03:34,668 --> 00:03:37,938
+Of its ten tons, about eight
+and a half are explosive.
+
+81
+00:03:37,958 --> 00:03:44,231
+The mixture is called H-6, and it blends
+RDX and TNT with powdered aluminum.
+
+82
+00:03:44,251 --> 00:03:46,806
+You will often hear MOAB
+called thermobaric,
+
+83
+00:03:46,826 --> 00:03:48,628
+but that is not quite right.
+
+84
+00:03:48,648 --> 00:03:52,428
+A fuel-air bomb spreads a cloud,
+and burns it using oxygen
+
+85
+00:03:52,448 --> 00:03:53,396
+from the air.
+
+86
+00:03:53,416 --> 00:03:56,146
+H-6 is a conventional high explosive,
+
+87
+00:03:56,166 --> 00:03:58,392
+solid, and packed inside the case.
+
+88
+00:03:58,412 --> 00:04:01,217
+The aluminum burns a little
+later than the rest,
+
+89
+00:04:01,237 --> 00:04:04,287
+which makes the push of
+the blast last longer.
+
+90
+00:04:04,424 --> 00:04:07,747
+So why wrap it in thin aluminum,
+instead of thick steel?
+
+91
+00:04:07,767 --> 00:04:09,631
+Think about where the energy goes.
+
+92
+00:04:09,651 --> 00:04:13,506
+A bomb with a heavy steel case
+spends much of its energy breaking
+
+93
+00:04:13,526 --> 00:04:15,985
+that case, and throwing the pieces.
+
+94
+00:04:16,005 --> 00:04:19,210
+A bunker buster needs
+steel for another reason:
+
+95
+00:04:19,230 --> 00:04:21,764
+to survive the hit as it digs in.
+
+96
+00:04:21,784 --> 00:04:23,013
+MOAB does neither.
+
+97
+00:04:23,033 --> 00:04:26,935
+Its skin only has to hold everything
+together on the way down.
+
+98
+00:04:26,955 --> 00:04:30,511
+A thin case still breaks apart,
+and it still throws fragments.
+
+99
+00:04:30,531 --> 00:04:35,156
+But less energy is spent on metal,
+and more of it goes into the air.
+
+100
+00:04:35,286 --> 00:04:37,772
+The next question is
+where the blast begins.
+
+101
+00:04:37,792 --> 00:04:41,285
+If a bomb explodes in the
+ground, part of its energy goes
+
+102
+00:04:41,305 --> 00:04:44,202
+into digging a crater
+and shaking the soil.
+
+103
+00:04:44,222 --> 00:04:47,902
+Start it just above the surface,
+and more of that energy stays
+
+104
+00:04:47,922 --> 00:04:48,820
+in the air.
+
+105
+00:04:48,840 --> 00:04:51,574
+So MOAB goes off before
+it can bury itself.
+
+106
+00:04:51,594 --> 00:04:57,024
+In a tiny fraction of a second, solid
+explosive becomes hot gas under enormous
+
+107
+00:04:57,044 --> 00:04:57,726
+pressure.
+
+108
+00:04:57,746 --> 00:05:00,729
+The gas shoves the air
+outward, faster than sound.
+
+109
+00:05:00,749 --> 00:05:04,554
+The air cannot move aside in
+time, so it piles up into a thin,
+
+110
+00:05:04,574 --> 00:05:07,649
+steep wall of pressure: a shock wave.
+
+111
+00:05:07,820 --> 00:05:10,101
+That wave spreads out
+like a growing bubble.
+
+112
+00:05:10,121 --> 00:05:12,176
+When it hits the ground, it bounces back,
+
+113
+00:05:12,196 --> 00:05:13,230
+like an echo.
+
+114
+00:05:13,250 --> 00:05:15,280
+Now there are two waves: the first one,
+
+115
+00:05:15,300 --> 00:05:16,464
+and its reflection.
+
+116
+00:05:16,484 --> 00:05:18,547
+And the reflection has an advantage.
+
+117
+00:05:18,567 --> 00:05:22,272
+It travels through air that the
+first wave has already squeezed
+
+118
+00:05:22,292 --> 00:05:25,835
+and heated, so it moves
+faster, and it catches up.
+
+119
+00:05:25,855 --> 00:05:29,260
+Near the ground, the two join
+into a single upright front,
+
+120
+00:05:29,280 --> 00:05:30,590
+called a Mach stem.
+
+121
+00:05:30,610 --> 00:05:32,854
+It is stronger than the first wave alone.
+
+122
+00:05:32,874 --> 00:05:34,546
+But it adds no new energy.
+
+123
+00:05:34,566 --> 00:05:37,866
+The total is still about
+eleven tons of TNT.
+
+124
+00:05:38,018 --> 00:05:42,473
+Eleven tons sounds enormous,
+yet the Hiroshima bomb was more
+
+125
+00:05:42,493 --> 00:05:44,954
+than a thousand times more powerful.
+
+126
+00:05:44,974 --> 00:05:46,594
+And blast fades fast.
+
+127
+00:05:46,614 --> 00:05:50,394
+To reach twice as far, you need
+about eight times the explosive.
+
+128
+00:05:50,414 --> 00:05:53,269
+MOAB has been used in combat only once,
+
+129
+00:05:53,289 --> 00:05:56,505
+in Afghanistan, in April 2017.
+
+130
+00:05:56,525 --> 00:06:00,530
+Eight years later, a
+heavier bomb, the GBU-57,
+
+131
+00:06:00,550 --> 00:06:02,507
+was used for the first time.
+
+132
+00:06:02,527 --> 00:06:04,490
+So the real story is not size.
+
+133
+00:06:04,510 --> 00:06:07,077
+It is getting something
+huge out of a plane,
+
+134
+00:06:07,097 --> 00:06:11,660
+keeping it on course, and understanding
+how air itself carries force.
